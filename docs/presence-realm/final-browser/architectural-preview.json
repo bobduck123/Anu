@@ -1,0 +1,10 @@
+{
+  "label": "Path traced",
+  "samples": 4.25,
+  "firstFrame": 893.2999999970198,
+  "environmentWidth": 1024,
+  "failed": false,
+  "feedback": "",
+  "elapsedMs": 29492,
+  "errors": []
+}

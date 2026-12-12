@@ -1,0 +1,27 @@
+{
+  "scenario": "walkthrough",
+  "adapter": "discrete",
+  "revision": "candidate-07",
+  "utc": "2026-12-12T06:55:36.419Z",
+  "runs": [],
+  "errors": [],
+  "browser": "147.0.7727.15",
+  "actions": {
+    "start": [
+      -1.65,
+      1.6,
+      16.65
+    ],
+    "after": [
+      -1.56436601313009,
+      1.6,
+      15.252515856796371
+    ],
+    "walkDistance": 1.4001053925375804,
+    "firstView": "Ballroom arrival",
+    "privateView": "Place setting",
+    "beforePrivate": "doltone",
+    "afterPrivate": "doltone-design",
+    "environment": "dusk"
+  }
+}

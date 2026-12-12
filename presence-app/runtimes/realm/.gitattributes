@@ -1,0 +1,14 @@
+# The independent capture manifest hashes the reviewed working files byte for byte.
+# Retain the exact artist sources, licence records and mixed-platform integrations.
+*.mjs text eol=lf
+client/*.html text eol=lf
+client/*.css text eol=lf
+assets/** -text whitespace=cr-at-eol
+contracts/** -text whitespace=cr-at-eol
+integrations/capture/** -text whitespace=cr-at-eol
+integrations/capture/THIRD-PARTY-NOTICES.txt -text -whitespace
+integrations/gigos/** -text whitespace=cr-at-eol
+integrations/gigos/model/** -text whitespace=cr-at-eol,-blank-at-eof
+scripts/build.mjs -text whitespace=cr-at-eol
+scripts/check-capture.mjs -text whitespace=cr-at-eol
+server/server.mjs -text whitespace=cr-at-eol

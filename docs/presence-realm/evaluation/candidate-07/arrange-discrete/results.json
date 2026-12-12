@@ -1,0 +1,349 @@
+{
+  "scenario": "arrange",
+  "adapter": "discrete",
+  "revision": "candidate-07",
+  "utc": "2026-12-12T06:55:29.592Z",
+  "runs": [],
+  "errors": [],
+  "browser": "147.0.7727.15",
+  "initial": {
+    "lot": "doltone-design",
+    "rev": 1,
+    "table": "Table 1",
+    "members": [
+      {
+        "id": "wed-t1",
+        "position": [
+          -4,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "wed-t1-s1",
+        "position": [
+          -3.629,
+          0,
+          -1.459
+        ]
+      },
+      {
+        "id": "wed-t1-s2",
+        "position": [
+          -3.029,
+          0,
+          -1.895
+        ]
+      },
+      {
+        "id": "wed-t1-s3",
+        "position": [
+          -2.8,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "wed-t1-s4",
+        "position": [
+          -3.029,
+          0,
+          -3.305
+        ]
+      },
+      {
+        "id": "wed-t1-s5",
+        "position": [
+          -3.629,
+          0,
+          -3.741
+        ]
+      },
+      {
+        "id": "wed-t1-s6",
+        "position": [
+          -4.371,
+          0,
+          -3.741
+        ]
+      },
+      {
+        "id": "wed-t1-s7",
+        "position": [
+          -4.971,
+          0,
+          -3.305
+        ]
+      },
+      {
+        "id": "wed-t1-s8",
+        "position": [
+          -5.2,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "wed-t1-s9",
+        "position": [
+          -4.971,
+          0,
+          -1.895
+        ]
+      },
+      {
+        "id": "wed-t1-s10",
+        "position": [
+          -4.371,
+          0,
+          -1.459
+        ]
+      }
+    ]
+  },
+  "form": "Arrange tables\n\nPrivate design · Revision 1\n\nTable\nChoose a table\nGuest table 1\nGuest table 2\nGuest table 3\nGuest table 4\nGuest table 5\nGuest table 6\nGuest table 7\nGuest table 8\nGuest table 9\nGuest table 10\nGuest table 11\nGuest table 12\nGuest table 13\nGuest table 14\nGuest table 15\nGuest table 16\nGuest table 17\nGuest table 18\nGuest table 19\nBridal table\nPlace settings\nDraped linen\nNapkin rings\nClear covers\n\n10 chairs · Drag the table or a chair to move the setting.\n\n←\n↑\n↓\n→\nUndo\nOpen private seating desk\nLayout name\nSave layout\nClose",
+  "preview": {
+    "ghost": true,
+    "table": "Table 1"
+  },
+  "drag": {
+    "target": {
+      "x": 802.4960337235517,
+      "y": 645.6174464234276,
+      "label": "Table 1 · seat 1"
+    },
+    "moved": {
+      "lot": "doltone-design",
+      "rev": 2,
+      "table": "Table 1",
+      "members": [
+        {
+          "id": "wed-t1",
+          "position": [
+            -3.75,
+            0,
+            -2.6
+          ]
+        },
+        {
+          "id": "wed-t1-s1",
+          "position": [
+            -3.379,
+            0,
+            -1.459
+          ]
+        },
+        {
+          "id": "wed-t1-s2",
+          "position": [
+            -2.779,
+            0,
+            -1.895
+          ]
+        },
+        {
+          "id": "wed-t1-s3",
+          "position": [
+            -2.55,
+            0,
+            -2.6
+          ]
+        },
+        {
+          "id": "wed-t1-s4",
+          "position": [
+            -2.779,
+            0,
+            -3.305
+          ]
+        },
+        {
+          "id": "wed-t1-s5",
+          "position": [
+            -3.379,
+            0,
+            -3.741
+          ]
+        },
+        {
+          "id": "wed-t1-s6",
+          "position": [
+            -4.121,
+            0,
+            -3.741
+          ]
+        },
+        {
+          "id": "wed-t1-s7",
+          "position": [
+            -4.721,
+            0,
+            -3.305
+          ]
+        },
+        {
+          "id": "wed-t1-s8",
+          "position": [
+            -4.95,
+            0,
+            -2.6
+          ]
+        },
+        {
+          "id": "wed-t1-s9",
+          "position": [
+            -4.721,
+            0,
+            -1.895
+          ]
+        },
+        {
+          "id": "wed-t1-s10",
+          "position": [
+            -4.121,
+            0,
+            -1.459
+          ]
+        }
+      ]
+    },
+    "feedback": "Guest table 1 and chairs moved."
+  },
+  "groupDelta": [
+    0.25,
+    0,
+    0
+  ],
+  "saved": {
+    "lot": "doltone-design",
+    "rev": 5,
+    "table": "Table 1",
+    "members": [
+      {
+        "id": "wed-t1",
+        "position": [
+          -3.75,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "wed-t1-s1",
+        "position": [
+          -3.379,
+          0,
+          -1.459
+        ]
+      },
+      {
+        "id": "wed-t1-s2",
+        "position": [
+          -2.779,
+          0,
+          -1.895
+        ]
+      },
+      {
+        "id": "wed-t1-s3",
+        "position": [
+          -2.55,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "wed-t1-s4",
+        "position": [
+          -2.779,
+          0,
+          -3.305
+        ]
+      },
+      {
+        "id": "wed-t1-s5",
+        "position": [
+          -3.379,
+          0,
+          -3.741
+        ]
+      },
+      {
+        "id": "wed-t1-s6",
+        "position": [
+          -4.121,
+          0,
+          -3.741
+        ]
+      },
+      {
+        "id": "wed-t1-s7",
+        "position": [
+          -4.721,
+          0,
+          -3.305
+        ]
+      },
+      {
+        "id": "wed-t1-s8",
+        "position": [
+          -4.95,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "wed-t1-s9",
+        "position": [
+          -4.721,
+          0,
+          -1.895
+        ]
+      },
+      {
+        "id": "wed-t1-s10",
+        "position": [
+          -4.121,
+          0,
+          -1.459
+        ]
+      }
+    ],
+    "feedback": "Saved layout · Independent reception"
+  },
+  "styles": [
+    {
+      "revision": 6,
+      "stored": "ringed",
+      "notice": "Place settings updated."
+    },
+    {
+      "revision": 7,
+      "stored": "cleared",
+      "notice": "Place settings updated."
+    },
+    {
+      "revision": 8,
+      "stored": "draped",
+      "notice": "Place settings updated."
+    }
+  ],
+  "savedInList": "Independent reception",
+  "fixture": {
+    "id": "chandelier-cone-w1",
+    "label": "Ballroom chandelier W1",
+    "before": null,
+    "after": {
+      "type": "point",
+      "output": 2.25,
+      "emissivity": 1,
+      "kelvin": 6000,
+      "spread": 55,
+      "diffusion": 0.5,
+      "distance": 9,
+      "decay": 2,
+      "haze": 0
+    },
+    "otherFixturesUnchanged": 23,
+    "feedback": "Fixture settings saved."
+  }
+}

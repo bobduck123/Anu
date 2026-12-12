@@ -1,0 +1,95 @@
+{
+  "appSha256": "dfafa873c36075dc1b077907303099a75524b2178fc2e47c6a956fc844e45239",
+  "profiles": {
+    "standard": {
+      "samples": [
+        {
+          "stage": "initial walkthrough",
+          "settled": true,
+          "visibility": "visible",
+          "elapsedMs": 1801,
+          "drawnFrames": 0,
+          "rendererPasses": 0,
+          "animationFrameCallbacks": 108,
+          "geometry": 175,
+          "textures": 32,
+          "programs": 80,
+          "dpr": 1,
+          "adapter": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "contextsCreated": 1,
+          "contextsLost": 0,
+          "attachedCanvases": 1,
+          "detachedPlacesAlive": 0,
+          "jsHeapUsedAfterGc": 9807340
+        },
+        {
+          "stage": "private entry 1",
+          "settled": true,
+          "visibility": "visible",
+          "elapsedMs": 1800,
+          "drawnFrames": 0,
+          "rendererPasses": 0,
+          "animationFrameCallbacks": 108,
+          "geometry": 175,
+          "textures": 32,
+          "programs": 98,
+          "dpr": 1,
+          "adapter": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "contextsCreated": 2,
+          "contextsLost": 1,
+          "attachedCanvases": 1,
+          "detachedPlacesAlive": 0,
+          "jsHeapUsedAfterGc": 11521760
+        },
+        {
+          "stage": "after edit and undo 1",
+          "settled": false,
+          "visibility": "visible",
+          "elapsedMs": 1801,
+          "drawnFrames": 108,
+          "rendererPasses": 108,
+          "animationFrameCallbacks": 108,
+          "geometry": 175,
+          "textures": 32,
+          "programs": 100,
+          "dpr": 1,
+          "adapter": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "contextsCreated": 2,
+          "contextsLost": 1,
+          "attachedCanvases": 1,
+          "detachedPlacesAlive": 0,
+          "detail": {
+            "mirrors": [
+              {
+                "center": [
+                  0.30217454879146993,
+                  1.363552993191816,
+                  0.9945310307018891
+                ],
+                "visible": true
+              },
+              {
+                "center": [
+                  -0.35516241579020646,
+                  1.6292365012170495,
+                  1.007651962819643
+                ],
+                "visible": false
+              }
+            ],
+            "layerRequestsDraw": true,
+            "hasBakedLight": true,
+            "changed": false,
+            "lastDrawAge": 8.80000000596192
+          },
+          "jsHeapUsedAfterGc": 12595196
+        }
+      ],
+      "errors": []
+    }
+  },
+  "errors": [
+    "Expected values to be strictly equal:\n\n108 !== 0\n"
+  ],
+  "browser": "147.0.7727.15"
+}

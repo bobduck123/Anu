@@ -1,0 +1,9 @@
+{
+  "module": "presence.world.realm",
+  "moduleVersion": "1.0.0",
+  "parameterSchema": "presence_world_realm_v1",
+  "installations": {
+    "doltone": {"realmId": "presence-local", "roomId": 1, "ownerTenantId": 1, "seedRevision": 1, "privateDesign": "doltone-design"},
+    "signal-room": {"realmId": "presence-local", "roomId": 2, "ownerTenantId": 1, "seedRevision": 1}
+  }
+}

@@ -1,0 +1,326 @@
+[
+  {
+    "path": "package-lock.json",
+    "sha256": "4b18736ab39728d328910a2312d5586decad914d36cb97f6f8fb6cd9ee53765e"
+  },
+  {
+    "path": "package.json",
+    "sha256": "d0e16c32b3da38105dcb45965e0ce5bcf689b3411324d3b1cfe77eb9154dd837"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/api.js",
+    "sha256": "ca29cf427db6043ed9b71cbc2b6f91e02b7fff5c9b306a9f23c051b23fb39f34"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/compare.html",
+    "sha256": "d69df4f1b53a84fc519a2519ff4e0b39b9c1839afc1158ccad43931c25bd5e30"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/fallback.html",
+    "sha256": "9570834b2f41a23fe026988687e1580bf091a30cb5306c61a9083d3a687c7266"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/fallback.js",
+    "sha256": "1b50dcd36b42d7c8ed5d808bb20cbd1eefcca4c6098199bcd89c6ccc26af8c71"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/guest.css",
+    "sha256": "a31c658608563291d91c4fe63cac3a2ebdc6a82cc26c9995bc437381cc0f322d"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/guest.js",
+    "sha256": "61ee2a0075e09a3f68f641983cfaf148fe5978b4ba01315967149dbdbc642c4d"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/index.html",
+    "sha256": "61afcc9d48915a7d8616231d0e394669b0603303800586a5c30dfce1bf2b6de2"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/main.js",
+    "sha256": "388d02601fa178aa86e1491ce9ccd84a2e38bcf206d95b206dce163376630fa5"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/architecture.js",
+    "sha256": "d4c2d62517e845ce3575fa696df2ef9f4a5962a300293fe70d3d353124b0e1cb"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/assets.js",
+    "sha256": "89009d6e7f57db365e294395800349d87554d3dac752aaf9d0cec7a808d6e027"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/chandeliers.js",
+    "sha256": "4d5564b14919e736dd937bd995c20aeb59c6128e6b6c372233a554b6e838ae43"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/florals.js",
+    "sha256": "7ae6a9ac277f86b7daac34749e84c5d4b6355de65e091e897ee83b7ec2ae7c43"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/furniture.js",
+    "sha256": "2611c03f6031a88c2dfc70be09a456a566db208e9823ccf9164dbcad8f5b23af"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/geom.js",
+    "sha256": "1d322dc593715741c3cf75c2e5a927831dc650018f6cb4281fdf76cedd251acb"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/gizmos.js",
+    "sha256": "5476eb9a5c0a8e4eced86a120f72fe7ab3fdfff186dd47b3617555bbe01310f3"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/instances.js",
+    "sha256": "7f84153ad2869aa976231632bc18cac239eea700d2f5ae4c950871db3060327e"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/lightfield.js",
+    "sha256": "0328fa0a3e70bf26c7d4a822fed2cb6ed34b1eb22287d9062f61ee2bc8a9a733"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/materials.js",
+    "sha256": "6847b54288ff46466a00ff4613f834bf981c5f520de29b0f4410ff2d1a35e891"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/mirrors.js",
+    "sha256": "6ddea66eb9e2c325c8a76fd39d8bfccc1382c25d2c5b659056c8a3c62397cf1a"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/photos.js",
+    "sha256": "95de19bb95ad150d2a19d1599516632c510941c2dc28a4b6fba7d12f7a0ce794"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/rig.js",
+    "sha256": "18e6867f8c3cf75942c0e803243f221790c1a3d5ce2feee9e6304bba9dabed04"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/seatcards.js",
+    "sha256": "4c082b02ce2a9878a126d9f307670e8c3078cfab87f2371796a9e6e0784739f2"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/tabletop.js",
+    "sha256": "6b9812c3bbc1190981a5728b2b071f2d179e68444b6efeb1762e4712872b0c23"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/textures.js",
+    "sha256": "8a3ea3fe7b10c8e7c4e489f4a354c60425e2e99eff501a90e69229ec72892c12"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/thumbs.js",
+    "sha256": "7d46729e3b465749eb8c85693cf55b8a1bdc47808c19bfb753d84e8cd17385aa"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/render/viewer.js",
+    "sha256": "96becd7c8ebf65b5a09bb04281dd81ec7e93edb0a5db28be7d8f5dd2d797f881"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/seat.html",
+    "sha256": "50bf4a493509579d352fe82eed5fdb09004c56485ebfa3454301f73508a3199d"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/store.js",
+    "sha256": "8fb40926a18a29dc68ad01d1247a2d1f912323eeb7c33f22a0c7266a915bda67"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/styles.css",
+    "sha256": "2be4ca10cac0ec05d0d8f41e850879c3b252820462c4363d0ba284449db733c3"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/atmo.js",
+    "sha256": "a4d2ebba1e0833a6ae265511e39a83e194053dd50e9e38e5ba9cc03e3ae70f65"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/business.js",
+    "sha256": "d3147272de8129fbd4c06b1bfa48424e4a0e3c954803b56cfcda3158a7c01f15"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/cinema.js",
+    "sha256": "52c3f7375eca9e4767aaa4267ac50cf293b52c4a516b10fc9691f96353c58e7d"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/collections.js",
+    "sha256": "f78553af755a9e9ce6e470ac1414a5eaaf7ad7e37fb21498ef6fe03338e7c13e"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/dom.js",
+    "sha256": "c3eac3543726b57d665804518cb995bdfe3df6ceb8af984c1d2b6997e954b2f7"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/experience.js",
+    "sha256": "a2ae3799d16940b9265ab4b3d92a1d6a7b87b0cb25923739127da9d21df93efa"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/icons.js",
+    "sha256": "6bb15a193400c25b6a8be623323824947355bed3a8e5dffa099103f36e0950ea"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/image-prep.js",
+    "sha256": "a04f79039132ba699ef59aa24e96fc569026015367d6567bb165090fbd94b9c3"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/lighting-ui.js",
+    "sha256": "3920e18f79da6228f5c7a96e8c77cae200ee71f45bf5eb0072490d61d2c2d692"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/materials-ui.js",
+    "sha256": "f81524b4f7d2fec76292e304d8462ed1cca2cce6814bdec32b077b58ad7b26f9"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/panels.js",
+    "sha256": "9393eb7e6924427dd6c9bd95df4067bcc856f03e7c08b26d5fd08011202cd3e1"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/photos-ui.js",
+    "sha256": "74c8e88987b6c3b27e2e937a67830a9cebe41000ac04892b4cb8190a5adf99f2"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/present.js",
+    "sha256": "a79f718abe3e202100d629de95845a925a84b9225b3875f14d6f390462a040b3"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/reserve.js",
+    "sha256": "c3673549dc7a099b6b98b38b7558000e7e19cc3ca731c83267b2caf13ae2eeda"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/seating-ui.js",
+    "sha256": "121d5b7c360bd9ceb3e5062f921e42b66aeb4cecf96404d9eb9406ed096207fd"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/ui/studio-ui.js",
+    "sha256": "02eee2efe90f84652d39ff39d51e4ea05e41fa8c52e88580bece3a484608136d"
+  },
+  {
+    "path": "venues/doltone-hyde-park/app/upload.html",
+    "sha256": "2edba678acb7551f6456a0f60821736994ebd85942fdb24f60c3f00645ede0b7"
+  },
+  {
+    "path": "venues/doltone-hyde-park/build.mjs",
+    "sha256": "5cf8cdf57b75041d6d8cc6852728293f4c5ad89f58caf8a784d3eb513958e624"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/atmospheres.js",
+    "sha256": "ec1f9ce9945b9dd2ae08da19ad10d31ac2f5b85d56c864109b1be4bfee03dcb3"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/booking.js",
+    "sha256": "8a9ed53558108b6bfce6b0d79c3445ea5706ff924643cf7760776311038a4e20"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/catalogue.js",
+    "sha256": "c4619fa7fa6227195483ac839708a59d77070042ced4182b6003f2dc2493c7ad"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/collections.js",
+    "sha256": "cdb5a41726e67d6f27f50fdd4982665a3b62faf4f00ce8a176e3bc8c965372ce"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/design.js",
+    "sha256": "d42f4c8952d32024217bfbf86fb68eb312f17cd9934098ca3b1c272600aea8b7"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/lighting.js",
+    "sha256": "9fdf7b9da0a33455092f1d81a09bc85c9be9ca73913cb4b2a9dcfb8b382386d4"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/materials.js",
+    "sha256": "166e4d1a85a185f620e14ea9bb079faa57506b05f38f1b6eddae094f7094c00b"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/media.js",
+    "sha256": "fc8a28db3d3cd33e1ad63e550b581d6f1631f9b945ae9bdfc2b8a999d2c1a16b"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/presence-adapter.js",
+    "sha256": "bc8ff36e6ce0017340c34edeaa065f154ec8dd8bfd558f531e48f6a31706c9a4"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/presets.js",
+    "sha256": "5ded2ead07142aa0cd46414d1a9b72493a7d7ce7354e3772c902a5abb4301f84"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/pricing.js",
+    "sha256": "7b53e4262281f43502457d1b28d052cfb6ffe807974f9663e16059320d34b900"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/production.js",
+    "sha256": "26498d1979cf7e8cf67311154637956938205d646952c1c12258eebb39826704"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/qr.js",
+    "sha256": "4ab9d3517ac5860d1b5045d56530f71db8d86f18089cc3557729136d4f942182"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/seating.js",
+    "sha256": "d81d13dd9219d771f424eddd2b1509c2ee4e07df2b276498109b02b918e5a918"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/studio.js",
+    "sha256": "7dddb519bd7a8357943e7f8bd4462f35968dda302d5a49645f01f1e25e10b761"
+  },
+  {
+    "path": "venues/doltone-hyde-park/engine/venue.js",
+    "sha256": "96428ea715350310916e6fe0ef9c8835e77353b708bc4f344f264684ba79446a"
+  },
+  {
+    "path": "venues/doltone-hyde-park/server/server.mjs",
+    "sha256": "8aee48d41e4eb8defed420559e99b044870d77f0f1856db8fc243e51fd925716"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tests/engine.test.mjs",
+    "sha256": "6a6d7bfc33cbd56ad7b1a480a4df2fb372b1fb4eb1183a6626e55f80c8b96494"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tests/flagship.test.mjs",
+    "sha256": "7df369afc31f1f60c530847d85dc6d389fb5ebf03c662af00da71900013b12b8"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tests/pass3.test.mjs",
+    "sha256": "6f07505fcb69b623e9d0881e94502cf3b0af15774c9bd88dbaea31ecc5821680"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tests/server.test.mjs",
+    "sha256": "9f7d61e0c999d6a0237a901130e1a6e1e8a99c3f4c70bbc212dc70eff9d6e30d"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/asset-register.mjs",
+    "sha256": "22b35b19b2cbacae0db94bdfcecc895915cb95cb324816ffb23f7b706eeb210f"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/benchmark.mjs",
+    "sha256": "c3d1633805bd9f96a17d78b1994d1e5f919526806a8236ec5301b0213ce40c74"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/capture.mjs",
+    "sha256": "5969e094272d2613c107991b71850ed0c68d2b285b23aa8c823bd6545d2b5146"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/check_presence_contract.py",
+    "sha256": "9dbf1043efdfda948d07b5cc4e48b3dc8785e5fa7637981d51f5f0ffb293f16d"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/e2e.mjs",
+    "sha256": "1ff1a41d51fe82384460e69e5c8fa10b20089d394d5a6817722bfb86fec3a50e"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/flagship-shots.mjs",
+    "sha256": "5aa7018552b1c57726555cd1e4773051cabed406f9d103e1f1b9f67e68ddbb95"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/idle-memory.mjs",
+    "sha256": "23876e01bbeaf092bafdfafade1d8cc107a2e69bfd395971fd27bcf42a573b17"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/perf.mjs",
+    "sha256": "1cd436484bb0ecbfba8b5d0754ec684ff69a6abbfb40f29ee1ba06d4dcd93ab2"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/presence-candidate.mjs",
+    "sha256": "5961b60332c078eceff0ccd85cabb705063c3ad72ea83f1a3b06214e9e97ec42"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/record.mjs",
+    "sha256": "37f7951350d93ddc7c16b32adef549888a5e895463d89cb2efc97b58c1e90b0c"
+  },
+  {
+    "path": "venues/doltone-hyde-park/tools/shots.mjs",
+    "sha256": "2e4a426adaecc2f29ad882e568c4249f0ce5a804906bd7a4dde84f2e7b396cf0"
+  }
+]

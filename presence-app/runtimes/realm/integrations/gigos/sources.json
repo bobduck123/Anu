@@ -1,0 +1,42 @@
+[
+  {
+    "source": "app/render/architecture.js",
+    "sourceSha256": "d4c2d62517e845ce3575fa696df2ef9f4a5962a300293fe70d3d353124b0e1cb",
+    "destination": "model/architecture.js"
+  },
+  {
+    "source": "app/render/chandeliers.js",
+    "sourceSha256": "4d5564b14919e736dd937bd995c20aeb59c6128e6b6c372233a554b6e838ae43",
+    "destination": "model/chandeliers.js"
+  },
+  {
+    "source": "app/render/furniture.js",
+    "sourceSha256": "2611c03f6031a88c2dfc70be09a456a566db208e9823ccf9164dbcad8f5b23af",
+    "destination": "model/furniture.js"
+  },
+  {
+    "source": "app/render/geom.js",
+    "sourceSha256": "1d322dc593715741c3cf75c2e5a927831dc650018f6cb4281fdf76cedd251acb",
+    "destination": "model/geom.js"
+  },
+  {
+    "source": "app/render/tabletop.js",
+    "sourceSha256": "6b9812c3bbc1190981a5728b2b071f2d179e68444b6efeb1762e4712872b0c23",
+    "destination": "model/tabletop.js"
+  },
+  {
+    "source": "app/render/florals.js",
+    "sourceSha256": "7ae6a9ac277f86b7daac34749e84c5d4b6355de65e091e897ee83b7ec2ae7c43",
+    "destination": "model/florals.js"
+  },
+  {
+    "source": "engine/venue.js",
+    "sourceSha256": "96428ea715350310916e6fe0ef9c8835e77353b708bc4f344f264684ba79446a",
+    "destination": "model/profile.js"
+  },
+  {
+    "source": "app/render/textures.js",
+    "sourceSha256": "8a3ea3fe7b10c8e7c4e489f4a354c60425e2e99eff501a90e69229ec72892c12",
+    "destination": "model/textures.js"
+  }
+]

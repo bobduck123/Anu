@@ -1,0 +1,114 @@
+[
+  {
+    "id": "Wood051",
+    "title": "espresso timber",
+    "source": "https://ambientcg.com/a/Wood051",
+    "download": "https://ambientcg.com/get?file=Wood051_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://docs.ambientcg.com/license/",
+    "original": {
+      "file": "Wood051_1K-JPG.zip",
+      "bytes": 6712631,
+      "sha256": "debf3d60f69a09c30613dc95a94da49c8116160ab8a29f77ac8e32cc33f1a1c3"
+    },
+    "maps": {
+      "albedo": {
+        "file": "Wood051/albedo.jpg",
+        "bytes": 871537,
+        "sha256": "f3c6c5456457e8d05c1fee4d2f186f41d0aea2b8a06859b69ce2934e11aa8798",
+        "space": "sRGB"
+      },
+      "normal": {
+        "file": "Wood051/normal.jpg",
+        "bytes": 1583401,
+        "sha256": "9078dc50c43b55831ae322460fc96b62df68c7a148400bd7755ab2788fec1708",
+        "space": "linear"
+      },
+      "roughness": {
+        "file": "Wood051/roughness.jpg",
+        "bytes": 680793,
+        "sha256": "b5736b940d721b49922cb14eebd52fd34f134b7ef99331ecf28565ce40358098",
+        "space": "linear"
+      }
+    }
+  },
+  {
+    "id": "Marble006",
+    "title": "dark veined marble",
+    "source": "https://ambientcg.com/a/Marble006",
+    "download": "https://ambientcg.com/get?file=Marble006_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://docs.ambientcg.com/license/",
+    "original": {
+      "file": "Marble006_1K-JPG.zip",
+      "bytes": 4682587,
+      "sha256": "21328b7123f40fd49842d8f8934048033445ac248ec60fe75ccb5eae3b3ea774"
+    },
+    "maps": {
+      "albedo": {
+        "file": "Marble006/albedo.jpg",
+        "bytes": 1239605,
+        "sha256": "39102057f5a518e0175bc0474e644546dd2a076d4999e1ec0c93523050ec22f4",
+        "space": "sRGB"
+      },
+      "normal": {
+        "file": "Marble006/normal.jpg",
+        "bytes": 342803,
+        "sha256": "1a0f766d4a4bd1480790d9a1776a5736ecebef288bbcc945587f5120baf4eac2",
+        "space": "linear"
+      },
+      "roughness": {
+        "file": "Marble006/roughness.jpg",
+        "bytes": 517036,
+        "sha256": "2b29e5ed7e8f711efedaf42a0443615f947648eebb95fc2a37f0fde092debc27",
+        "space": "linear"
+      }
+    }
+  },
+  {
+    "id": "Fabric025",
+    "title": "coarse woven upholstery",
+    "source": "https://ambientcg.com/a/Fabric025",
+    "download": "https://ambientcg.com/get?file=Fabric025_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://docs.ambientcg.com/license/",
+    "original": {
+      "file": "Fabric025_1K-JPG.zip",
+      "bytes": 8396830,
+      "sha256": "3dbb8bce14c9fdaa4c1b232b264005f1512e687ec653a61f21c44c38f115d4b9"
+    },
+    "maps": {
+      "albedo": {
+        "file": "Fabric025/albedo.jpg",
+        "bytes": 1547684,
+        "sha256": "b1eb39ae8cb49446c1f506e63909c9e7da2033f63b1545f6632e3c3326e0ce2e",
+        "space": "sRGB"
+      },
+      "normal": {
+        "file": "Fabric025/normal.jpg",
+        "bytes": 1996828,
+        "sha256": "960bddae7ee6d4c8c1750237c7e6d00e34f345fd0be5003cfce9ba79a4a86590",
+        "space": "linear"
+      },
+      "roughness": {
+        "file": "Fabric025/roughness.jpg",
+        "bytes": 612477,
+        "sha256": "9d0d33838c87b8ca88f87df584b43137a50a9931253786107221f5a7e41b1447",
+        "space": "linear"
+      }
+    }
+  },
+  {
+    "id": "brown_photostudio_02",
+    "title": "Brown Photostudio 02",
+    "source": "https://polyhaven.com/a/brown_photostudio_02",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/brown_photostudio_02_1k.hdr",
+    "original": {
+      "file": "brown_photostudio_02_1k.hdr",
+      "bytes": 1648130,
+      "sha256": "469abc5e6035b6c450bae8adbb448f8d1fa7c51d9e384e501516c28352c91b58"
+    }
+  }
+]

@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "realm:build": "npm --prefix runtimes/realm run build",
+    "realm:start": "npm --prefix runtimes/realm start",
+    "realm:test": "npm --prefix runtimes/realm test",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

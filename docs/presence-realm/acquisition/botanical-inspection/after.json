@@ -1,0 +1,69 @@
+{
+  "errors": [],
+  "04-bridal-table-florals": {
+    "eye": [
+      0.4,
+      1.5,
+      -10.6
+    ],
+    "submitted": 1067662,
+    "details": {
+      "Venue cut-garland cut-flowers": 61664,
+      "Venue rose-1 rose": 11094,
+      "Venue rose-0 rose": 3698,
+      "Venue rose-3 rose": 22188,
+      "Venue cut-urn cut-flowers": 25216,
+      "Venue rose-2 rose": 7396,
+      "Venue cut-guest cut-flowers": 25908,
+      "Venue heliophila heliophila": 78720
+    }
+  },
+  "05-table-setting-closeup": {
+    "eye": [
+      0.95,
+      1.28,
+      2.35
+    ],
+    "submitted": 1794621,
+    "details": {
+      "Venue cut-guest cut-flowers": 58293,
+      "Venue heliophila heliophila": 44280,
+      "Venue rose-0 rose": 14792,
+      "Venue rose-3 rose": 11094,
+      "Venue rose-1 rose": 7396
+    }
+  },
+  "guest-blooms": {
+    "eye": [
+      0.23,
+      1.13,
+      1.63
+    ],
+    "submitted": 1795005,
+    "details": {
+      "Venue cut-guest cut-flowers": 58293,
+      "Venue heliophila heliophila": 44280,
+      "Venue rose-0 rose": 14792,
+      "Venue rose-3 rose": 11094,
+      "Venue rose-1 rose": 7396
+    }
+  },
+  "urn-blooms": {
+    "eye": [
+      -1.85,
+      1.02,
+      -12.75
+    ],
+    "submitted": 1096198,
+    "details": {
+      "Venue cut-guest cut-flowers": 12954,
+      "Venue heliophila heliophila": 68880,
+      "Venue cut-garland cut-flowers": 61664,
+      "Venue rose-1 rose": 7396,
+      "Venue rose-0 rose": 3698,
+      "Venue rose-3 rose": 18490,
+      "Venue cut-urn cut-flowers": 25216,
+      "Venue rose-2 rose": 7396
+    }
+  }
+}

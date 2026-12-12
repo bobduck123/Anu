@@ -1,0 +1,35 @@
+{
+  "source_base": "1a65f0df2a6f73038386054a11ba179dbb4fd6ec",
+  "review": "candidate-07",
+  "commands": [
+    [
+      "npm.cmd",
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    [
+      "python",
+      "scripts/manifest.py",
+      "verify"
+    ],
+    [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    [
+      "npm.cmd",
+      "test"
+    ]
+  ],
+  "allPassed": true,
+  "activeOutputFiles": 51,
+  "byteIdenticalToReviewedOutput": 51,
+  "reviewedClientSHA256": "577b18742b781aa107e2e2b6da27844cb2eba8c5857b0f4151e2d71a135d4cdb",
+  "supersededChunksOmitted": 128,
+  "reviewedSourceDelta": [
+    "presence-app/runtimes/realm/scripts/build.mjs"
+  ],
+  "reason": "Build script removes superseded hashed chunks after a successful build."
+}

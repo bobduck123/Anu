@@ -1,0 +1,25 @@
+{
+  "rapier": {
+    "steps": 240,
+    "initialY": 4,
+    "restingY": 0.5499300360679626
+  },
+  "gltf": {
+    "verticesBefore": 6,
+    "verticesAfter": 4,
+    "indices": 6,
+    "glbBytes": 660
+  },
+  "shape": {
+    "passed": true,
+    "errors": [],
+    "canvas": 4,
+    "samples": null
+  },
+  "tracer": {
+    "passed": true,
+    "errors": [],
+    "canvas": 1,
+    "samples": 4
+  }
+}

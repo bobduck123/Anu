@@ -1,0 +1,36 @@
+{
+  "browser": "147.0.7727.15",
+  "syntheticGenericLot": true,
+  "legacyConfigAccepted": true,
+  "defaultDensity": 0,
+  "authoringDensity": 0.8,
+  "persistedAfterReload": true,
+  "shader": "16 fixed ray samples through a bounded spot volume",
+  "pixels": {
+    "width": 672,
+    "height": 496,
+    "changedPixels": 23713,
+    "peakChannelDifference": 172,
+    "baffle7x7MaxDifference": 0
+  },
+  "insideCentrePixel": {
+    "off": [
+      48,
+      58,
+      54,
+      255
+    ],
+    "on": [
+      153,
+      156,
+      143,
+      255
+    ]
+  },
+  "pointLight": {
+    "haze": 0,
+    "mesh": false
+  },
+  "shaderOrPageErrors": [],
+  "depth": "Opaque geometry in front of the proxy masks it. Scene depth inside the proxy and shadow maps are not sampled."
+}

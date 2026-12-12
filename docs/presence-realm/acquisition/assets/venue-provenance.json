@@ -1,0 +1,330 @@
+[
+  {
+    "id": "flower_heliophila",
+    "title": "Flower Heliophila",
+    "author": "Jenelle van Heerden",
+    "source": "https://polyhaven.com/a/flower_heliophila",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "delivery": "Bundled with Doltone",
+    "use": "Small photographed flowering sprays among the cut stems",
+    "derivation": "Small plant variant, real alpha joined to 1K diffuse atlas, indexed mesh simplification and deduplication.",
+    "originals": [
+      {
+        "file": "flower.gltf",
+        "bytes": 5983,
+        "sha256": "629274399d44a1a9c8666d7a341bf7c5b2083c3ec292166cb23419ff9eb192b1"
+      },
+      {
+        "file": "flower_heliophila.bin",
+        "bytes": 2519780,
+        "sha256": "dd5cba0ea1890ed9dc2e13e109551cefd069fe47bb34f8deb2b302af76b2bab1"
+      },
+      {
+        "file": "flower_heliophila_alpha_1k.jpg",
+        "bytes": 56742,
+        "sha256": "d62a11f4eed9860be4ff90edc901eb76519c0fcae575db0809344de10f403d40"
+      },
+      {
+        "file": "flower_heliophila_diff_1k.jpg",
+        "bytes": 377527,
+        "sha256": "50a3eb8afd206eff0ea95ff73db7dc3ca9188d3e120d93a708d2a72790fa0240"
+      },
+      {
+        "file": "flower_heliophila_nor_gl_1k.jpg",
+        "bytes": 501286,
+        "sha256": "ab22e05c1f350a2f95914049f832bb52817e951142b259aec751e16a4a75d54a"
+      },
+      {
+        "file": "flower_heliophila_arm_1k.jpg",
+        "bytes": 444561,
+        "sha256": "61c7a47fdf8ff0f5251c0f569588efefad7856b3b069d07c1c025d18a1420e22"
+      }
+    ],
+    "links": [
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flower_heliophila/flower_heliophila_1k.gltf",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_heliophila/flower_heliophila_nor_gl_1k.jpg",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_heliophila/flower_heliophila_arm_1k.jpg",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_heliophila/flower_heliophila_diff_1k.jpg",
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/flower_heliophila/flower_heliophila.bin",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_heliophila/flower_heliophila_alpha_1k.jpg"
+    ],
+    "runtime": {
+      "file": "gigos-heliophila.glb",
+      "bytes": 264452,
+      "sha256": "1a654f0bd88f2e1412b4c386da7b1b14c291a1f4c545f3b95cc8e1b0846291b2"
+    },
+    "styling": "The flower selection, season and arrangement are illustrative event styling."
+  },
+  {
+    "id": "autumn_forest_04",
+    "title": "Autumn Forest 04",
+    "author": "Alexander Scholten",
+    "source": "https://polyhaven.com/a/autumn_forest_04",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/autumn_forest_04_2k.hdr",
+    "delivery": "Bundled with Doltone",
+    "use": "Lower half of a composite distant panorama, beneath the illustrative park treeline",
+    "derivation": "Adapted and blended below the horizon with the Kloofendal sky.",
+    "original": {
+      "file": "autumn_forest_04_2k.hdr",
+      "bytes": 7737715,
+      "sha256": "29add641f69f110b6136f81e4a5b47349312836125e51fa4e57a74d24077afc7"
+    },
+    "runtime": {
+      "file": "gigos-park.webp",
+      "bytes": 122024,
+      "sha256": "d76aa7b1f3582869334f8a50629b15c96dc2e87864264bb3564b4e4426b0398c"
+    }
+  },
+  {
+    "id": "white-rose-flower",
+    "title": "White Rose Flower",
+    "author": "Mint Modeler / Mint",
+    "source": "https://mint.gg/free-3d-models/white-rose-flower",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://mint.gg/free-3d-models/white-rose-flower",
+    "download": "https://cdn.mint.gg/owned-artifacts/10cb304b1bad5c069547abec02b556b6ed807a128ef25d8f7a4a53db6f8b0c2b",
+    "delivery": "Bundled with Doltone",
+    "use": "An occasional pale modeled accent among the photographed plants",
+    "derivation": "Mint identifies this library model as AI-generated. Reduced from 18,980 to 3,698 triangles and prepared two 512px albedo and tangent-normal maps. Retains complete shape and source UVs.",
+    "original": {
+      "file": "white-rose-mint.glb",
+      "bytes": 1536432,
+      "sha256": "221f63e32737e39a2c3ee06583fa59e072c74f7c9d57b0d5c70092a5112579bf"
+    },
+    "runtime": {
+      "file": "gigos-white-rose.glb",
+      "bytes": 265112,
+      "sha256": "1950444d996c12dc9fd13231786fef0ded931450bd1e5936dceb11502b1a3195"
+    },
+    "styling": "The flower selection, season and arrangement are illustrative event styling."
+  },
+  {
+    "id": "jacaranda_tree",
+    "title": "Jacaranda Tree",
+    "author": "Rico Cilliers and Rob Tuytel",
+    "source": "https://polyhaven.com/a/jacaranda_tree",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "delivery": "Bundled with Doltone",
+    "use": "Four three-dimensional park trees and four distant billboards baked from the same geometry",
+    "derivation": "Original 3,863,832 triangles. Offline simplification preserves 3,980 branch/trunk triangles. The original three-dimensional foliage distribution is sampled into 3,337 clusters using the source leaf-colour and opacity atlas, adding 13,348 triangles. Quantized glTF and a separate distant alpha silhouette are served locally. Tree placement is illustrative.",
+    "originals": [
+      {
+        "file": "jacaranda-src.gltf",
+        "bytes": 9526,
+        "sha256": "ba4aa8ab4c3e3741ce3699604d6ec1607cd6b126ae2d32abbcc0d98e8edb3be4"
+      },
+      {
+        "file": "jacaranda_tree.bin",
+        "bytes": 208307808,
+        "sha256": "4310d1e25db8ac63d6d345afc8154a1df7e85b301dfad228be66d85d6c52bbfc"
+      },
+      {
+        "file": "jacaranda-leaf.jpg",
+        "bytes": 533896,
+        "sha256": "6fe80c1f514ef690cccefb90b7e559fbd1aa9c8935fdc02523cc8ab83c22f7c2"
+      },
+      {
+        "file": "jacaranda-alpha.jpg",
+        "bytes": 533665,
+        "sha256": "e040c86c4bd9ce703244e33a6b9cf25d2ac65c618be88178b8be3297f5d41960"
+      }
+    ],
+    "links": [
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/jacaranda_tree/jacaranda_tree_1k.gltf",
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/jacaranda_tree/jacaranda_tree.bin",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jacaranda_tree/jacaranda_tree_leaves_diff_1k.jpg",
+      "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jacaranda_tree/jacaranda_tree_leaves_alpha_1k.jpg"
+    ],
+    "runtime": {
+      "file": "gigos-jacaranda.glb",
+      "bytes": 716372,
+      "sha256": "686a5c175b00a7c16ddf72a287bb8573ba5d5b12d76dfa3698be8388809bc87f"
+    },
+    "distant": {
+      "file": "gigos-jacaranda-distant.webp",
+      "bytes": 24742,
+      "sha256": "64e7843aa1bac30b0c5ce1cec8860b529185c1fa662828eab4122cad17286fba"
+    }
+  },
+  {
+    "id": "kloofendal_48d_partly_cloudy",
+    "title": "Kloofendal 48d Partly Cloudy",
+    "author": "Greg Zaal",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_1k.hdr",
+    "delivery": "Bundled with Doltone",
+    "use": "Upper sky and horizon of the illustrative park dome",
+    "derivation": "1K high-dynamic-range panorama tone-mapped and blended with the forest near and below the horizon, then exported as sRGB WebP.",
+    "original": {
+      "file": "kloofendal_48d_partly_cloudy_1k.hdr",
+      "bytes": 1637206,
+      "sha256": "5477b7dbb2aea4a6947cb36b96339c119f90bf36a03b039af3254b5e6a22896d"
+    },
+    "runtime": {
+      "file": "gigos-park.webp",
+      "bytes": 122024,
+      "sha256": "d76aa7b1f3582869334f8a50629b15c96dc2e87864264bb3564b4e4426b0398c"
+    }
+  },
+  {
+    "id": "periwinkle_plant",
+    "title": "Periwinkle Plant",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "source": "https://polyhaven.com/a/periwinkle_plant",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "fileManifest": "https://api.polyhaven.com/files/periwinkle_plant",
+    "metadata": "https://api.polyhaven.com/info/periwinkle_plant",
+    "delivery": "Bundled with Doltone",
+    "styling": "The flower selection, season and arrangement are illustrative event styling.",
+    "use": "Pink five-petal flowers, broad leaves and branching stems",
+    "derivation": "Keep original LOD0 variants 02 and 05. Preserve their individual shape, colour and opacity. Simplify and quantize the meshes offline, combine the three source colour/opacity pairs into one atlas, and arrange cut stems in metre coordinates.",
+    "originals": [
+      {
+        "file": "periwinkle_plant.gltf",
+        "bytes": 15189,
+        "sha256": "df781eea76123fc6eee97e6e8d466743e3a5fb08e1a2c3f5025a57e090d2cc55",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/periwinkle_plant/periwinkle_plant_1k.gltf",
+        "upstreamMd5": "7a736c4dc3906ea9dbed2baacf6c0b7d"
+      },
+      {
+        "file": "periwinkle_plant.bin",
+        "bytes": 1859752,
+        "sha256": "f039855d84d59f764838285c2b041a5cf255d103afc856e219a62482826d9655",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/periwinkle_plant/periwinkle_plant.bin",
+        "upstreamMd5": "dd2ff3280b0d69c3b03fed2753a6ee84"
+      },
+      {
+        "file": "periwinkle_plant-diff.jpg",
+        "bytes": 349879,
+        "sha256": "32d61084e6c07fa3ca8e03b35b347a12717f971efc90e8fe1185931ee2298c56",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/periwinkle_plant/periwinkle_plant_diff_1k.jpg",
+        "upstreamMd5": "32b2cba340cf12c976f0fb4c26cc5721"
+      },
+      {
+        "file": "periwinkle_plant-alpha.jpg",
+        "bytes": 154029,
+        "sha256": "b8da8db432705c834e35bb6334f21ef420f6b1fdbe02695718a4030f34a9b0ff",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/periwinkle_plant/periwinkle_plant_opacity_1k.jpg",
+        "upstreamMd5": "7c5647821ef85f7d5703a37f8882a0a7"
+      }
+    ],
+    "runtime": {
+      "file": "gigos-cut-botanicals.glb",
+      "bytes": 360484,
+      "sha256": "cc35bd90a62e1f1c6df80aedad4359545901b93dc506754ddbdb222c2659dbe1"
+    }
+  },
+  {
+    "id": "flower_stinkkruid",
+    "title": "Flower Stinkkruid",
+    "authors": {
+      "Jenelle van Heerden": "Photography",
+      "Rico Cilliers": "modeling"
+    },
+    "source": "https://polyhaven.com/a/flower_stinkkruid",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "fileManifest": "https://api.polyhaven.com/files/flower_stinkkruid",
+    "metadata": "https://api.polyhaven.com/info/flower_stinkkruid",
+    "delivery": "Bundled with Doltone",
+    "styling": "The flower selection, season and arrangement are illustrative event styling.",
+    "use": "Yellow button flowers and fine grey-green foliage",
+    "derivation": "Keep original LOD0 variants c and d. Preserve their individual shape, colour and opacity. Simplify and quantize the meshes offline, combine the three source colour/opacity pairs into one atlas, and arrange cut stems in metre coordinates.",
+    "originals": [
+      {
+        "file": "flower_stinkkruid.gltf",
+        "bytes": 7539,
+        "sha256": "92f1b86573d38d4a71a5ae875f52f2a201f932694a4e5e423f5098892f337ed3",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flower_stinkkruid/flower_stinkkruid_1k.gltf",
+        "upstreamMd5": "819470db7e2fc539e0ee01f52809f5ca"
+      },
+      {
+        "file": "flower_stinkkruid.bin",
+        "bytes": 3299376,
+        "sha256": "d3b304eb985d1bf7492e8241a4e36af5bc7950d79882ada234093c0ba686e44b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/flower_stinkkruid/flower_stinkkruid.bin",
+        "upstreamMd5": "eb7cd1b1e4237be592107bd14a2791ff"
+      },
+      {
+        "file": "flower_stinkkruid-diff.jpg",
+        "bytes": 354293,
+        "sha256": "4f7d3a953179013b3ce654ee9707bcd4ddfcd8ef8cc1e2ad568adfa478b0cd38",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_stinkkruid/flower_stinkkruid_diff_1k.jpg",
+        "upstreamMd5": "59a7c5e2079adea1b0fc09cc2ab04eb9"
+      },
+      {
+        "file": "flower_stinkkruid-alpha.jpg",
+        "bytes": 189736,
+        "sha256": "a7b8f4f7d5cf4e06616f3563f68ead806845dab24a2cfe842aba7ff2efe6f323",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_stinkkruid/flower_stinkkruid_alpha_1k.jpg",
+        "upstreamMd5": "6edfb185a128ddb49f5ec9ef5cde2d64"
+      }
+    ],
+    "runtime": {
+      "file": "gigos-cut-botanicals.glb",
+      "bytes": 360484,
+      "sha256": "cc35bd90a62e1f1c6df80aedad4359545901b93dc506754ddbdb222c2659dbe1"
+    }
+  },
+  {
+    "id": "flower_gazania",
+    "title": "Flower Gazania",
+    "authors": {
+      "James Ray Cock": "modeling",
+      "Jenelle van Heerden": "Photography"
+    },
+    "source": "https://polyhaven.com/a/flower_gazania",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "fileManifest": "https://api.polyhaven.com/files/flower_gazania",
+    "metadata": "https://api.polyhaven.com/info/flower_gazania",
+    "delivery": "Bundled with Doltone",
+    "styling": "The flower selection, season and arrangement are illustrative event styling.",
+    "use": "Orange daisy heads, lower branching stems and leaves",
+    "derivation": "Keep original LOD0 variants f and d. Preserve their individual shape, colour and opacity. Simplify and quantize the meshes offline, combine the three source colour/opacity pairs into one atlas, and arrange cut stems in metre coordinates.",
+    "originals": [
+      {
+        "file": "flower_gazania.gltf",
+        "bytes": 19686,
+        "sha256": "73c7f4094f2ad78ddfbe6373f8372ddb736a5d9fc6485db08ae32301edc95a24",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flower_gazania/flower_gazania_1k.gltf",
+        "upstreamMd5": "78053547581103a0630049ab073e93bd"
+      },
+      {
+        "file": "flower_gazania.bin",
+        "bytes": 848136,
+        "sha256": "a3864c51fce2dacb01629a0c364730e5988ac5a7a937acc0e2635c946d786797",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/flower_gazania/flower_gazania.bin",
+        "upstreamMd5": "2ce0f3360d107e2567f8ff47d8fe0d1d"
+      },
+      {
+        "file": "flower_gazania-diff.jpg",
+        "bytes": 435784,
+        "sha256": "9d3022ebe7bfe0493a3e46aad87ea4746ea51df8c8b3e19294f1bb718a3147bb",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_gazania/flower_gazania_diff_1k.jpg",
+        "upstreamMd5": "617b04076469b00d231225d565f520f4"
+      },
+      {
+        "file": "flower_gazania-alpha.jpg",
+        "bytes": 220142,
+        "sha256": "e850150fa4b76dade6dea9eca949250853fbb7b10ce1d583d24be71dd1256464",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flower_gazania/flower_gazania_alpha_1k.jpg",
+        "upstreamMd5": "c1569a5cacaf1210e49ab61f8a8bd4da"
+      }
+    ],
+    "runtime": {
+      "file": "gigos-cut-botanicals.glb",
+      "bytes": 360484,
+      "sha256": "cc35bd90a62e1f1c6df80aedad4359545901b93dc506754ddbdb222c2659dbe1"
+    }
+  }
+]

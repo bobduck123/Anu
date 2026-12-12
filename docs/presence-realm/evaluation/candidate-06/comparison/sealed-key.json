@@ -1,0 +1,72 @@
+{
+  "01-arrival-full-interface": {
+    "A": {
+      "source": "candidate",
+      "sha256": "73b2dfe709399b007c7f0585ae802232c2317fcffb4afa72f2c0019561cf0ebc"
+    },
+    "B": {
+      "source": "baseline",
+      "sha256": "83a03cbcc172a044039d7c28576ddfc8422aa8954ed2ae5de8411d01ff90efb6"
+    }
+  },
+  "02-long-axis": {
+    "A": {
+      "source": "baseline",
+      "sha256": "c0e51d1995fc7c12400cc7d93af04bd49c9e44fcd6b9acfb1a382e59bdce9f91"
+    },
+    "B": {
+      "source": "candidate",
+      "sha256": "eaa87a654fcc6cd762a1cb546fba2e507688b942bc7c50e161f0a7ab57edc56b"
+    }
+  },
+  "04-bridal-table-florals": {
+    "A": {
+      "source": "baseline",
+      "sha256": "0d3d2c8f339d74ea5a55aa2652f06e05c56c75a1b5080c510fd7443e8565ae92"
+    },
+    "B": {
+      "source": "candidate",
+      "sha256": "cb572d411587def1229bd6156eca366d8d30ca41eecf13ccd4c876f764a7573f"
+    }
+  },
+  "05-table-setting-closeup": {
+    "A": {
+      "source": "candidate",
+      "sha256": "abc75b5359bd32a73c34de8502a8ddf67d2cc3c9c7f7f9c4032509ac7280b133"
+    },
+    "B": {
+      "source": "baseline",
+      "sha256": "098b41c7ce20ea7803eebdb39247056ec55466a8fd8afa6fa111ac71694fdcfd"
+    }
+  },
+  "06-chandelier-closeup": {
+    "A": {
+      "source": "baseline",
+      "sha256": "857386a0443dddc76ae56e0613baa5d8afe4114e3b9f3320d05a40e9f198ed73"
+    },
+    "B": {
+      "source": "candidate",
+      "sha256": "d85962cd6642f485d22ecc2b0f52249f4e306db37558f341612d432bb7ae72b2"
+    }
+  },
+  "08-evening-dinner": {
+    "A": {
+      "source": "baseline",
+      "sha256": "39b46df6e549647c7a0ac59410e7b473f98e289d6a04a7e08095609a2dbe9380"
+    },
+    "B": {
+      "source": "candidate",
+      "sha256": "15abdcfa2901863024e50ee769323cd34e59a700dac38ff2564f019d0749c0dd"
+    }
+  },
+  "12-mobile-arrival": {
+    "A": {
+      "source": "baseline",
+      "sha256": "7db45e10725d4ba9dfb9e3fa275cd0beadfe070316461483605759673e119d08"
+    },
+    "B": {
+      "source": "candidate",
+      "sha256": "39095f1a60bcac81a692f45c96b47c755b54bc217e48eb3d63716c80c11858cd"
+    }
+  }
+}

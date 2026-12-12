@@ -1,0 +1,1315 @@
+[
+  {
+    "repo": "hyperfy-xyz/hyperfy",
+    "url": "https://github.com/hyperfy-xyz/hyperfy.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\hyperfy-xyz--hyperfy",
+    "commit": "5d20037435a1d86cda088382bb12737e9f18d5f6",
+    "tree_files": 276,
+    "acquired": true,
+    "license": "GPL-3.0-only",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/core/systems/ClientBuilder.js",
+      "sha256": "16bf1e7e06fa383581153d1a8adc95ee66141cace0f076c6ea22dc268e1590fe"
+    },
+    "companion": {
+      "path": "src/core/systems/ServerNetwork.js",
+      "sha256": "407b5b860c0d4c1903a0c487d2767aede8e396c649d70ebbf5861179ec3f307a"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+      }
+    ],
+    "disposition": "Client placements and authoritative network lifecycle are useful separations. GPL implementation and bundled executable world applications stay standalone.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "b622c0c120e75cd2dde790359aaaaf9cd64d1e7648d0d7ddbb59dcebe65f881d"
+    },
+    "version": "0.16.0",
+    "dependencies": {
+      "@anthropic-ai/sdk": "^0.60.0",
+      "@aws-sdk/client-s3": "^3.859.0",
+      "@fastify/compress": "^8.0.1",
+      "@fastify/cors": "^10.0.1",
+      "@fastify/multipart": "^9.0.1",
+      "@fastify/static": "^8.0.1",
+      "@fastify/websocket": "^11.0.1",
+      "@firebolt-dev/css": "^0.4.3",
+      "@firebolt-dev/jsx": "^0.4.3",
+      "@pixiv/three-vrm": "^3.3.3",
+      "better-sqlite3": "^11.7.2",
+      "d3": "^7.9.0",
+      "dotenv-flow": "^4.1.0",
+      "esbuild-plugin-polyfill-node": "^0.3.0",
+      "eventemitter3": "^5.0.1",
+      "fastify": "^5.0.0",
+      "find-cache-dir": "^5.0.0",
+      "fs-extra": "^11.2.0",
+      "hls.js": "^1.6.1",
+      "jsonwebtoken": "^9.0.2",
+      "knex": "^3.1.0",
+      "livekit-client": "^2.9.9",
+      "livekit-server-sdk": "^2.11.0",
+      "lodash-es": "^4.17.21",
+      "lucide-react": "^0.469.0",
+      "moment": "^2.30.1",
+      "msgpackr": "^1.11.0",
+      "n8ao": "^1.10.0",
+      "nanoid": "^5.0.6",
+      "openai": "^5.12.2",
+      "pg": "^8.16.3",
+      "postprocessing": "^6.36.4",
+      "react": "^19.1.0",
+      "react-colorful": "^5.6.1",
+      "react-dom": "^19.1.0",
+      "ses": "^1.10.0",
+      "source-map-support": "^0.5.21",
+      "three": "^0.173.0",
+      "three-mesh-bvh": "^0.8.3",
+      "yoga-layout": "^3.2.1"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "matrix-org/thirdroom",
+    "url": "https://github.com/matrix-org/thirdroom.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\matrix-org--thirdroom",
+    "commit": "01bc731b057bd2a0e01d2152ad4828c05f1f6302",
+    "tree_files": 1119,
+    "acquired": true,
+    "license": "Apache-2.0",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/engine/network/network.game.ts",
+      "sha256": "6f46c7e96c7a4fe931b9723590e011a9c877866ee495f90c8071009aaffc0cf1"
+    },
+    "companion": {
+      "path": "examples/interactable/js/interactable-example.js",
+      "sha256": "a92ee310852d6ade7e44ad48a3f0bcd1e31caaaa15ff739babe0cefede214793"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549"
+      }
+    ],
+    "disposition": "Resource synchronization and interactable WebSG examples inform boundaries. Matrix accounts and room identity would duplicate ANU.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "2a7c483da110e4656100e12c80dd7a2204603b0c0e3ae624d5110448e0483b17"
+    },
+    "version": "0.0.1",
+    "dependencies": {
+      "3d-tiles-renderer": "https://github.com/matrix-org/3DTilesRendererJS.git#v0.3.9-patch",
+      "@dimforge/rapier3d-compat": "^0.11.2",
+      "@fontsource/inter": "^4.5.12",
+      "@fontsource/noto-serif": "^4.5.10",
+      "@gautemo/vite-plugin-service-worker": "^0.0.3",
+      "@gltf-transform/core": "^2.4.3",
+      "@gltf-transform/extensions": "^2.4.3",
+      "@gltf-transform/functions": "^2.4.3",
+      "@matrix-org/olm": "https://gitlab.matrix.org/api/v4/projects/27/packages/npm/@matrix-org/olm/-/@matrix-org/olm-3.2.14.tgz",
+      "@monaco-editor/react": "^4.4.6",
+      "@radix-ui/react-checkbox": "^1.0.1",
+      "@radix-ui/react-dialog": "^0.1.7",
+      "@radix-ui/react-dropdown-menu": "^0.1.6",
+      "@radix-ui/react-popover": "^1.0.3",
+      "@radix-ui/react-progress": "^0.1.4",
+      "@radix-ui/react-scroll-area": "^0.1.4",
+      "@radix-ui/react-switch": "^0.1.5",
+      "@radix-ui/react-tooltip": "^0.1.7",
+      "@react-aria/interactions": "^3.9.1",
+      "@sentry/react": "^7.13.0",
+      "@sentry/tracing": "^7.13.0",
+      "@thi.ng/malloc": "^6.1.19",
+      "@thirdroom/hydrogen-view-sdk": "0.1.2",
+      "@thirdroom/manifold-editor-components": "^0.0.5",
+      "@thirdroom/ringbuffer": "^0.0.1",
+      "@webxr-input-profiles/assets": "^1.0.13",
+      "bitecs": "NateTheGreatt/bitECS",
+      "classnames": "^2.3.1",
+      "detect-gpu": "^5.0.13",
+      "downshift": "^7.2.0",
+      "draco3dgltf": "^1.5.3",
+      "events": "^3.3.0",
+      "gl-matrix": "^3.4.3",
+      "immer": "^9.0.12",
+      "jotai": "^2.0.2",
+      "kbar": "^0.1.0-beta.40",
+      "ktx-parse": "^0.4.5",
+      "meshoptimizer": "^0.18.1",
+      "monaco-editor": "^0.36.1",
+      "monaco-themes": "^0.4.3",
+      "murmurhash-js": "^1.0.0",
+      "optipng-js": "^0.1.2",
+      "react": "^17.0.2",
+      "react-colorful": "^5.6.1",
+      "react-dnd": "^16.0.1",
+      "react-dnd-html5-backend": "^16.0.1",
+      "react-dom": "^17.0.2",
+      "react-router-dom": "6",
+      "react-virtualized-auto-sizer": "^1.0.6",
+      "react-window": "^1.8.7",
+      "three": "npm:@thirdroom/three@^0.148.3",
+      "yoga-wasm-web": "^0.3.3"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "Stem-Studio/Engine",
+    "url": "https://github.com/Stem-Studio/Engine.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\Stem-Studio--Engine",
+    "commit": "a637ee4e0f9d64fa47c5e271a0d3678a084edcbc",
+    "tree_files": 4827,
+    "acquired": true,
+    "license": "MIT with bundled notices",
+    "classification": "Reference",
+    "implementation": {
+      "path": "client/packages/editor-oss/src/behaviors/BehaviorManager.ts",
+      "sha256": "0173ad12bcf9dd99caf90354af389e34e46302510e6e0cd70fbe86dd498965f2"
+    },
+    "companion": {
+      "path": "client/packages/editor-oss/src/command/AddObjectCommand.js",
+      "sha256": "ab3c3a2d0dbef3037170909acdb5dc711d7e3e8074f590d3e9b45d8440de2051"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "c74470a903244009c59bf9608af63a1605f24cc93f01b664d9b786de18e5fa43"
+      },
+      {
+        "path": "THIRD-PARTY-NOTICES.md",
+        "sha256": "24b42e9fad85fab4116090f864c90556ec9691090683accab0ce9a58a97ed34d"
+      }
+    ],
+    "disposition": "Object behavior lookup and editor commands demonstrate separate abstractions. The full Electron/editor and AI packages exceed the deterministic runtime need.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "f30ba37b861950e71869bcd1f85f7677b5c7ceb85d700aef3b4f87cd93228a1d"
+    },
+    "version": "0.7.3",
+    "dependencies": {
+      "@agentclientprotocol/sdk": "^0.16.1",
+      "@ai-sdk/anthropic": "^3.0.58",
+      "@ai-sdk/google": "^3.0.43",
+      "@ai-sdk/openai": "^3.0.41",
+      "@capacitor/app": "^8.1.0",
+      "@capacitor/browser": "^8.0.3",
+      "@capacitor/splash-screen": "^8.0.1",
+      "@capacitor/status-bar": "^8.0.2",
+      "@colyseus/schema": "^4.0.25",
+      "@dimforge/rapier3d-compat": "^0.19.3",
+      "@discord/embedded-app-sdk": "^2.5.0",
+      "@floating-ui/react": "^0.27.19",
+      "@gltf-transform/core": "^4.3.0",
+      "@gltf-transform/extensions": "^4.3.0",
+      "@gltf-transform/functions": "^4.3.0",
+      "@headlessui/react": "^2.2.10",
+      "@hello-pangea/dnd": "^18.0.1",
+      "@livekit/components-react": "^2.9.21",
+      "@livekit/components-styles": "^1.2.0",
+      "@mediapipe/tasks-vision": "^0.10.35",
+      "@mismerge/core": "^1.2.1",
+      "@mismerge/react": "^1.0.1",
+      "@ni2khanna/capacitor-game-connect": "^8.0.1",
+      "@ni2khanna/uikit": "^1.6.0",
+      "@pixiv/three-vrm": "^3.5.2",
+      "@pmndrs/pointer-events": "^6.6.29",
+      "@querielo/spark": "^2.0.0",
+      "@tanstack/react-query": "^5.100.10",
+      "@three.ez/batched-mesh-extensions": "npm:@querielo/batched-mesh-extensions@^0.0.12",
+      "@tweenjs/tween.js": "^25.0.0",
+      "acorn": "^8.16.0",
+      "acorn-walk": "^8.3.5",
+      "ammo-debug-drawer": "^1.0.1",
+      "ai": "^6.0.116",
+      "axios": "1.15.2",
+      "boring-avatars": "^2.0.4",
+      "cesium": "^1.141.0",
+      "classnames": "^2.5.1",
+      "colyseus.js": "^0.15.28",
+      "comlink": "^4.4.2",
+      "commander": "^14.0.3",
+      "detect-gpu": "^5.0.70",
+      "do.js": "^1.0.0",
+      "dotenv": "^17.4.2",
+      "eventemitter3": "^5.0.4",
+      "get-youtube-id": "^1.0.1",
+      "gifuct-js": "^2.1.2",
+      "greenworks": "^0.1.0",
+      "hls.js": "^1.6.16",
+      "i18next": "^25.10.10",
+      "jolt-physics": "^1.0.0",
+      "jszip": "^3.10.1",
+      "ktx2-encoder": "^0.5.3",
+      "leva": "^0.10.1",
+      "livekit-client": "^2.19.0",
+      "lodash": "^4.18.1",
+      "lru-cache": "^11.3.6",
+      "marked": "^17.0.6",
+      "meshoptimizer": "^1.1.1",
+      "mistreevous": "^4.3.1",
+      "modern-monaco": "^0.4.1",
+      "moment": "^2.30.1",
+      "monaco-editor": "^0.55.1",
+      "multiplex": "^6.7.0",
+      "navcat": "^0.2.0",
+      "noisejs": "^2.1.0",
+      "openai": "^6.37.0",
+      "p-retry": "^7.1.1",
+      "pako": "^2.1.0",
+      "physx-js-webidl": "2.7.2",
+      "prop-types": "^15.8.1",
+      "quarks.core": "npm:@querielo/quarks.core@^0.17.7",
+      "quickselect": "^3.0.0",
+      "react-best-gradient-color-picker": "^3.0.14",
+      "react-fast-marquee": "^1.6.5",
+      "react-i18next": "^16.6.6",
+      "react-icons": "^5.6.0",
+      "react-multi-carousel": "^2.8.6",
+      "react-router": "^7.15.0",
+      "react-router-dom": "^7.15.0",
+      "react-share": "^5.3.0",
+      "react-spinners": "^0.17.0",
+      "reactflow": "^11.11.4",
+      "screenfull": "^6.0.2",
+      "seedrandom": "^3.0.5",
+      "ses": "^1.15.0",
+      "stats-gl": "^4.1.0",
+      "styled-components": "^6.4.1",
+      "three": "0.184.0",
+      "three-bvh-csg": "^0.0.18",
+      "three-mesh-bvh": "^0.9.10",
+      "three.quarks": "npm:@querielo/three.quarks@^0.17.10",
+      "tiny-inflate": "^1.0.3",
+      "toastywave": "^0.1.0",
+      "trim-image-data": "^2.1.0",
+      "usehooks-ts": "^3.1.1",
+      "xstate": "^5.31.1",
+      "yaml": "^2.9.0",
+      "zod": "^4.4.3",
+      "zustand": "^5.0.13"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "ir-engine/ir-engine",
+    "url": "https://github.com/ir-engine/ir-engine.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\ir-engine--ir-engine",
+    "commit": "55f355ca957a8358ad8c862e407a924dcb202f26",
+    "tree_files": 4440,
+    "acquired": true,
+    "license": "CPAL-1.0",
+    "classification": "Reference",
+    "implementation": {
+      "path": "packages/client-core/src/networking/AvatarSpawnSystem.tsx",
+      "sha256": "74f4b3d4be9ef08e582494de683e1a780097fe2526695662082cca9a679204ec"
+    },
+    "companion": {
+      "path": "packages/ecs/src/network/EntityNetworkState.test.tsx",
+      "sha256": "09bd5da4c48a83e0d020023b17eab351eadb314ecce3c8de58c82aea26499eb9"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "24ea71948f1b393c3bf39638d3382fe3dbe01530203a8867b8154a8fa83b922f"
+      }
+    ],
+    "disposition": "Replicated avatar spawning is a comparison point. CPAL and a substantial Feathers/ECS services stack make embedded adoption inappropriate.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "873d46dd6db616cab8ec3fad6acc0a76c3c818b589a78ed1af06540ec354006a"
+    },
+    "version": "0.0.0",
+    "dependencies": {
+      "@aws-sdk/client-ecr": "3.726.1",
+      "@aws-sdk/client-s3": "3.726.1",
+      "@feathersjs/errors": "5.0.5",
+      "@feathersjs/feathers": "5.0.5",
+      "@feathersjs/schema": "5.0.5",
+      "@feathersjs/typebox": "5.0.5",
+      "@google-cloud/artifact-registry": "^3.5.0",
+      "@google-cloud/compute": "^4.11.0",
+      "@google-cloud/networkservices": "^0.7.0",
+      "@google-cloud/storage": "^7.15.0",
+      "@hookstate/core": "4.0.1",
+      "@swc/core": "1.7.35",
+      "app-root-path": "3.1.0",
+      "class-variance-authority": "0.7.1",
+      "cli": "1.0.1",
+      "cycle-import-check": "^1.4.0",
+      "dexie": "^4.0.11",
+      "dotenv": "16.0.3",
+      "history": "^5.3.0",
+      "jsdom": "25.0.1",
+      "jsdom-global": "3.0.2",
+      "minio": "7.1.3",
+      "motion": "12.14.0",
+      "ollama": "^0.5.16",
+      "patch-package": "^8.0.0",
+      "ts-node": "10.9.2",
+      "typescript": "5.6.3"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "Hubs-Foundation/hubs",
+    "url": "https://github.com/Hubs-Foundation/hubs.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\Hubs-Foundation--hubs",
+    "commit": "986d07a758e9d1184cb355385c6460391bd238d0",
+    "tree_files": 1545,
+    "acquired": true,
+    "license": "MPL-2.0",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/bit-systems/audio-zone-system.ts",
+      "sha256": "37a7343d2fe6c4dfd648345805fa87534a3061a142da681d0481457dd256cdcb"
+    },
+    "companion": {
+      "path": "src/bit-systems/entity-persistence-system.ts",
+      "sha256": "434e50e930cd09e0d2e6fa26316c45326086a9344a376dd33c69e5039622cfe3"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "cde215e5b42363eb28ca2462c4558ff4807b38f383c537624c31e44657ac58f4"
+      }
+    ],
+    "disposition": "Audio zones and explicit persistence show how systems can have separate lifecycles. Keep room services and MPL implementation external.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "28525a763f83023597b5bb8d183b0797188132108058787edcf834a91e763c37"
+    },
+    "version": "0.0.1",
+    "dependencies": {
+      "@braintree/sanitize-url": "^6.0.0",
+      "@draft-js-plugins/counter": "^4.1.2",
+      "@draft-js-plugins/editor": "^4.1.3",
+      "@draft-js-plugins/emoji": "^4.6.7",
+      "@draft-js-plugins/hashtag": "^4.2.2",
+      "@draft-js-plugins/linkify": "^4.2.2",
+      "@formatjs/intl-locale": "^2.4.13",
+      "@formatjs/intl-pluralrules": "^4.0.3",
+      "@formatjs/intl-relativetimeformat": "^8.0.1",
+      "@fortawesome/fontawesome-svg-core": "^7.0.0",
+      "@fortawesome/free-solid-svg-icons": "^7.0.0",
+      "@fortawesome/react-fontawesome": "^0.2.3",
+      "@mozilla/lilypad-ui": "1.8.6",
+      "@mozillareality/easing-functions": "^0.1.1",
+      "@popperjs/core": "^2.4.4",
+      "aframe": "github:hubs-foundation/aframe#hubs/master",
+      "ammo-debug-drawer": "github:infinitelee/ammo-debug-drawer",
+      "ammo.js": "github:hubs-foundation/ammo.js#hubs/master",
+      "animejs": "github:hubs-foundation/anime#hubs/master",
+      "bitecs": "github:hubs-foundation/bitECS#hubs-patches",
+      "buffered-interpolation": "github:Infinitelee/buffered-interpolation",
+      "classnames": "^2.2.5",
+      "color": "^3.1.2",
+      "copy-to-clipboard": "^3.0.8",
+      "core-js": "^3.42.0",
+      "dashjs": "^4.7.4",
+      "deepmerge": "^2.1.1",
+      "detect-browser": "^3.0.1",
+      "downshift": "^6.0.5",
+      "draft-js": "^0.11.7",
+      "emoji-picker-react": "^4.4.9",
+      "event-target-shim": "^3.0.1",
+      "form-data": "^3.0.0",
+      "form-urlencoded": "^2.0.4",
+      "history": "^4.7.2",
+      "hls.js": "^0.14.17",
+      "html2canvas": "^1.0.0-rc.7",
+      "js-cookie": "^2.2.0",
+      "jsonschema": "^1.2.2",
+      "jwt-decode": "^2.2.0",
+      "lib-hubs": "github:hubs-foundation/lib-hubs#master",
+      "linkify-it": "^2.2.0",
+      "markdown-it": "^12.3.2",
+      "moving-average": "^1.0.0",
+      "networked-aframe": "github:hubs-foundation/networked-aframe#6093c3a0b2867a9e141cd5c19f7d13dfa7c38479",
+      "nipplejs": "github:hubs-foundation/nipplejs#mr-social-client/master",
+      "node-ensure": "0.0.0",
+      "normalize.css": "^8.0.1",
+      "path-browserify": "^1.0.1",
+      "pdfjs-dist": "5.4.394",
+      "phoenix": "github:gfodor/phoenix-js#master",
+      "postprocessing": "^6.28.7",
+      "prop-types": "^15.7.2",
+      "raven-js": "^3.20.1",
+      "react": "^18.2.0",
+      "react-dom": "^18.2.0",
+      "react-emoji-render": "^0.4.6",
+      "react-hook-form": "^7.43.9",
+      "react-infinite-scroller": "^1.2.2",
+      "react-intl": "^6.4.2",
+      "react-linkify": "^0.2.2",
+      "react-popper-2": "npm:react-popper@^2.2.3",
+      "react-router": "^5.1.2",
+      "react-router-dom": "^5.1.2",
+      "react-textarea-autosize": "^8.2.0",
+      "react-use-css-breakpoints": "^1.0.5",
+      "resize-observer-polyfill": "^1.5.1",
+      "screenfull": "^4.0.1",
+      "sdp-transform": "^2.14.1",
+      "semver": "^7.3.2",
+      "stream-browserify": "^3.0.0",
+      "three": "github:hubs-foundation/three.js#65b5105908f5f135cad25fed07e25f15f3876777",
+      "three-ammo": "github:hubs-foundation/three-ammo",
+      "three-gltf-extensions": "^0.0.14",
+      "three-mesh-bvh": "^0.3.7",
+      "three-pathfinding": "^1.1.0",
+      "three-to-ammo": "github:infinitelee/three-to-ammo",
+      "troika-three-text": "^0.45.0",
+      "url": "^0.11.1",
+      "use-clipboard-copy": "^0.2.0",
+      "uuid": "^3.2.1",
+      "webrtc-adapter": "^7.7.0",
+      "webxr-polyfill": "^2.0.3",
+      "zip-loader": "^1.1.0"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "Hubs-Foundation/spoke",
+    "url": "https://github.com/Hubs-Foundation/spoke.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\Hubs-Foundation--spoke",
+    "commit": "6a198071cf3fdf90f9d58d0a385d7465bfe76b17",
+    "tree_files": 488,
+    "acquired": true,
+    "license": "MPL-2.0 and identified MIT portions",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/editor/History.js",
+      "sha256": "f607bad10feadf6356dc7a6e47953de6f0ab2e38a116fa76a9d48867d3c18826"
+    },
+    "companion": {
+      "path": "src/editor/commands/AddObjectCommand.js",
+      "sha256": "d83a3614560121a8c639eefd9b1fae757f2b4806c9dd0346577984c9e9f91bf1"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "f55cb0eb4eb4be87f16243df448dcaa91df78a714169f1def84ab60ac7303be1"
+      }
+    ],
+    "disposition": "Command history stores reversible edits. The licence only identifies some Three editor-derived portions as MIT. No code extracted.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "95e606d517a8e87c963b7d3f8456a0414f93ed5a602a602adea4499fef5dcc2a"
+    },
+    "version": "0.8.6",
+    "dependencies": {
+      "@babel/runtime": "^7.6.0",
+      "@mozillareality/easing-functions": "^0.1.1",
+      "@mozillareality/three-batch-manager": "^0.1.10",
+      "@mozillareality/three-particle-emitter": "^0.2.2",
+      "@robertlong/gltf-validator": "^2.0.0-dev.3.2",
+      "@sentry/browser": "^5.6.3",
+      "abortcontroller-polyfill": "^1.3.0",
+      "eventemitter3": "^4.0.0",
+      "evergreen-ui": "^4.18.3",
+      "form-data": "^2.5.1",
+      "fuse.js": "^3.4.4",
+      "hls.js": "^0.12.3",
+      "jszip": "^3.2.0",
+      "jwt-decode": "^2.2.0",
+      "markdown-it": "^9.1.0",
+      "mousetrap": "^1.6.3",
+      "phoenix": "^1.4.10",
+      "prop-types": "^15.7.2",
+      "rc-slider": "^8.7.1",
+      "react": "^16.9.0",
+      "react-color": "^2.17.0",
+      "react-contextmenu": "^2.10.0",
+      "react-dnd": "^10.0.2",
+      "react-dnd-html5-backend": "^10.0.2",
+      "react-dom": "^16.9.0",
+      "react-helmet": "^5.2.0",
+      "react-infinite-scroller": "^1.2.4",
+      "react-modal": "^3.10.1",
+      "react-router-dom": "^5.1.2",
+      "react-select": "^3.0.4",
+      "react-toggle": "^4.0.2",
+      "react-virtualized-auto-sizer": "^1.0.2",
+      "react-window": "^1.8.5",
+      "recast-wasm": "^0.1.1",
+      "recharts": "^1.8.5",
+      "styled-components": "4.4.0",
+      "styled-icons": "^8.4.2",
+      "three": "https://github.com/Hubs-Foundation/three.js.git#0f9b0024725f0dd917caa54c2934a4ba1fc12c4f",
+      "three-mesh-bvh": "^0.1.4",
+      "troika-three-text": "^0.44.0",
+      "url-toolkit": "^2.1.6",
+      "use-debounce": "^3.4.0",
+      "use-http": "^0.2.4",
+      "uuid": "^3.3.3"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "playcanvas/engine",
+    "url": "https://github.com/playcanvas/engine.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\playcanvas--engine",
+    "commit": "8ef86f202948b3a7720c3f8b7869f2ca1c2b40de",
+    "tree_files": 3783,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/scene/renderer/forward-renderer.js",
+      "sha256": "9f65310b6ec5f6ba8de10e4012c6335fe13786ad9cebc44d86faf9b6eeb4b5b5"
+    },
+    "companion": {
+      "path": "src/scene/renderer/render-pass-shadow-directional.js",
+      "sha256": "1bd6c0211107f57c6299429b1f08a2c4232e2de95b75b14b41d2c7d392064b85"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "3e14258ac3a5468accc7baf7055ee5f1fad48631d47856840b124dc232f9414f"
+      }
+    ],
+    "disposition": "Forward and shadow passes show where independent frame costs arise. An additional rendering engine would duplicate Three and scene ownership.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "3d8ac1e2d3f25e8c3ca688a091f30495804d0cc4605a93030f86fd4f213d3d08"
+    },
+    "version": "2.25.0-beta.27",
+    "dependencies": {
+      "@types/webxr": "^0.5.24"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "playcanvas/editor",
+    "url": "https://github.com/playcanvas/editor.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\playcanvas--editor",
+    "commit": "0e4bdf70be5572c2a593a770b273edb96d1910c0",
+    "tree_files": 1167,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/editor-api/history.ts",
+      "sha256": "b210dec46dc31cf568a74400249e8df0f42a9a5f808b9d2efb96625d0586a997"
+    },
+    "companion": {
+      "path": "src/editor-api/schema.ts",
+      "sha256": "43631a42de7193206c9fe798d4fc3133aa711059f3d7998fe245224f2c6b6ff1"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "3e14258ac3a5468accc7baf7055ee5f1fad48631d47856840b124dc232f9414f"
+      }
+    ],
+    "disposition": "Editor-facing history and schema support advanced authoring. The full editor brings its own project model and remote services.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "cda1649c04101acf0261db391c036142831347a95241402495f9f7cb7cb494c4"
+    },
+    "version": "2.37.0-beta.0",
+    "dependencies": {
+      "@playcanvas/attribute-parser": "^1.11.2"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "laanlabs/openPlan3D",
+    "url": "https://github.com/laanlabs/openPlan3D.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\laanlabs--openPlan3D",
+    "commit": "05e792bdbb378dd32e9fbe024636d8cea7a7d13d",
+    "tree_files": 1379,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/lib/stores/roomGeometry.ts",
+      "sha256": "7c639b82a58b9590bebaac99d971a2b253c13b6958d8adbfd3a91c3ec3d6294c"
+    },
+    "companion": {
+      "path": "src/lib/stores/versionHistory.ts",
+      "sha256": "e8201afceb1858812f75ca5f15856c15c4fb77916856339002f6490bdf845c4e"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "fadd6de3c0115d76cb4adb83c961b9039d8645981a27bb51faf73e35e197af34"
+      }
+    ],
+    "disposition": "Room boundary calculation and project version history are useful references for architecture editing. A Svelte editor and DXF services remain external.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "b3c01ccbcb9cf6df9ae4183bdf21d8346c4c2cfff512fce93162dfa9965a849b"
+    },
+    "version": "0.9.0",
+    "dependencies": {
+      "dxf-writer": "^1.18.4",
+      "google-auth-library": "11.0.2",
+      "jspdf": "^4.2.1",
+      "jszip": "^3.10.1",
+      "svg-pathdata": "6.0.3",
+      "three-gpu-pathtracer": "0.0.24",
+      "three-mesh-bvh": "0.9.10"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "ch-bas/threejs-sims-house-builder",
+    "url": "https://github.com/ch-bas/threejs-sims-house-builder.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\ch-bas--threejs-sims-house-builder",
+    "commit": "2a31129d2df884863af8ac4b06136adfbb0cfb3e",
+    "tree_files": 1848,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "components/room-organizer/hooks/use-item-placement.ts",
+      "sha256": "35e4af4fdde3e7d966d7bed49bb78422b0c58c8f92b192d6fa714012e4234e41"
+    },
+    "companion": {
+      "path": "components/room-organizer/hooks/use-item-placement.react.test.ts",
+      "sha256": "fab4510e28257a02998c9acf045daf45ff0baece962cbb2754d8ecace160df61"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "45f3b7c6790eb498856324662c880fbc762a4e8a19a4b940c8b9ef55fe0fee24"
+      }
+    ],
+    "disposition": "Hook and placement tests expose snapping, placement mode and keyboard interaction concerns. Keep the Next/React authoring stack outside the renderer.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "54be1c3faa45bb73a0ed5edabb672726e0a276e9e3e449827ce59995e72947c4"
+    },
+    "version": "2.5.0",
+    "dependencies": {
+      "@radix-ui/react-label": "^2.1.17",
+      "@radix-ui/react-slot": "^1.1.0",
+      "class-variance-authority": "^0.7.0",
+      "clsx": "^2.1.1",
+      "next": "^15.5.29",
+      "react": "^18.3.1",
+      "react-dom": "^18.3.1",
+      "tailwind-merge": "^2.6.2",
+      "three": "^0.187.0",
+      "zustand": "^5.1.0"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "pmndrs/uikit",
+    "url": "https://github.com/pmndrs/uikit.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\pmndrs--uikit",
+    "commit": "3663585411ab409161c010046f58e8385e0ef27f",
+    "tree_files": 552,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "packages/uikit/src/text/render/instanced-text.ts",
+      "sha256": "57dbe95702c4f2e42b1a686134d54b6bc30c37b8a1cbc49ebf6e15ff7a0746e1"
+    },
+    "companion": {
+      "path": "packages/uikit/tests/clipping.spec.ts",
+      "sha256": "15ee803d60a47dca4a121b1b751de88db60d33bd1ec09796d994983580092e53"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "fa82aa0a64aa9ae858bf8a535534510e47cea250a757c12f5b0ad0d9859b346c"
+      }
+    ],
+    "disposition": "Glyph instancing and clipping apply to large spatial UIs. The initial world uses native accessible contextual controls.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "17268a773e1ba5be73d7605e36fcf60307dff3b9b596407298e93791c52ad94b"
+    },
+    "version": null,
+    "dependencies": {},
+    "peers": {}
+  },
+  {
+    "repo": "botonddombi/seat-maps-threejs",
+    "url": "https://github.com/botonddombi/seat-maps-threejs.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\botonddombi--seat-maps-threejs",
+    "commit": "ecad27d84fdef1ed028785ddc71faeba6ab7aa45",
+    "tree_files": 41,
+    "acquired": true,
+    "license": "MIT declared in README only",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/engine/SeatMapEngine.ts",
+      "sha256": "0bb502c4e91d3a65376c55379a3a1b5f4a809a5a2b81ca2c9e400f780f43feb4"
+    },
+    "companion": {
+      "path": "src/engine/GridRenderer.ts",
+      "sha256": "578fc76b729026a29a5a748112a1033ec04b307a598a801c3e6667d2ed1bd95f"
+    },
+    "licenseFiles": [
+      {
+        "path": "README.md",
+        "sha256": "dcba14a046052e3d81814ab0914edcdc3d124e9ba5db28612f79cf172af04067"
+      }
+    ],
+    "disposition": "Seat picking and grid layout offer a visual comparison. No standalone licence was present. GigOS retains its existing guest assignments and capacity rules.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "8d9df16355348382090be67eea1ae61052b6bbf6658ac778ba504c8c15b1dd3b"
+    },
+    "version": "0.0.0",
+    "dependencies": {
+      "@tailwindcss/vite": "^4.1.18",
+      "class-variance-authority": "^0.7.1",
+      "clsx": "^2.1.1",
+      "lucide-react": "^0.563.0",
+      "radix-ui": "^1.4.3",
+      "react": "^19.2.0",
+      "react-dom": "^19.2.0",
+      "tailwind-merge": "^3.4.0",
+      "tailwindcss": "^4.1.18",
+      "three": "^0.182.0"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "gkjohnson/three-gpu-pathtracer",
+    "url": "https://github.com/gkjohnson/three-gpu-pathtracer.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\gkjohnson--three-gpu-pathtracer",
+    "commit": "398074a75a0c3ea91d87579c518eb99082c49d4b",
+    "tree_files": 214,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Adopt historical WebGL dependency",
+    "implementation": {
+      "path": "src/webgpu/WaveFrontPathTracer.js",
+      "sha256": "5d70b532e66e0cac45955bc0473c3533d52650176adf6a70fee608aca1b3fe11"
+    },
+    "companion": {
+      "path": "example/basic.js",
+      "sha256": "3187a28b04cd6963a480cb398cb24328c928a607f16bd0ac28c6af41b6facd21"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "d5dd4420c9ee38619d886e64c3c10b61a52daa6cf91dc68648e03be2684379bf"
+      }
+    ],
+    "disposition": "Verified current WebGPU head and historical WebGL distribution. The runtime pins 0.0.24 for the optional progressive preview, subject to its geometry budget. The browser probe produced four accumulated samples.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "985f57f666b518e94494a127acf94a8c761a3f86457e79361d808f9eb4b3eee8"
+    },
+    "version": "0.0.31",
+    "dependencies": {},
+    "peers": {
+      "@react-three/fiber": "^9.0.0",
+      "react": "^19.0.0",
+      "three": ">=0.187.0",
+      "three-mesh-bvh": ">=0.10.1"
+    }
+  },
+  {
+    "repo": "sparkjsdev/spark",
+    "url": "https://github.com/sparkjsdev/spark.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\sparkjsdev--spark",
+    "commit": "9e7ecaffec8122bbec2904223dd92854be8e44a2",
+    "tree_files": 320,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Adopt optional integration",
+    "implementation": {
+      "path": "src/SplatMesh.ts",
+      "sha256": "5a4eca974263f17bf9123d4cbb1ef2bbc5f811f2a6a090f02644c91f95486fc6"
+    },
+    "companion": {
+      "path": "examples/dynamic-lighting/index.html",
+      "sha256": "937936e55746c16ef8116ef41a445f3f30ef3b98eb341e109781edc0041c1a2a"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "c67353b4a38e373f0fde6d74acf02bcf42f0455425b303fb65e3b554a7972a56"
+      }
+    ],
+    "disposition": "The product pins 2.4.0 and displays a 3,542-Gaussian original PLY on a separate solid, editable cabinet. The enabled and removed renderings differed at 195,165 pixels. It loads on explicit request. No real venue survey is claimed.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "700e8e41d09db9d25808dd3ca5c732b96b3bc5b0edc8527dc9869a60cf9b44a2"
+    },
+    "version": "2.4.0",
+    "dependencies": {},
+    "peers": {
+      "three": ">=0.180.0"
+    }
+  },
+  {
+    "repo": "playcanvas/supersplat",
+    "url": "https://github.com/playcanvas/supersplat.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\playcanvas--supersplat",
+    "commit": "ad944eb8aca6eb0eff8c8e9f0e1848b269761b13",
+    "tree_files": 317,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/splat-serialize.ts",
+      "sha256": "aff1b6266b660b607608c9a8e76b428351e7b4d058db8b0b5f8e45b1c80d0f19"
+    },
+    "companion": {
+      "path": "src/editor-command.ts",
+      "sha256": "0e311006a32f1ee163d5dad60d8e7ab60d112c31cc81a897de86a22bddcb218d"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "3e14258ac3a5468accc7baf7055ee5f1fad48631d47856840b124dc232f9414f"
+      }
+    ],
+    "disposition": "Inspected the local editor, File Export PLY command and serialization. The offline handoff is documented in integrations/capture/README.md. Its GUI round trip remains unverified.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "0997cf82c7f6b0e7c06994e3f618bc8a20f6dc60bca6752c0285b1d1ee5363ce"
+    },
+    "version": "3.10.2",
+    "dependencies": {},
+    "peers": {}
+  },
+  {
+    "repo": "pmndrs/postprocessing",
+    "url": "https://github.com/pmndrs/postprocessing.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\pmndrs--postprocessing",
+    "commit": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+    "tree_files": 730,
+    "acquired": true,
+    "license": "Zlib",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/core/EffectComposer.js",
+      "sha256": "73d8655b8de665a68bf37b2c204ae3aee9de38616f3af27c15fb3406561bf652"
+    },
+    "companion": {
+      "path": "src/effects/SSAOEffect.js",
+      "sha256": "ed0eae55e88388b6dc146dd44b782753c9cc47ea0310596794f115049ec8a307"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE.md",
+        "sha256": "eba1d282bc63b682fe8bf5587a0c4ecd675fd45ef41149e4f4f0b8600abf9db9"
+      }
+    ],
+    "disposition": "Composer effect ordering and depth-based AO are relevant. Reusing the existing Three pipeline avoids a second full-screen compositor.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "b07ab9a9fdaf2f56bb4e4d7cba8d3077d251c0d70758740048d75445fa1683f6"
+    },
+    "version": "6.39.6",
+    "dependencies": {},
+    "peers": {
+      "three": ">= 0.168.0 < 0.188.0"
+    }
+  },
+  {
+    "repo": "pmndrs/drei",
+    "url": "https://github.com/pmndrs/drei.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\pmndrs--drei",
+    "commit": "cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823",
+    "tree_files": 598,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/core/MeshReflectorMaterial.tsx",
+      "sha256": "937bd4e779df35ae97d77a57d3472ff249d648f1938eeaa8dbc106a40818a078"
+    },
+    "companion": {
+      "path": "src/core/AccumulativeShadows.tsx",
+      "sha256": "ea71aa3bb7d6f3cccde69af380dfcb887817dfc2f50ea0f04f648cc5c802fbaf"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "09fdf91f06439c7b6d049ada1155947097d354b8285b0c093421f5cc4b88ae8d"
+      }
+    ],
+    "disposition": "Reflector render targets and temporal shadow sampling illustrate resource costs. Adopting React Three Fiber solely for these utilities is unnecessary.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "5cc1bb4a0dc80413442dd6ec85c6dc5428fec0e998f3bef71b98d09fdc5cb976"
+    },
+    "version": "0.0.0-semantic-release",
+    "dependencies": {
+      "@babel/runtime": "^7.26.0",
+      "@mediapipe/tasks-vision": "0.10.17",
+      "@monogrid/gainmap-js": "^3.0.6",
+      "@use-gesture/react": "^10.3.1",
+      "camera-controls": "^3.1.0",
+      "cross-env": "^7.0.3",
+      "detect-gpu": "^5.0.56",
+      "glsl-noise": "^0.0.0",
+      "hls.js": "^1.5.17",
+      "maath": "^0.10.8",
+      "meshline": "^3.3.1",
+      "stats-gl": "^2.2.8",
+      "stats.js": "^0.17.0",
+      "suspend-react": "^0.1.3",
+      "three-mesh-bvh": "^0.8.3",
+      "three-stdlib": "^2.35.6",
+      "troika-three-text": "^0.52.4",
+      "tunnel-rat": "^0.1.2",
+      "use-sync-external-store": "^1.4.0",
+      "utility-types": "^3.11.0",
+      "zustand": "^5.0.1"
+    },
+    "peers": {
+      "@react-three/fiber": "^9.0.0",
+      "react": "^19",
+      "react-dom": "^19",
+      "three": ">=0.159"
+    }
+  },
+  {
+    "repo": "gkjohnson/three-mesh-bvh",
+    "url": "https://github.com/gkjohnson/three-mesh-bvh.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\gkjohnson--three-mesh-bvh",
+    "commit": "6b3a1aaff80b1a84c2f06f7a2ec3cae0160b1425",
+    "tree_files": 234,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Adopt dependency",
+    "implementation": {
+      "path": "src/core/MeshBVH.js",
+      "sha256": "cee3d548b58da7b874d55f73365c099290ddd821fdbfa31a28995cceabaf21f0"
+    },
+    "companion": {
+      "path": "example/shapecast.js",
+      "sha256": "b0cc88e2f3b14e61c38b952fcf2e06479b57aac61458e10438fe9567d03bfd0f"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "1d3749040f96e039579a48dc23e937ab33d00d89beaa9497cac54655eea58959"
+      }
+    ],
+    "disposition": "The upstream scene rendered and changed shape with its indexed dense-mesh query. The product pins 0.9.10 and uses GenerateMeshBVHWorker for its optional preview.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "070ea09201c1d47be9229839b20d306e232705303f88a02edf5fd2fab8e750f0"
+    },
+    "version": "0.10.1",
+    "dependencies": {},
+    "peers": {
+      "three": ">= 0.159.0"
+    }
+  },
+  {
+    "repo": "donmccurdy/glTF-Transform",
+    "url": "https://github.com/donmccurdy/glTF-Transform.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\donmccurdy--glTF-Transform",
+    "commit": "c5cfdeb0d57162b4d920104d2e8c203331f2810b",
+    "tree_files": 559,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Adopt offline asset pipeline",
+    "implementation": {
+      "path": "packages/functions/src/weld.ts",
+      "sha256": "6c7b9ad9fbb689ee41ad6760c7856371888406f1452703b0c40015a2f983b68a"
+    },
+    "companion": {
+      "path": "packages/functions/src/dedup.ts",
+      "sha256": "ad7ca4f9971af45a237244ca5e40d4477bc1e94fde9f70e3d5059abad1c65474"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE.md",
+        "sha256": "c5617386c1f80d20685516dc5626b815d8d644b65a47ee5eedb78abc1c04e2eb"
+      }
+    ],
+    "disposition": "The 4.5.1 offline pipeline produced the three shipped floral GLBs using weld, simplify, prune and dedup. The indexed round-trip fixture reopened with four vertices and six indices.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "cc91895e303273b7cfddaaf1b6d369084330bed190bc5ea9d0d572c4174b48e2"
+    },
+    "version": null,
+    "dependencies": {},
+    "peers": {}
+  },
+  {
+    "repo": "librecorsa/librecorsa",
+    "url": "https://github.com/librecorsa/librecorsa.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\librecorsa--librecorsa",
+    "commit": "645af6608fd190becb601e71355493dd7d9a89f4",
+    "tree_files": 2850,
+    "acquired": true,
+    "license": "AGPL-3.0-or-later",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/lib/replay-clip/clip-codec.ts",
+      "sha256": "535f2ea74c4c0bd6a0a021036ae5630707211f28264d2fcb207b0f229d198f8f"
+    },
+    "companion": {
+      "path": "src/lib/replay-clip/clip-export.ts",
+      "sha256": "0e7b9dbcf492451dae40b2e66a4b5d7edb918b927ed0db8f3105d24a2b10b3d9"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "fd486b08ef96d4680fc9e9b45c2e98aa0e7d2350cb4518c82964950a48b7610f"
+      }
+    ],
+    "disposition": "Simulation replay separates recording from playback. No AGPL or bundled car, track, muxer or capture asset is extracted.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "50aebd0863d8e97acee86091c1af284a4b5e2bd7dc1e88bd28c15f1a0522f833"
+    },
+    "version": "0.2.0",
+    "dependencies": {
+      "@formatjs/icu-messageformat-parser": "3.5.23",
+      "@simplewebauthn/browser": "^14.0.0",
+      "@simplewebauthn/server": "^14.1.0",
+      "@takram/three-atmosphere": "^0.19.1",
+      "@takram/three-clouds": "^0.7.6",
+      "@takram/three-geospatial": "^0.9.1",
+      "lucide-react": "^1.82.0",
+      "meshoptimizer": "^1.3.0",
+      "next": "^16.5.1",
+      "postprocessing": "^6.39.6",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "three": "0.187.0",
+      "use-intl": "4.15.1"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "colyseus/colyseus",
+    "url": "https://github.com/colyseus/colyseus.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\colyseus--colyseus",
+    "commit": "58b87891c927e0d477552448ae8a9de01e7aedfa",
+    "tree_files": 737,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "packages/core/src/Room.ts",
+      "sha256": "c72ef7c5b0fac52efe7125ed7a17fa776926e66f35240749c5dfa7dfedf35c58"
+    },
+    "companion": {
+      "path": "packages/example/src/MyRoom.ts",
+      "sha256": "ce58f3a9293449a6ff2c305c2418626e870f863c5a36c21ecfe27973400657c8"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "21175f650467f0cefa572c1ef1b516a950e6b894ca9ca0a26cfe493992ebdd41"
+      }
+    ],
+    "disposition": "Authoritative messages, session reconnection and state patches fit a room transport. Its room state alone is insufficient for durable lot revision history.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "fcd55a20a2f8e83ce1b0edd77e7259b227ee337c4b5246b0fd35b6b6ae958009"
+    },
+    "version": "0.18.1",
+    "dependencies": {},
+    "peers": {}
+  },
+  {
+    "repo": "dimforge/rapier",
+    "url": "https://github.com/dimforge/rapier.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\dimforge--rapier",
+    "commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+    "tree_files": 2017,
+    "acquired": true,
+    "license": "Apache-2.0",
+    "classification": "Isolated integration",
+    "implementation": {
+      "path": "bindings/typescript/src.ts/control/character_controller.ts",
+      "sha256": "ddb1788afdf5df6dc0558870437f5a1cedf76c861128eeebcda9772004b42705"
+    },
+    "companion": {
+      "path": "bindings/bevy_rapier/src/control/character_controller.rs",
+      "sha256": "1c9d13dcb9d2c95864f7bff0af0a4f172ee1faee49c3582f67cbf076bedae796"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "86ae51c591e742d80ce56823d35e2e176b53e38a99bd8499c85dae31ef4fe1f7"
+      }
+    ],
+    "disposition": "Rapier compatibility WASM was exercised by a dynamic sphere settling on a floor. Native and JavaScript distributions have different build requirements.",
+    "manifest": {
+      "path": "Cargo.toml",
+      "sha256": "390f3a4590496ea1c9a50dec7f74cb589d6e5e2e75cc8952f17b320462edb3b1"
+    }
+  },
+  {
+    "repo": "pmndrs/react-three-rapier",
+    "url": "https://github.com/pmndrs/react-three-rapier.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\pmndrs--react-three-rapier",
+    "commit": "ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98",
+    "tree_files": 121,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "packages/react-three-rapier/src/components/Physics.tsx",
+      "sha256": "009a9b21a8996fb02e3044c2cd321fae3a252250a92883d651ebdfce42ba108d"
+    },
+    "companion": {
+      "path": "demo/src/examples/active-collision-types/ActiveCollisionTypesExample.tsx",
+      "sha256": "b5f3824720fbab63070cb2528cb791037e17e693f5936386731f544696b63107"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "978e8e1b1678b5e73758171a2d1a3cc1b2732495874a5e82d4a73a290e66158b"
+      }
+    ],
+    "disposition": "R3F lifecycle integration is appropriate in component-driven scenes. The imperative Presence renderer can use the underlying physics bindings directly.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "363f60d395cb0bbbe6682ccad5694bba7a8137c47cf8ab84b4832dda93bcc89d"
+    },
+    "version": "0.1.0",
+    "dependencies": {
+      "@babel/core": "7.17.10",
+      "@babel/preset-env": "7.17.10",
+      "@babel/preset-react": "7.16.7",
+      "@babel/preset-typescript": "7.16.7",
+      "@changesets/cli": "2.27.1",
+      "@commitlint/cli": "17.1.2",
+      "@commitlint/config-conventional": "17.1.0",
+      "@manypkg/cli": "0.19.1",
+      "@preconstruct/cli": "2.8.8",
+      "@testing-library/dom": "10.4.0",
+      "@testing-library/react": "16.2.0",
+      "@vitejs/plugin-react": "4.3.4",
+      "@vitest/ui": "3.0.4",
+      "jsdom": "24.0.0",
+      "prettier": "2.7.1",
+      "simple-git-hooks": "2.8.0",
+      "typedoc": "0.23.24",
+      "typescript": "5.7.3",
+      "vitest": "3.0.4",
+      "vitest-canvas-mock": "0.3.3"
+    },
+    "peers": {}
+  },
+  {
+    "repo": "pmndrs/ecctrl",
+    "url": "https://github.com/pmndrs/ecctrl.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\pmndrs--ecctrl",
+    "commit": "e2cab804f9f15661a642e76f52d09f0b2db63f35",
+    "tree_files": 74,
+    "acquired": true,
+    "license": "MIT and example-specific NOTICE",
+    "classification": "Reference",
+    "implementation": {
+      "path": "src/character/Ecctrl.tsx",
+      "sha256": "94ad67db709d7797c3d95ab2a66388d7c3d4f3c5b01982944934533878fc52a1"
+    },
+    "companion": {
+      "path": "src/character/animation/EcctrlAnimationStateController.tsx",
+      "sha256": "e35708c0fde4e37f65b718d6c79148033c686364fbc2ac4493cd96b3e8fd9e6a"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "efedd597dc8e1b76aeb6bf69b5e3831fef3286af4d91df9ea54970a2a09578d5"
+      },
+      {
+        "path": "NOTICE",
+        "sha256": "412b7a1011850e2d5d5bb7e3a06dec8ba5b44f7899c74a3514e3cdc39913757b"
+      }
+    ],
+    "disposition": "Grounded character control and animation state are useful for embodiment. The R3F/Rapier/Zustand component stack is optional; example animation provenance is separate.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "09c9d03454b38e8faa479476e1a4fa2983b0c8787fb15b8e8e5a05e4c8938882"
+    },
+    "version": "2.0.2",
+    "dependencies": {
+      "zustand": "^5.0.14"
+    },
+    "peers": {
+      "@react-three/drei": ">=10.7",
+      "@react-three/fiber": ">=9.4",
+      "@react-three/rapier": ">=2.2.0",
+      "leva": ">=0.10.1",
+      "react": ">=19.2.7",
+      "react-dom": ">=19.2.7",
+      "three": ">=0.184.0"
+    }
+  },
+  {
+    "repo": "pixiv/three-vrm",
+    "url": "https://github.com/pixiv/three-vrm.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\pixiv--three-vrm",
+    "commit": "52e006029a3180f004a3fcbcdbfe2cb8ee193d89",
+    "tree_files": 474,
+    "acquired": true,
+    "license": "MIT",
+    "classification": "Reference",
+    "implementation": {
+      "path": "packages/three-vrm/src/VRMLoaderPlugin.ts",
+      "sha256": "035e714421290040148166ecc68abfd1f5cf16427f7ac42d70d10c70b00cb1ac"
+    },
+    "companion": {
+      "path": "packages/three-vrm-core/examples/expressions.html",
+      "sha256": "2009a6e20cacc6d2e47d265dcafbd28c87d045be7b13565f742efa913597336e"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "b100ea9e0fea5866b52583374c410638b836167265619f30996b610ad82c2960"
+      }
+    ],
+    "disposition": "A GLTFLoader plugin provides humanoid, expression and spring-bone hooks. Individual avatar usage rights and model performance need asset-specific checks.",
+    "manifest": {
+      "path": "package.json",
+      "sha256": "53f57204c15c580b8ed02e91879aa9c13b9b7a1f4282cf22b852923127cc8dff"
+    },
+    "version": null,
+    "dependencies": {},
+    "peers": {}
+  },
+  {
+    "repo": "livekit/livekit",
+    "url": "https://github.com/livekit/livekit.git",
+    "path": "C:\\Dev\\reference\\presence-realm-20261212\\livekit--livekit",
+    "commit": "a8a97d4b0fa313c167163d8b036e019c3aeda76f",
+    "tree_files": 589,
+    "acquired": true,
+    "license": "Apache-2.0",
+    "classification": "Reference",
+    "implementation": {
+      "path": "pkg/rtc/room.go",
+      "sha256": "eabfedc7f642821947871502a1adecd175ef7b5e64555ca29e7cafc7c0957928"
+    },
+    "companion": {
+      "path": "pkg/routing/roommanager.go",
+      "sha256": "5d3d7b3bd55da328cc75c7074b6eaa8010a695c198969fc08ac935c24fd0582e"
+    },
+    "licenseFiles": [
+      {
+        "path": "LICENSE",
+        "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+      },
+      {
+        "path": "NOTICE",
+        "sha256": "6be5b57f1d03badf1d8e7d58d56c556bc0a89b7ed2329ec814c1905f4cfe6f4a"
+      }
+    ],
+    "disposition": "Dedicated SFU room and media routing can support consented voice. Delivering voice still needs application-issued grants, user opt-in and a configured media service.",
+    "manifest": {
+      "path": "go.mod",
+      "sha256": "59b7d43921d7175c3200c18b9e1a895fd9e10f6dec39089fcdd5f2b136bab9bb"
+    }
+  }
+]

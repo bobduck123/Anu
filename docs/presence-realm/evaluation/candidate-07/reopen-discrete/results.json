@@ -1,0 +1,30 @@
+{
+  "scenario": "reopen",
+  "adapter": "discrete",
+  "revision": "candidate-07",
+  "utc": "2026-12-12T06:56:42.043Z",
+  "runs": [],
+  "errors": [],
+  "browser": "147.0.7727.15",
+  "reopenedPublic": {
+    "rev": 1,
+    "lot": "doltone",
+    "preset": "day",
+    "pos": [
+      -4,
+      0,
+      -2.6
+    ]
+  },
+  "reopenedPrivate": {
+    "rev": 4,
+    "lot": "doltone-design",
+    "preset": "dusk",
+    "pos": [
+      -4,
+      0,
+      -2.6
+    ]
+  },
+  "matches": true
+}

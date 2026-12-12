@@ -1,0 +1,83 @@
+{
+  "envelope": "presence.local-realm-draft/1",
+  "status": "DRAFT_NOT_PUBLISHED",
+  "candidate": {
+    "schema_version": "presence-experience-manifest-v1",
+    "experience": {
+      "room_id": 1,
+      "slug": "doltone",
+      "owner_tenant_id": 1,
+      "experience_type": "spatial"
+    },
+    "publication": {
+      "status": "published",
+      "config_version": 1,
+      "published_at": "1970-01-01T00:00:00Z",
+      "content_sha256": "dffe64b6593ffaaca7e5378a935658d6c667846f21cfac5c3a68625ed4c2a53f"
+    },
+    "scene": {
+      "module_id": "presence.world.realm",
+      "module_version": "1.0.0",
+      "runtime": {
+        "min_version": "1.0.0",
+        "max_version_exclusive": "2.0.0"
+      },
+      "parameter_schema_id": "presence_world_realm_v1",
+      "parameters": {
+        "realm_id": "presence-local",
+        "lot_id": "doltone",
+        "seed_schema": 1,
+        "seed_revision": 1,
+        "seed_sha256": "474b17e3ef782a922972a14f22b0cd0d85fb71c04a83271fcfe4304741e272c8",
+        "units": "m"
+      }
+    },
+    "assets": [
+      {
+        "id": "floor_plan",
+        "version": "1.0.0",
+        "uri": "https://presence.example.test/realm/doltone/floor-plan.svg",
+        "media_type": "image/svg+xml",
+        "byte_size": 38505,
+        "sha256": "ed8c87c2b34b353a8edba7db3e4d05c1dba9f71eb2573aa42b59547bd7a2dce7",
+        "role": "fallback"
+      }
+    ],
+    "bindings": [],
+    "navigation": {
+      "initial_scene": "lot",
+      "scenes": [
+        {
+          "id": "lot",
+          "label": "Doltone House · Hyde Park Ballroom"
+        }
+      ],
+      "transitions": []
+    },
+    "interactions": [
+      {
+        "event": "presence.entity.entered",
+        "state_scope": "transient"
+      },
+      {
+        "event": "experience.selection.changed",
+        "state_scope": "session"
+      }
+    ],
+    "initial_state": {
+      "scene_id": "lot",
+      "selected_line_id": null,
+      "selected_station_id": null
+    },
+    "performance": {
+      "target_fps": 60,
+      "max_texture_mb": 256,
+      "max_draw_calls": 1600
+    },
+    "fallbacks": {
+      "reduced_motion": "minimal",
+      "no_webgl": "static_asset",
+      "static_asset_id": "floor_plan"
+    }
+  }
+}

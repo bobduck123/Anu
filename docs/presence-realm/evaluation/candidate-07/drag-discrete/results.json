@@ -1,0 +1,143 @@
+{
+  "scenario": "drag",
+  "adapter": "discrete",
+  "revision": "candidate-07",
+  "utc": "2026-12-12T06:56:33.025Z",
+  "runs": [],
+  "errors": [],
+  "browser": "147.0.7727.15",
+  "publicStart": {
+    "rev": 1,
+    "lot": "doltone",
+    "preset": "day",
+    "pos": [
+      -4,
+      0,
+      -2.6
+    ]
+  },
+  "before": {
+    "rev": 2,
+    "lot": "doltone-design",
+    "preset": "dusk",
+    "pos": [
+      -4,
+      0,
+      -2.6
+    ]
+  },
+  "sharedLight": {
+    "rev": 2,
+    "lot": "doltone-design",
+    "preset": "dusk",
+    "pos": [
+      -4,
+      0,
+      -2.6
+    ]
+  },
+  "dragWithPeer": {
+    "peerCount": 1,
+    "cost": {
+      "n": 14,
+      "p50": 6.4000000059604645,
+      "p95": 15.799999997019768,
+      "p99": 15.799999997019768,
+      "values": [
+        15.799999997019768,
+        8,
+        6.600000008940697,
+        6.5,
+        6.700000002980232,
+        6.299999997019768,
+        5.9000000059604645,
+        6.600000008940697,
+        5.899999991059303,
+        7.5,
+        6,
+        6.4000000059604645,
+        5,
+        3.800000011920929
+      ]
+    },
+    "interval": {
+      "n": 13,
+      "p50": 16.599999994039536,
+      "p95": 34.29999999701977,
+      "p99": 34.29999999701977,
+      "values": [
+        34.29999999701977,
+        15.5,
+        16.400000005960464,
+        17.599999994039536,
+        16.400000005960464,
+        16.099999994039536,
+        17.5,
+        16.900000005960464,
+        16,
+        16.599999994039536,
+        17.5,
+        15.400000005960464,
+        17.399999991059303
+      ]
+    },
+    "note": "Recorded while Playwright encoded a walkthrough; diagnostic only."
+  },
+  "drag": {
+    "screen": {
+      "x": 720,
+      "y": 450
+    },
+    "dragId": "wed-t1",
+    "preview": {
+      "ghost": true,
+      "target": [
+        -3.7287246541229955,
+        0,
+        -2.6000000000000005
+      ]
+    },
+    "http": 200,
+    "feedback": "Position saved.",
+    "after": {
+      "rev": 3,
+      "lot": "doltone-design",
+      "preset": "dusk",
+      "pos": [
+        -3.75,
+        0,
+        -2.6
+      ]
+    }
+  },
+  "remoteAfterDrag": {
+    "rev": 3,
+    "lot": "doltone-design",
+    "preset": "dusk",
+    "pos": [
+      -3.75,
+      0,
+      -2.6
+    ]
+  },
+  "publicAfter": {
+    "rev": 1,
+    "lot": "doltone",
+    "preset": "day",
+    "pos": [
+      -4,
+      0,
+      -2.6
+    ]
+  },
+  "undone": {
+    "rev": 4,
+    "lot": "doltone-design",
+    "preset": "dusk",
+    "pos": [
+      -4,
+      0,
+      -2.6
+    ]
+  }
+}

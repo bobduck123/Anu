@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Two independent sessions see each other. Visitor cannot open Build.",
+    "Signed-in designer selected a real banquet table and changed its finish.",
+    "Undo, redo and a browser reload preserve the authored revision.",
+    "Designer explicitly approved a local public revision.",
+    "The other browser reads the approved layout revision."
+  ],
+  "errors": [],
+  "browser": "147.0.7727.15"
+}

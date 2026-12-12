@@ -1,0 +1,222 @@
+[
+  {
+    "id": "modern_arm_chair_01",
+    "title": "Upholstered oak-frame chair",
+    "author": "Vibrant Nordic",
+    "category": "furniture",
+    "source": "https://polyhaven.com/a/modern_arm_chair_01",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "library": "C:\\Dev\\reference\\presence-realm-20261212\\assets\\modern_arm_chair_01",
+    "use": "curated standalone glTF available for authoring",
+    "files": [
+      {
+        "path": "modern_arm_chair_01_1k.gltf",
+        "bytes": 5121,
+        "md5": "a5ce303bc2962fe98b733fcdfa5a842b",
+        "sha256": "d31be520add2603447b43acedbdacf9516866f7c89e9ea9230c9edbac9cc6e6a",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_arm_chair_01/modern_arm_chair_01_1k.gltf"
+      },
+      {
+        "path": "textures/modern_arm_chair_01_pillow_nor_gl_1k.jpg",
+        "bytes": 302377,
+        "md5": "6804f34108fcc755f0c84dd3c638270c",
+        "sha256": "2717b9d22e1d3533e3c7436a0230b00b1d25bf396246679825c8db08edaba0a8",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_nor_gl_1k.jpg"
+      },
+      {
+        "path": "textures/modern_arm_chair_01_legs_nor_gl_1k.jpg",
+        "bytes": 560864,
+        "md5": "7cece7eccf75588af5b5df9b095d2c97",
+        "sha256": "af328e8530884907cf0d38a675338bb4e2b03c56ed2d21eb5abf505bb67c11de",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_nor_gl_1k.jpg"
+      },
+      {
+        "path": "textures/modern_arm_chair_01_pillow_arm_1k.jpg",
+        "bytes": 321223,
+        "md5": "772495ddbf26ca3de4b31298f10113b9",
+        "sha256": "fec333290ddfd70e78428251874d30d5410d6d0a956dd84922b0d3f3596e4b7a",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_arm_1k.jpg"
+      },
+      {
+        "path": "textures/modern_arm_chair_01_legs_diff_1k.jpg",
+        "bytes": 460937,
+        "md5": "778f1897e07ff81b2bc338f3d463ad1f",
+        "sha256": "6291421a8db6cd9bbbc8c141aa087465d698427249f813d24c6e5ccdbf0bf536",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_diff_1k.jpg"
+      },
+      {
+        "path": "textures/modern_arm_chair_01_legs_arm_1k.jpg",
+        "bytes": 577931,
+        "md5": "9c69cb001df175bddf6d1c2436567fb7",
+        "sha256": "c76b65200a52cf649a865baf7f879dc34277b923edaac7ec8164eaf7c51c935d",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_arm_1k.jpg"
+      },
+      {
+        "path": "modern_arm_chair_01.bin",
+        "bytes": 240728,
+        "md5": "5a8f2ea1c79ea484140e484b2a621670",
+        "sha256": "8755f2f498c0bb165660379d1b045465751c16bbeaf553c8dd76bb14c16d1ff6",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_arm_chair_01/modern_arm_chair_01.bin"
+      },
+      {
+        "path": "textures/modern_arm_chair_01_pillow_diff_1k.jpg",
+        "bytes": 228851,
+        "md5": "2e4f64c633c3cb1656ad3eabdb3f0607",
+        "sha256": "f1935436b460ad5c03ac7ff9d1e1b4aaedcdc9a503d79c257beb8cdac2e9e1f7",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_diff_1k.jpg"
+      }
+    ]
+  },
+  {
+    "id": "industrial_wall_sconce",
+    "title": "Brass and black steel wall light",
+    "author": "Ulan Cabanilla",
+    "category": "lighting",
+    "source": "https://polyhaven.com/a/industrial_wall_sconce",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "library": "C:\\Dev\\reference\\presence-realm-20261212\\assets\\industrial_wall_sconce",
+    "use": "curated standalone glTF available for authoring",
+    "files": [
+      {
+        "path": "industrial_wall_sconce_1k.gltf",
+        "bytes": 4961,
+        "md5": "39c1dd9ad11422e3a55673989c150270",
+        "sha256": "d36361a9163c9543546f17de223de27db53423ea6aa905b75609142f45af2893",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_wall_sconce/industrial_wall_sconce_1k.gltf"
+      },
+      {
+        "path": "textures/industrial_wall_sconce_nor_gl_1k.jpg",
+        "bytes": 205591,
+        "md5": "7f50c6c2ad0b75cc3b55c6cdf3b4d9b1",
+        "sha256": "5f5e1f2c6028af264fdfcc55d34599a30bf74d8d4828eec10c4fdafb693d83e9",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_nor_gl_1k.jpg"
+      },
+      {
+        "path": "textures/industrial_wall_sconce_diff_1k.jpg",
+        "bytes": 445573,
+        "md5": "00a9741f896c002be1fb4307a16c834d",
+        "sha256": "756fbb7af2d61a092f923804f0f5cf9ef111a38fa5c85a732cc54388c7dcfc77",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_diff_1k.jpg"
+      },
+      {
+        "path": "textures/industrial_wall_sconce_arm_1k.jpg",
+        "bytes": 545385,
+        "md5": "c877d7c8b3199e6c9cbeaa6c86a18d8f",
+        "sha256": "75e1b42f50fda1570955eb40b60089e7857283914584ac71ac8d5155a29d31df",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_arm_1k.jpg"
+      },
+      {
+        "path": "textures/industrial_wall_sconce_bulb_diff_1k.jpg",
+        "bytes": 364889,
+        "md5": "0ffbe4a8ccece6a89f820ed128827e66",
+        "sha256": "638dfdf1eaa394c7e300c46b9297769669604b98229882130c33b2d7d610ff9c",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_wall_sconce/industrial_wall_sconce_bulb_diff_1k.jpg"
+      },
+      {
+        "path": "industrial_wall_sconce.bin",
+        "bytes": 275052,
+        "md5": "0a3eac103bc90f9eb2d9151e487c1e79",
+        "sha256": "4e015509aa8c1ecfdac50b6cf24336c996dedb2a254f360c20a397cc2b39dc57",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/industrial_wall_sconce/industrial_wall_sconce.bin"
+      }
+    ]
+  },
+  {
+    "id": "ornate_mirror_01",
+    "title": "Gilt architectural mirror",
+    "author": "James Ray Cock",
+    "category": "architectural fitting",
+    "source": "https://polyhaven.com/a/ornate_mirror_01",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "library": "C:\\Dev\\reference\\presence-realm-20261212\\assets\\ornate_mirror_01",
+    "use": "curated standalone glTF available for authoring",
+    "files": [
+      {
+        "path": "ornate_mirror_01_1k.gltf",
+        "bytes": 2697,
+        "md5": "834501c79f6045083367606fd8f30c9f",
+        "sha256": "2d9bb949df65d6470395959fb7976af6fcc1b3ad7d85084918ad543ee71850f6",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ornate_mirror_01/ornate_mirror_01_1k.gltf"
+      },
+      {
+        "path": "textures/ornate_mirror_01_arm_1k.jpg",
+        "bytes": 126947,
+        "md5": "0e7d993bec7cc5913bf73f51821b09ad",
+        "sha256": "0efbcf5ffae8afbcea89c3fdd7f82951f03067abe6236388303713273ea44752",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ornate_mirror_01/ornate_mirror_01_arm_1k.jpg"
+      },
+      {
+        "path": "ornate_mirror_01.bin",
+        "bytes": 372772,
+        "md5": "0be4cf0dda17d51c4a279ce4912b1b3f",
+        "sha256": "31ce7eadeb57ffa0d302ea36e4d5de64db91f9a823f1ede8158b45d9ec863a4a",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ornate_mirror_01/ornate_mirror_01.bin"
+      },
+      {
+        "path": "textures/ornate_mirror_01_diff_1k.jpg",
+        "bytes": 115752,
+        "md5": "d2103c8f1e72c86d7911a06da6161cd1",
+        "sha256": "7b131a08fcf21cb823d7c4914829c2c35215612cdadb241387c20657d6b25a62",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ornate_mirror_01/ornate_mirror_01_diff_1k.jpg"
+      },
+      {
+        "path": "textures/ornate_mirror_01_nor_gl_1k.jpg",
+        "bytes": 59073,
+        "md5": "bea34985dd1cc0d3dd20478df6b1e7b3",
+        "sha256": "bfa3a35070f0c5f4fa8e7127ffe536001cc6f65c3896e377d7a2a38f9358d3be",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ornate_mirror_01/ornate_mirror_01_nor_gl_1k.jpg"
+      }
+    ]
+  },
+  {
+    "id": "ceramic_vase_01",
+    "title": "Glazed ceramic vase",
+    "author": "James Ray Cock",
+    "category": "decoration",
+    "source": "https://polyhaven.com/a/ceramic_vase_01",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "library": "C:\\Dev\\reference\\presence-realm-20261212\\assets\\ceramic_vase_01",
+    "use": "curated standalone glTF available for authoring",
+    "files": [
+      {
+        "path": "ceramic_vase_01_1k.gltf",
+        "bytes": 2706,
+        "md5": "8f11b5472424578c2c505dee271a0868",
+        "sha256": "4e2c69eb5bbccf86e9fbf92af438464669d804c1f0eae041ee28651a5b57d91e",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_01/ceramic_vase_01_1k.gltf"
+      },
+      {
+        "path": "textures/ceramic_vase_01_nor_gl_1k.jpg",
+        "bytes": 36504,
+        "md5": "46081f52a4e9bb58d706477318627a22",
+        "sha256": "c35b59d15e0f08db44b0bc8a5870bc65ae781819e5abf0447996d0faf05b7722",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_nor_gl_1k.jpg"
+      },
+      {
+        "path": "textures/ceramic_vase_01_diff_1k.jpg",
+        "bytes": 32351,
+        "md5": "52337c4fedc46490476d46a8950e1d6b",
+        "sha256": "5f7d22178b74a59fe92aa0ccc958b897e2fb80df514eb28b97000097c0e71beb",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_diff_1k.jpg"
+      },
+      {
+        "path": "textures/ceramic_vase_01_arm_1k.jpg",
+        "bytes": 74240,
+        "md5": "14e56f6d0f810525ddcf9305fa09f495",
+        "sha256": "121469880a7900513717685e9035dfc1b04613f85c778ab4e9dba98c1675d660",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_arm_1k.jpg"
+      },
+      {
+        "path": "ceramic_vase_01.bin",
+        "bytes": 272656,
+        "md5": "73f8a0f911f2d377e3b925b0ae9c7d4c",
+        "sha256": "56ffadcafff3f56538d04b0b43c06c9704baeec2ac3ec286ef01c313c82906f0",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ceramic_vase_01/ceramic_vase_01.bin"
+      }
+    ]
+  }
+]

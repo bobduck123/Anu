@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "profile": "standard",
+      "draws": 7,
+      "roomProbe": true,
+      "transmission": 0,
+      "screenRefraction": true,
+      "glError": 0
+    },
+    {
+      "profile": "high",
+      "draws": 4,
+      "roomProbe": true,
+      "transmission": 0.98,
+      "screenRefraction": false,
+      "glError": 0
+    }
+  ],
+  "errors": []
+}

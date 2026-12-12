@@ -1,0 +1,4 @@
+# Preserve the bytes of signed captures, manifests and upstream notices.
+acquisition/** -text whitespace=cr-at-eol
+evaluation/** -text whitespace=cr-at-eol
+acquisition/spark-distribution/NOTICES.txt -text -whitespace

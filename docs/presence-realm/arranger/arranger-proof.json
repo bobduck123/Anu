@@ -1,0 +1,26 @@
+{
+  "browser": "147.0.7727.15",
+  "authorizedLot": "doltone-design",
+  "visitorArrangeHidden": true,
+  "namedTableSets": 20,
+  "gesture": "dragged a chair by pointer",
+  "groupSize": 11,
+  "deltaMeters": [
+    0.25,
+    0
+  ],
+  "namedLayout": {
+    "name": "Evening reception",
+    "revision": 3
+  },
+  "undoVerified": true,
+  "restoredInAdvancedBuild": true,
+  "fixtureKelvinAfterUndoAndRestore": 4100,
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "mobileVisibleCanvasHeight": 523.28125,
+  "seatingDesk": "original local destination requested; isolated routing check",
+  "pageErrors": []
+}

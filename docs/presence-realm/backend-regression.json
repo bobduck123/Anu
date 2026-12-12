@@ -1,0 +1,24 @@
+{
+  "anu-backend-regression": {
+    "tests": 363,
+    "skipped": 0,
+    "failures": 3,
+    "errors": 0,
+    "failing_cases": [
+      "tests.test_presence_setup_request_lifecycle.test_create_preview_uses_customisation_snapshot_and_does_not_publish",
+      "tests.test_presence_setup_request_lifecycle.test_publish_requires_preview_then_makes_public_presence_qr_and_vcard_work",
+      "tests.test_presence_setup_request_lifecycle.test_archive_preserves_setup_request_and_unpublishes_associated_presence"
+    ]
+  },
+  "anu-setup-regression": {
+    "tests": 6,
+    "skipped": 0,
+    "failures": 3,
+    "errors": 0,
+    "failing_cases": [
+      "tests.test_presence_setup_request_lifecycle.test_create_preview_uses_customisation_snapshot_and_does_not_publish",
+      "tests.test_presence_setup_request_lifecycle.test_publish_requires_preview_then_makes_public_presence_qr_and_vcard_work",
+      "tests.test_presence_setup_request_lifecycle.test_archive_preserves_setup_request_and_unpublishes_associated_presence"
+    ]
+  }
+}

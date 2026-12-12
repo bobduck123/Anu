@@ -1,0 +1,49 @@
+{
+  "defaultCaptureRequests": [],
+  "render": {
+    "assetLabel": "Synthetic brass relief",
+    "points": 3542,
+    "state": true,
+    "worldPosition": [
+      -2.6,
+      0.525,
+      16.996000000000002
+    ],
+    "sparkRenderers": 1,
+    "device": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drawCalls": 61,
+    "proxy": {
+      "editable": true,
+      "solid": true,
+      "behavior": "inventory",
+      "active": false,
+      "rotation": 0,
+      "id": "wed-011",
+      "label": "Service sideboard",
+      "position": [
+        -2.6,
+        0,
+        17.35
+      ],
+      "size": [
+        1.6,
+        1.05,
+        0.7
+      ],
+      "material": "wood",
+      "kind": "cabinet"
+    }
+  },
+  "detached": true,
+  "errors": [],
+  "warnings": [
+    "THREE.WebGLProgram: Program Info Log: (445,6-34): warning X3203: signed/unsigned mismatch, unsigned assumed\n\n\n\u0000"
+  ],
+  "foreignRequests": [],
+  "pixelComparison": {
+    "width": 1000,
+    "height": 650,
+    "changedPixels": 195165,
+    "percent": 30.025384615384617
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "browser": "147.0.7727.15",
+  "microphones": "two fake inputs from generated PCM",
+  "beforeMutualOptInConnections": 0,
+  "sessions": [
+    {
+      "remoteAudioPackets": 10,
+      "sentAudioPackets": 10,
+      "receivedAudioEnergy": 0,
+      "receivedPcmPeak": 0.0791344940662384,
+      "panning": "HRTF",
+      "audioContext": "running",
+      "iceServers": 0,
+      "candidateType": "host"
+    },
+    {
+      "remoteAudioPackets": 10,
+      "sentAudioPackets": 10,
+      "receivedAudioEnergy": 0,
+      "receivedPcmPeak": 0.078369140625,
+      "panning": "HRTF",
+      "audioContext": "running",
+      "iceServers": 0,
+      "candidateType": "host"
+    }
+  ],
+  "muteGain": 0,
+  "unmuteGain": 1,
+  "remoteLinksAfterLeave": 0,
+  "embeddedRose": {
+    "drawnInstances": 24,
+    "embeddedImageWidth": 512
+  },
+  "pageErrors": [],
+  "physicalListening": "unverified"
+}

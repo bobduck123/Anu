@@ -1,0 +1,375 @@
+{
+  "ranAt": "2026-12-12T05:53:14.184Z",
+  "base": "http://127.0.0.1:4391",
+  "passed": 29,
+  "total": 29,
+  "results": [
+    {
+      "name": "starts inside the dressed wedding at eye level, no onboarding gate",
+      "pass": true,
+      "ms": 2872,
+      "detail": {
+        "timeToFirstFrameMs": 2872,
+        "eyeHeight": 1.58,
+        "drawCalls": 216,
+        "triangles": 8116961,
+        "firstFrameMs": 2561,
+        "timings": {
+          "architecture": 365,
+          "chandeliers": 14,
+          "lastSyncMs": 3,
+          "probeCompileMs": 1244,
+          "envRenderMs": 148,
+          "envNewPrograms": 2,
+          "pmremMs": 5,
+          "envCaptureMs": 154,
+          "compileMs": 3,
+          "firstComposerMs": 180
+        }
+      }
+    },
+    {
+      "name": "experience: the day strip blends to an atmosphere on the same design (undoable)",
+      "pass": true,
+      "ms": 9168,
+      "detail": {
+        "from": "reception-daylight",
+        "to": "evening-dinner",
+        "undone": true
+      }
+    },
+    {
+      "name": "experience: explore and arrangements popovers; curated view moves the camera",
+      "pass": true,
+      "ms": 3967,
+      "detail": {
+        "moved": [
+          0.5,
+          1.52,
+          -9.2
+        ],
+        "arrangements": 6
+      }
+    },
+    {
+      "name": "design: collections restyle the dressed tables in place; thumbnails render from the model",
+      "pass": true,
+      "ms": 2798,
+      "detail": {
+        "positionsUnchanged": true,
+        "dressing": {
+          "settings": true,
+          "centrepiece": "low",
+          "candles": true,
+          "runner": true,
+          "menus": true,
+          "numberStand": false,
+          "palette": "white-green",
+          "charger": "silver",
+          "candleStyle": "taper"
+        },
+        "thumbnails": 2
+      }
+    },
+    {
+      "name": "design: catalogue is image-led (rendered thumbnails)",
+      "pass": true,
+      "ms": 809,
+      "detail": {
+        "thumbnails": 5
+      }
+    },
+    {
+      "name": "cinematic preview plays in the live room and is interruptible",
+      "pass": true,
+      "ms": 7662,
+      "detail": {
+        "cameraMoved": true,
+        "restoredPreset": "wedding"
+      }
+    },
+    {
+      "name": "accessible list editor adds an item by coordinates; undo removes it",
+      "pass": true,
+      "ms": 2545,
+      "detail": {
+        "before": 265,
+        "afterAdd": 266,
+        "afterUndo": 265
+      }
+    },
+    {
+      "name": "lighting designer: night, blackout, chandeliers switched off",
+      "pass": true,
+      "ms": 1221,
+      "detail": {
+        "daylight": "night",
+        "blinds": "blackout",
+        "chandeliers": false
+      }
+    },
+    {
+      "name": "plan view: click-select a table set, drag it, rotate, duplicate, delete, change linen, undo/redo",
+      "pass": true,
+      "ms": 2105,
+      "detail": {
+        "selected": "wed-t1",
+        "moved": {
+          "dx": 2.25,
+          "dz": 0
+        },
+        "headingAfterRotate": 15,
+        "counts": {
+          "start": 265,
+          "duplicated": 276,
+          "deleted": 265
+        },
+        "linen": "black"
+      }
+    },
+    {
+      "name": "apply a set (cocktail) then back to the wedding; seating auto-assign changes assignments",
+      "pass": true,
+      "ms": 939,
+      "detail": {
+        "cocktailHighboys": 19,
+        "assignedBefore": 202,
+        "afterClear": 0,
+        "afterAutoAssign": 202
+      }
+    },
+    {
+      "name": "timeline: previewing a cue changes the rendered lighting",
+      "pass": true,
+      "ms": 10228,
+      "detail": {
+        "cues": 6,
+        "samples": [
+          {
+            "cue": "Preview cue The room awaits",
+            "meanLuma": [
+              57,
+              49,
+              37
+            ]
+          },
+          {
+            "cue": "Preview cue Celebration",
+            "meanLuma": [
+              52,
+              40,
+              35
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "save creates version 1 on the demo server",
+      "pass": true,
+      "ms": 152,
+      "detail": {
+        "id": "design-8ffdd2a5afc8",
+        "version": 1
+      }
+    },
+    {
+      "name": "seating: CSV import, keyboard swap, capacity change returns guests to the queue (never dropped)",
+      "pass": true,
+      "ms": 750,
+      "detail": {
+        "guests0": 202,
+        "guests1": 204,
+        "swapped": [
+          "Seat 2: Guest 011 (synthetic)",
+          "Seat 3: Guest 010 (synthetic), halal"
+        ]
+      }
+    },
+    {
+      "name": "seat lookup QR: a guest finds only their own table; share links carry no guest data",
+      "pass": true,
+      "ms": 594,
+      "detail": {
+        "answer": "Table 1, seat 2"
+      }
+    },
+    {
+      "name": "QR photos: guest upload (consent), moderation, placement on a photo wall",
+      "pass": true,
+      "ms": 3377,
+      "detail": {
+        "noConsent": 400
+      }
+    },
+    {
+      "name": "quote shows AUD with GST; hold a free Sydney slot; submit a demo request",
+      "pass": true,
+      "ms": 1318,
+      "detail": {
+        "slot": "2027-01-01 Day (08:00–16:00): free",
+        "gstRow": "Fictional AUD prices with GST shown separately. Holds and requests live only in this demo store."
+      }
+    },
+    {
+      "name": "reserve: guided flow uses the same quote; an upgrade changes the indicative total",
+      "pass": true,
+      "ms": 1822,
+      "detail": {
+        "before": "$51,755.00",
+        "withUpgrade": "$53,867.00",
+        "removed": "$51,755.00",
+        "button": "Add · +$2,112.00"
+      }
+    },
+    {
+      "name": "staff presentation: dock drives styling and upgrades; proposal composes real captures",
+      "pass": true,
+      "ms": 6172,
+      "detail": {
+        "before": "$51,557.00",
+        "afterUpgrade": "$53,322.50",
+        "proposalImages": 4,
+        "disclosed": true
+      }
+    },
+    {
+      "name": "staff role approves; client pays simulated deposit; staff confirms and issues handover",
+      "pass": true,
+      "ms": 2421,
+      "detail": {
+        "slot": "2027-01-01 Day (08:00–16:00): free",
+        "finalStatus": "handover"
+      }
+    },
+    {
+      "name": "handover exports: floor plan SVG, CSVs and Presence draft download",
+      "pass": true,
+      "ms": 1350,
+      "detail": [
+        {
+          "file": "floor-plan-ivory-garden-wedding-banquet.svg",
+          "bytes": 36419,
+          "demoLabelled": true
+        },
+        {
+          "file": "inventory-ivory-garden-wedding-banquet.csv",
+          "bytes": 2687,
+          "demoLabelled": true
+        },
+        {
+          "file": "cue-sheet-ivory-garden-wedding-banquet.csv",
+          "bytes": 857,
+          "demoLabelled": true
+        },
+        {
+          "file": "run-sheet-ivory-garden-wedding-banquet.csv",
+          "bytes": 956,
+          "demoLabelled": true
+        },
+        {
+          "file": "presence-draft-ivory-garden-wedding-banquet.json",
+          "bytes": 3335,
+          "demoLabelled": true
+        }
+      ]
+    },
+    {
+      "name": "save → reload by design link restores geometry, transforms and lighting",
+      "pass": true,
+      "ms": 1649,
+      "detail": {
+        "instances": 266,
+        "lighting": "night/blackout"
+      }
+    },
+    {
+      "name": "read-only share link renders and blocks editing",
+      "pass": true,
+      "ms": 5534,
+      "detail": {
+        "readOnly": true,
+        "editBlocked": true,
+        "label": true
+      }
+    },
+    {
+      "name": "no console or page errors during the full flow",
+      "pass": true,
+      "ms": 1,
+      "detail": {
+        "errors": 0
+      }
+    },
+    {
+      "name": "synced GPU frame time at the arrival view (1440×900)",
+      "pass": true,
+      "ms": 3886,
+      "detail": {
+        "gpuFrameMs": 118,
+        "performanceMode": true,
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gpuFps": 8
+      }
+    },
+    {
+      "name": "basic accessibility: named controls, labelled inputs, landmarks, keyboard focus",
+      "pass": true,
+      "ms": 51,
+      "detail": {
+        "unnamedButtons": [],
+        "unlabelled": [],
+        "nav": true,
+        "app": true,
+        "lang": "en-AU",
+        "firstTabStop": "Skip to the accessible list editor",
+        "enterMovesFocusTo": "Select Bridal table — Long bridal table module 2.4 m + 15"
+      }
+    },
+    {
+      "name": "reduced motion is honoured from the OS setting",
+      "pass": true,
+      "ms": 3836,
+      "detail": {
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "mobile 390×844: opens in Experience; Design panel opens as a bottom sheet",
+      "pass": true,
+      "ms": 5478,
+      "detail": {
+        "experience": {
+          "mode": "experience",
+          "cta": true,
+          "strip": 7
+        },
+        "panelBox": {
+          "x": 6,
+          "y": 256,
+          "width": 378,
+          "height": 422
+        },
+        "joystick": true
+      }
+    },
+    {
+      "name": "static fallback page renders plan, inventory and quote",
+      "pass": true,
+      "ms": 333,
+      "detail": {
+        "chars": 3482
+      }
+    },
+    {
+      "name": "no-WebGL browser is redirected to the static fallback and can request a demo booking by form",
+      "pass": true,
+      "ms": 1026,
+      "detail": {
+        "url": "http://127.0.0.1:4391/fallback.html",
+        "slot": "2027-01-02|day",
+        "status": "Request submitted — DEMO / NOT A CONFIRMED RESERVATION. 2027-01-02 · day. Total $57,717.00 incl. GST (fictional). Hold expires 15 Dec 2026, 4:53 pm AEDT. Open this design in the 3D designer"
+      }
+    }
+  ]
+}

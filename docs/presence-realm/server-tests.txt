@@ -1,0 +1,17 @@
+(node:59232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ sessions distinguish visitors from collaborators and keep a private lot out of discovery (60.8062ms)
+✔ one writer wins each revision; exact retries are idempotent; rejected batches are atomic (25.4262ms)
+✔ snapshots, undo, redo, owner-aware history and scoped creation persist after restart (72.9608ms)
+✔ two browsers receive authoritative world and pose updates; voice requires mutual consent in the same lot (32.2615ms)
+✔ ANU owner adapter rechecks upstream lot permission on each mutation and never falls back to invitations (13.2969ms)
+✔ static serving confines files and supports ranged media reads (20.2578ms)
+✔ private design migration preserves earlier edits; only explicit, scoped approval changes the walkthrough (93.2811ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 406.5978

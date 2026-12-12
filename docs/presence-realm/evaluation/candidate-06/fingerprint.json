@@ -1,0 +1,1102 @@
+[
+  {
+    "path": "flora-fauna/backend/app/services/presence_experience_manifest.py",
+    "sha256": "c538638d2e344b02aa6f1ba94c1c9bafc0e884924f8db4957ea41418f5613850"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Fabric025-albedo.webp",
+    "sha256": "2a74431592639bbdd16a726b4143e973df1c7ab2932f1fa49f0b027cfa9e292e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Fabric025-normal.webp",
+    "sha256": "c6533dae64ca1c8951780a21ef2f93fc9027e8a47eccc1ba235cdb7fdd37e41d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Fabric025-roughness.webp",
+    "sha256": "ec1151e5761fdf2ff171d90acb425394ad7b353efa2be43517c4d5f2d6b3cfda"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/FONT-LICENSES.md",
+    "sha256": "f24f83256618cc58c32f753cc6d2785c095b40cc332e27b8b0366a4b8fbd5001"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/gigos-cut-botanicals.glb",
+    "sha256": "cc35bd90a62e1f1c6df80aedad4359545901b93dc506754ddbdb222c2659dbe1"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/gigos-heliophila.glb",
+    "sha256": "1a654f0bd88f2e1412b4c386da7b1b14c291a1f4c545f3b95cc8e1b0846291b2"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/gigos-irradiance.json",
+    "sha256": "eda03eb388f62e368b78d7a2b60cdf30e89b6ff74eecb1cabf86202917fc48c0"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/gigos-jacaranda-distant.webp",
+    "sha256": "64e7843aa1bac30b0c5ce1cec8860b529185c1fa662828eab4122cad17286fba"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/gigos-jacaranda.glb",
+    "sha256": "686a5c175b00a7c16ddf72a287bb8573ba5d5b12d76dfa3698be8388809bc87f"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/gigos-park.webp",
+    "sha256": "d76aa7b1f3582869334f8a50629b15c96dc2e87864264bb3564b4e4426b0398c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/gigos-white-rose.glb",
+    "sha256": "1950444d996c12dc9fd13231786fef0ded931450bd1e5936dceb11502b1a3195"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/instrument-serif.woff2",
+    "sha256": "60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/linen-albedo.webp",
+    "sha256": "37fc2f1c5d99c7ce7c0710495588c04a78ec599522d6eb2b0fcbc2342aaec13b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/linen-normal.webp",
+    "sha256": "2aed41178e644491ea9ef68a2eb47efb88a143c2c669e6ae512bf1861693ff6c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/linen-roughness.webp",
+    "sha256": "2f4b6623bb2a1e4ab9d079b4b62876105b634c9e301fa9b5eeba9b2d87446afd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/linen-source.json",
+    "sha256": "9f7c92d0e4f716a676e89c90b738f0cef4bc359e76028059d452e1d9c52f9ecd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Marble006-albedo.webp",
+    "sha256": "71de7ed15a547e5dddcfa85c0c54f36fed9a4ea5d724cb7015d7265d4a3c43a9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Marble006-normal.webp",
+    "sha256": "0b2071b65c32706393f0b1b5b7a58c3dc764481b86f236315b6789712fade226"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Marble006-roughness.webp",
+    "sha256": "9bc01f6e866f7dd5f4845cef5181cdb7b791d79d7d3bae1f9e749c5fc1b4dca3"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/sources.json",
+    "sha256": "e5ab3f0efd8494ff24b41daf7466a574c391e67a847f812eea7ef3fbae76711b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/studio.hdr",
+    "sha256": "469abc5e6035b6c450bae8adbb448f8d1fa7c51d9e384e501516c28352c91b58"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/synthetic-relief.ply.bin",
+    "sha256": "22ab7965131eb38d2c2f12711cbf1687bc7c1b0ae08ee48c1dd624852eaba839"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Wood051-albedo.webp",
+    "sha256": "670687839a78211a34123c4eb7533b2995315306cdb0ae48c4927024284772ff"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Wood051-normal.webp",
+    "sha256": "ca0efc05b4ae1c4c6d03f7b6ebc63eacfff223841d0d0f0be21dda4caef33570"
+  },
+  {
+    "path": "presence-app/runtimes/realm/assets/Wood051-roughness.webp",
+    "sha256": "ddb2ddb011206bb81021b7cc9266e002e097f5b0066255df22544fab6a3e6a42"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/app.js",
+    "sha256": "15d4e963cb9575db56111faca42aad3df67a466e9bdba7c556f22eec6e626164"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/arrival.js",
+    "sha256": "ec2b4bac97669efaadac73ff70b668079ec89fd890e5d6f7055fcae6274ade3e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/avatar.js",
+    "sha256": "aadf9dbe8bbaeed1689c80fb29cb77f36e9721585aa62ab09fd736ff2fa30d36"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/build-mode.js",
+    "sha256": "c6a26653c5cd44459df2a9d69d116a2eae5c63851173a657f34424aca73a27d3"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/editor.js",
+    "sha256": "7b0cd3a640ca0e518a516f465fb33f3acb7728c190e57b2fe3a7903608f1aad4"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/event-link.js",
+    "sha256": "f6954d328933e228655a7559356b2ff2983cf01ccb6c032ef053f83e2f35efc8"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/fidelity.js",
+    "sha256": "5a869a48e3a453c1b6fe826ac7cfa39a1a2ae07e1c4b1c69cfc0b4d2928ad68a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/geometry.js",
+    "sha256": "6347dd7ad98ad9c732adebfe5e168ad0d553f3b112582397d581ba7fd380ec11"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/index.html",
+    "sha256": "e28258bef580ffa4e5da58c73996f6717d0b3febed9b1e4d4ddd25d29240880c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/light-controls.js",
+    "sha256": "a81ea6205532a23cf97a891f696fb69925a0a29252b2ac0126543ca8d44094a5"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/lights.js",
+    "sha256": "6eb464a9a0f81d33580526d0d1befec76bce87c024cb2adc21399dae1754dbe4"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/materials.js",
+    "sha256": "17fefa63703f9cc29674cf0696fbb7b14ee8299e7652a5ca5ff884a5bb484130"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/motion.js",
+    "sha256": "57ea422267fb49e707696ba7e9775103849400142f55e802225824fa274c8f2f"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/optical-surfaces.js",
+    "sha256": "9d6f8cf0bda37d3e105dc69d694c8cec9886c58bb6f874c03602caa595638d6b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/preview.js",
+    "sha256": "d604f2643bb82f1bad72567bda435ef8541bc87c9085e2d7bcffc721175d3c84"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/probe-volume.js",
+    "sha256": "f19b8b8dd49d944b8e0499ef601398d6592b3d9aba318928a2c7b772c6172ee5"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/realm.css",
+    "sha256": "2a375abfdbc2bff619339e3e61313ea98ec071239a7950306c89f69a3cda831a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/scene.js",
+    "sha256": "a821cb006aa8ad2b717c65f978dacadc8661d30939c0001c6ee61f3b2a170593"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/ui.js",
+    "sha256": "ed67289505098c2259038d29a2e1880975c266f76f50c7dd1274935f86abde1a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/client/voice.js",
+    "sha256": "4faf92d7e86ee4734b2e7e7924ebe442b100b831b28c6a3dada75fa22c87ce5f"
+  },
+  {
+    "path": "presence-app/runtimes/realm/contracts/doltone.draft.json",
+    "sha256": "b97d5462ced4b09b0935734813bd4bcff03c307da7fd9fe3962d336f9600f33d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/contracts/registry.json",
+    "sha256": "63c02194edaa13378c0d986dba738f84c3c41e8c5dda6eef265505f931a0e630"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/app.js",
+    "sha256": "dadc5715f5f2d685385fc1fd3b1d81685e9a0889615d962966ebe62564b49de9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Fabric025-albedo.webp",
+    "sha256": "2a74431592639bbdd16a726b4143e973df1c7ab2932f1fa49f0b027cfa9e292e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Fabric025-normal.webp",
+    "sha256": "c6533dae64ca1c8951780a21ef2f93fc9027e8a47eccc1ba235cdb7fdd37e41d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Fabric025-roughness.webp",
+    "sha256": "ec1151e5761fdf2ff171d90acb425394ad7b353efa2be43517c4d5f2d6b3cfda"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/FONT-LICENSES.md",
+    "sha256": "f24f83256618cc58c32f753cc6d2785c095b40cc332e27b8b0366a4b8fbd5001"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/gigos-cut-botanicals.glb",
+    "sha256": "cc35bd90a62e1f1c6df80aedad4359545901b93dc506754ddbdb222c2659dbe1"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/gigos-heliophila.glb",
+    "sha256": "1a654f0bd88f2e1412b4c386da7b1b14c291a1f4c545f3b95cc8e1b0846291b2"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/gigos-irradiance.json",
+    "sha256": "eda03eb388f62e368b78d7a2b60cdf30e89b6ff74eecb1cabf86202917fc48c0"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/gigos-jacaranda-distant.webp",
+    "sha256": "64e7843aa1bac30b0c5ce1cec8860b529185c1fa662828eab4122cad17286fba"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/gigos-jacaranda.glb",
+    "sha256": "686a5c175b00a7c16ddf72a287bb8573ba5d5b12d76dfa3698be8388809bc87f"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/gigos-park.webp",
+    "sha256": "d76aa7b1f3582869334f8a50629b15c96dc2e87864264bb3564b4e4426b0398c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/gigos-white-rose.glb",
+    "sha256": "1950444d996c12dc9fd13231786fef0ded931450bd1e5936dceb11502b1a3195"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/instrument-serif.woff2",
+    "sha256": "60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/linen-albedo.webp",
+    "sha256": "37fc2f1c5d99c7ce7c0710495588c04a78ec599522d6eb2b0fcbc2342aaec13b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/linen-normal.webp",
+    "sha256": "2aed41178e644491ea9ef68a2eb47efb88a143c2c669e6ae512bf1861693ff6c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/linen-roughness.webp",
+    "sha256": "2f4b6623bb2a1e4ab9d079b4b62876105b634c9e301fa9b5eeba9b2d87446afd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/linen-source.json",
+    "sha256": "9f7c92d0e4f716a676e89c90b738f0cef4bc359e76028059d452e1d9c52f9ecd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Marble006-albedo.webp",
+    "sha256": "71de7ed15a547e5dddcfa85c0c54f36fed9a4ea5d724cb7015d7265d4a3c43a9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Marble006-normal.webp",
+    "sha256": "0b2071b65c32706393f0b1b5b7a58c3dc764481b86f236315b6789712fade226"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Marble006-roughness.webp",
+    "sha256": "9bc01f6e866f7dd5f4845cef5181cdb7b791d79d7d3bae1f9e749c5fc1b4dca3"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/sources.json",
+    "sha256": "e5ab3f0efd8494ff24b41daf7466a574c391e67a847f812eea7ef3fbae76711b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/studio.hdr",
+    "sha256": "469abc5e6035b6c450bae8adbb448f8d1fa7c51d9e384e501516c28352c91b58"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/synthetic-relief.ply.bin",
+    "sha256": "22ab7965131eb38d2c2f12711cbf1687bc7c1b0ae08ee48c1dd624852eaba839"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Wood051-albedo.webp",
+    "sha256": "670687839a78211a34123c4eb7533b2995315306cdb0ae48c4927024284772ff"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Wood051-normal.webp",
+    "sha256": "ca0efc05b4ae1c4c6d03f7b6ebc63eacfff223841d0d0f0be21dda4caef33570"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/assets/Wood051-roughness.webp",
+    "sha256": "ddb2ddb011206bb81021b7cc9266e002e097f5b0066255df22544fab6a3e6a42"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-344RJE56.js",
+    "sha256": "d617395141396744fac0ad5df0b3f87b744ded4533d42fc2d970d266e0e3d86e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-3T6YPALZ.js",
+    "sha256": "0075dee10bb45bd6f5a490367ba92c08f67a1b235ae53170ab387ce7231f4a66"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-3XFQITRI.js",
+    "sha256": "a6c9fcea173b19ff881a691f78b16c9afbc2907681ead59e97dba2b97b65ee9a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-55UWZ4EJ.js",
+    "sha256": "2e061db54a2e895e795392d99e278cb4ed98ef80e3a78491e4aefd92ef1287dc"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-5KPL6XRH.js",
+    "sha256": "2fea8cd82ccf5f06ef0b0268b5d1c4855e6042853f6bba314b69d1c37e854bcd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-5M3KB36H.js",
+    "sha256": "d6fd16af2e411cb2804ef8c49ab294f4f011479c5924e58923b40e8f6e98ac1a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-6XKXCNC4.js",
+    "sha256": "8bc238c95a2878f75c12a1d1c8f32a5cd2059dac1aa7c8ac4ecc5965715f5d1a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-7AD7E236.js",
+    "sha256": "9977b4a0661a84738565e98f0be3ba0628b6136b2760b0c2ac9efd40e9f9d453"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-ABCWSJGM.js",
+    "sha256": "2ec8071cd08da74c32dedd38aad136454b53b61b0ec6e05ae0c0caaf97a5d335"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-AOELVUXH.js",
+    "sha256": "c8b1baa0687d85cc0386e28184b7cd1b61a5c9aa4b5745929f93a4132db98e68"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-ATC3LPTJ.js",
+    "sha256": "cdb8be4bce5795c0ff93fd5b354239988bdbd348e7dde1695b99dec701945132"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-BN3UROBM.js",
+    "sha256": "a5f449090311b49791c102d1b4f6c84ba10334ca7847056b27fb46e3a1783afc"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-CCQQSQQO.js",
+    "sha256": "43fc1dfe9d61d70fa5f84dd734a3c57f976f8af3eb4e46dcd3c3fe69732c5e58"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-CIRXP64O.js",
+    "sha256": "969f753e5bb9e6bd8ea14e2c3b4f4e73599b5d09ea61fe5f3ba91085a81b7c29"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-CXC6NCFD.js",
+    "sha256": "595aa38bba267030828ac709dc5baac67fb46a193348c762fd8be0478910a62d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-D3FQBWQB.js",
+    "sha256": "18ed1defa8559d627f151b4a4f2791a0fc21224504d47679f8391d6325e2f723"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-DEN5EZ4A.js",
+    "sha256": "72c10396e3e1cde13fd4d76809d98ebcdf5a636802b3e51c2f4d7075d0ec03cb"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-DVBV2CHQ.js",
+    "sha256": "493510172d43c9432fdc0a082190c74c5f2dc6c67c77074ba7483f69a919e7f6"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-EEB34J6E.js",
+    "sha256": "aaae576cdb4fe7ec8a502faaba2942a7f4a92c3d6d89d6824359997b1f905fcd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-FBUMFRKE.js",
+    "sha256": "ccd4eb1851dce729b542c0b85b111bf71de01661bc2fba9ef9d62fe226c38d6b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-GE2VURNL.js",
+    "sha256": "cbb4708669222da9fa40ca99f8d068f8ac61a2d7d0931175b3870f103dbfbfaa"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-GQEODB7O.js",
+    "sha256": "35d683b0aabbd8dde3d3a87f10959d0602ec2a8b7cbcdbfac1f7cb533a8796be"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-GRBU22X4.js",
+    "sha256": "a9a84771f2e8aa4127b569f858a52531c7ffd77afba90d61df574d81cbe8219d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-GUNE374K.js",
+    "sha256": "75a7fff6f5c333c823462b699b30aaa8a5c0709361300b800769ae6015f95150"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-HKM4X4RT.js",
+    "sha256": "a1f18bd6bed34f5805b533324ded6a1336bd9705ce7d9dd0af234c50fc0656b6"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-IBEHUKGZ.js",
+    "sha256": "349b2d399517ef7875d0afbd87d1df32b3112bd421ea4c73f34d23a61a92d256"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-MTCFEFDS.js",
+    "sha256": "79f518ad8b19849e367bf4bd53a3b1ca5f6bdb556e6060e6bdf940c69caa005d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-N3JFZ4D5.js",
+    "sha256": "37cf606baa38445597bbf71549d6b987257f06c5faa9b24743bd82e147acc145"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-NAJAK3IF.js",
+    "sha256": "0e37edfdc10f3516961b16aa8620be6def8f3685ca07282ce75970ebb77b790c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-NBWCXOH7.js",
+    "sha256": "29872484a8044f3bd8caf56df254382eed801b3ea66910ce0c9a0d8097646394"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-NRGJUWCF.js",
+    "sha256": "e3529f88f280f2bb0bdfc7e4890338b396da253d49c3bd74dfce13295e362002"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-PJAETSPP.js",
+    "sha256": "5950181dfc7c87db2f6cb6a43988d2e8cea19d281de9aceebf7e7c0acccc57f8"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-PJSAOMD4.js",
+    "sha256": "c745505ca01a4457eba0d7525cf5cde5710e9e4737d193cad681ac61796e8bd0"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-PK6BQBMK.js",
+    "sha256": "ad251425a285828de833b594f7ee9cdaa32e0f5e64c05589d0f82d0a2fa374ed"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-QP7ZU7VP.js",
+    "sha256": "045dff13873d5b903efd8510ec3c9a0df78e675f857d48f1e7e29e078e4da753"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-RIG3D2P5.js",
+    "sha256": "17a99cb91de677d547d43194a0cf161a7612955d740a436f0d58981f154a2290"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-RJR4ZLFW.js",
+    "sha256": "621b599ebd9a80cceb84b53be24ad3186c87a8ff1a0d23d8a69c5358aa173c57"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-RZY2CY3E.js",
+    "sha256": "72d9b9ac8ba9dc358e1bd486931d3a312bda7190f02038c1c44260ff2411a916"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-SUNSMSEM.js",
+    "sha256": "7c45dc2efd9ad507e8d3874de0ee53ce5c41e5cb59c4b262c4af7b19d190d382"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-TK66A7M3.js",
+    "sha256": "a9bfe503bb9c9137b6263cabacbc68641c7bfec8d21e268e482d5e80147b3c79"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-UYELWPRE.js",
+    "sha256": "78bb5e5132b67c5163dfb0e6812a1269c84ad8dcebdac5ec56222624434c8c93"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-V3PALKI7.js",
+    "sha256": "90370ecf4b07c6ef91e6a0d9cb0e0b1e95ccc30cd26f6260b513fd7ede8928ed"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-V7JCBJMS.js",
+    "sha256": "12693cd28c53d43d26322aa05d5e06ae58bf6895f26dacd67bd19b3a37746bd7"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-VC46IEJQ.js",
+    "sha256": "ff9e0dca4365b7b1581e7275f3c6dbcf1474ffb874d81a3375ecf7a835dbaa6f"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-VH24ONHP.js",
+    "sha256": "c20826360efc9c395129323206915ffb69f3678b451fba1901f3154a328961d4"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-VJSQ3TGK.js",
+    "sha256": "1bf797a00d307a0ebd00b4a1b886df1a767382bd1b22daf3efafcbfbbdd3a0ec"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-VPZF3ZKT.js",
+    "sha256": "b1e57516879cd4dcc2d5d3040038766dd26574207afe43a6e044ad30ff2fd05b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-XKMGYUI4.js",
+    "sha256": "c9fb0a4bf1a02c4465233ed27ab8b6da5537a52340433dca88469c54c33f0eaf"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-XQ56VQWX.js",
+    "sha256": "ac934f728da93c4c6939bc29743bd2f84277ab2d385235aba0e77b2f4677d471"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-YKTYZE2I.js",
+    "sha256": "bcce635dcc9caeeee4b337807dfb1917858eae1e11d8c352230bfb25dadc9dfd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-YNAYNMLH.js",
+    "sha256": "7a40ada723a414d08ab8c99ee155872ff7125647f8c6eab1a887d3b257f925e6"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-Z6MXNHRE.js",
+    "sha256": "be6bd0a9150200d51deb4f473fcfc4dca271d5190234a6d886f46698f008756c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-ZJPUWCXD.js",
+    "sha256": "2cf47020506594bd1b22f36c137d0658add878e807fdf06f5a73fbfd00d08b27"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/chunk-ZZGG3NK2.js",
+    "sha256": "941390b05f148562206db830edc727b4988f71142e75df0fff7cd8db03de6a23"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-44WTAOGA.js",
+    "sha256": "d69550adf27e0c6f987d548bf5b481d2833eb366b163b6c13aa5d101a0b7c426"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-6HM55RXG.js",
+    "sha256": "6f1bdbc43b230032dc7f9ecd2b459cfd9526c3778ceff7bd0c748018d1295366"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-74SGWI2T.js",
+    "sha256": "bbe63f7c171fd91188a8692ea169e97928b648e2e485a3411c9dc7205229cd2e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-AJHDTLLO.js",
+    "sha256": "88c9ea7fdd48657ff27d62ab2e904350d22c7999153b7b89d1533d7ab8fee66e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-EY3XOGET.js",
+    "sha256": "169d5882361991abc66f69d8579f3cd9517f44ed63bcae67f034a053be3c0eb9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-LLBMBH6O.js",
+    "sha256": "467789ff325cf85b9891b14ee3a17edc0e4d4383852a5054e5f06602cfd927b0"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-OFHFOUT3.js",
+    "sha256": "4af56197dff1d4735fb2ac40c4ed09af99c8e4091eb42e13a56ab6473b8b2da1"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/EffectComposer-R3DNX4I7.js",
+    "sha256": "59ee070548e960d2eb0922f5ad9d9176b596ee1a4d23ebc70b53bf8c541a83b3"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/fidelity-43Y4SA7L.js",
+    "sha256": "48e4d666bf542b7f4640166a19effc947401fd5ad124d80f9eb142664669970b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/fidelity-6XWHBXF5.js",
+    "sha256": "58658305a6c8ae18e560056fedee984db6acb172637ee2699101a684b6c5e356"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/fidelity-DPSPN2AD.js",
+    "sha256": "093c55cd7ede8dde9117fc55cb5913988cf6282d413a27bab91e404fcdc88ded"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/fidelity-DRTME7TA.js",
+    "sha256": "148e0250cda4c07f8f22be804e51ff48068b1eb004fa6c862d608b4510362e80"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/fidelity-IWBLDLNT.js",
+    "sha256": "5f7cb2e7072fd0c67c0282be75807a2529deaba373bad64068e9ab07a8627884"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/fidelity-UMFYT5G2.js",
+    "sha256": "ccb2ebb92a6ec0abad4724661134a8c93a297fda2ff6bd99aaa27565325602f5"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/fidelity-WV43JWP2.js",
+    "sha256": "033835b7aee097671e65c66f59808f9f70efacff72f9d02ee437980e914fd9bb"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/generateMeshBVH.worker.js",
+    "sha256": "ebbbf465525282f1d760782454c382426bc0e0e0b8d5cfb90a53d3799d43d6d0"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/layer-4MFJRXPB.js",
+    "sha256": "a6390b6bf60f0495c74379f4d734e19e935ee98aceb949f1a37cec3c96f19a65"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/layer-BB7G3EBS.js",
+    "sha256": "30b10fb6b578eb41add4b3fa1d1ff8487ea51ed0d01db2b05b4b1e435c7fb72b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/layer-IJR4PTBC.js",
+    "sha256": "9d978872c833f42403eac3b76561dd5c7e304bd775c38ab99daee8ef02431de8"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/layer-JWHZDBE5.js",
+    "sha256": "e9c73168d17b55b90e2e97927e0fc0055b8e84cc1b6acd7a12c985feb35c6c67"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/layer-KNQW3RKD.js",
+    "sha256": "4bafb3e57bf1e13d665c3681f2ca7edc4e62d45b59abfa1e937b59c255bc9468"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-2KKRIA3H.js",
+    "sha256": "5579d87b3d5895fb9ec464b2ed5e972807a88f55ce2640a6c7e0c91c007cd84b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-2WKN4TYU.js",
+    "sha256": "5e75f1f392d79a6c07f357c697b17925c2e1db03ca545a07c498565bf85c1542"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-BFFUYEOW.js",
+    "sha256": "3877c8c98ea1c7b6d1f4a62b3497ab44ff4dcccc77e1b2e154771e1575e56d0b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-T7AXYPEH.js",
+    "sha256": "e52b8114676dde8ca6914529d763730e164ecddf2b5e29372e859013e0547526"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-VLNQPDGP.js",
+    "sha256": "21a0d39c58d30908ef13d5f13a44ca7873f12d178b8dcd3cbd0b0173d4040755"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-XVDFDP32.js",
+    "sha256": "bae21261eb83fdd61ee0a5aa2ad00f86b345edf92040ae5adbcb58bfc4dd93e6"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-Z2D5745R.js",
+    "sha256": "c2d272475acda755952728f1ace877c6cc5fb5e891dc1d8c3603cab5912dbd04"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/OutputPass-Z5K3BKXW.js",
+    "sha256": "98a7161725db1bbb9441da62fd32012596ee1c52308ac800789a73a7255a1fe7"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-2ZJ4G7OY.js",
+    "sha256": "634a8f942c580f66cef6d658edacc10164e5c72d85c75a566c764bf2b3aeeb6a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-3SKXIV6U.js",
+    "sha256": "b8ddff889f0f71393b23189fa48cf5b6556899773868ead375de2e0a7ca1d46e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-4WNZ4XTK.js",
+    "sha256": "7f71ae6447ab4259164cc0a1c6140c954969a804b0b78f32bf956b65df906d79"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-EPX2VAOZ.js",
+    "sha256": "b92f70ad8fb378f867facfc20b9d6c6072350b7ca1b71948f55254d64fdc73d2"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-FI7YNAEB.js",
+    "sha256": "ff2a27efbaf9e4301d3d8417db5257284a374202198cab53346018c7506b544b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-H7VHUVCD.js",
+    "sha256": "6b8a06fe43aae033c443a6502b3183bff8d191edb75df82056761adfba2d679b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-IOY7UKCQ.js",
+    "sha256": "008f25c3b679c0902a2bac2bff3e9573ad741b9249057dd90ebc87c5af2d5f67"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-RAELVHQF.js",
+    "sha256": "78a3cfa256c90ce7f7f7196b20d65a2497d57629ba802c58071f79e319ac0ea5"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-RLJB33IU.js",
+    "sha256": "a8faf74a02f3166a738547cea9b119dfbc3ce95f6293a01b2cd6c7e981487457"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-UZD24GFA.js",
+    "sha256": "8256f648292b5092f1eab502fdf4ef2cebc01c41ccea00b09705a9d700089979"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/preview-WBB47NSK.js",
+    "sha256": "89db3c583879e4713bce1de5974bc1866417193b480540bd1a72569e7bd6f855"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/probe-volume-DCBNBT4D.js",
+    "sha256": "0aca92a9fc6fbf1c59f72081d24d444b43347f5e66cd970d3adeb74b321cad60"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/probe-volume-UOL5W3WL.js",
+    "sha256": "97b8ab2cbc8c21e88aa93fb94622fcbb4c4fb75e8434d356d25eeacb65c81e9b"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/probe-volume-ZZEYNMK2.js",
+    "sha256": "a28231e1259deb6f1ece1c8f69f00fe3e3996762cb37dbb785d713ca5b62fd9a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/RectAreaLightUniformsLib-726ID66I.js",
+    "sha256": "396df2772b9c393049818579f053dd193f9c3afc500e4b34a3a7794f48c28b79"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/RectAreaLightUniformsLib-GL7UWYEC.js",
+    "sha256": "e7d5b52d6d36cb8a5ed8224520f2299f8cb1b2860d59ea7f7759e595a832376a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/RectAreaLightUniformsLib-KF6JJYOS.js",
+    "sha256": "1968ebd8d297b9f9ba17fe32aa0bd792bb78e30ad7dd6c2dea3fc1af1a8fc7d2"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/RectAreaLightUniformsLib-R2IOTNKB.js",
+    "sha256": "a0af1de6883fa444a9b5faa2fbc71e6e79a59f341010c90ad8ae6f1b28508ed9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/RectAreaLightUniformsLib-TZOQKCBO.js",
+    "sha256": "e48997dce15aac82a5abb14806a977f96d7edb8811561bfd2d15680c1e863b28"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/RectAreaLightUniformsLib-YNXQF6D2.js",
+    "sha256": "0a80ce80983a838b4863c8d59110dfbd1daf6b299a0de877072388747f3ba687"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/spark.module-2A5JNQNX.js",
+    "sha256": "8f67d88435f52d2ac7311360bcb67b29f1c014a786598a789f7255a4844e4585"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/spark.module-BEJEMSKE.js",
+    "sha256": "54aabafa3f7381e1617a38627e402e6aa925e95f2b4dfa9652a6e34be3c0c1ac"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/spark.module-FRTVKYFY.js",
+    "sha256": "89eee2c6e28759845194b41adc2a9329a8142475b503bc241e371ae03a4cbbb3"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/spark.module-LWQ5PTCE.js",
+    "sha256": "eb86730d21938878cb1a93fd2cef8a90245e28ee644453b28ef517efe7c4cd88"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/spark.module-ZCUD4VE3.js",
+    "sha256": "9042887024c68c92301524b349f1eb71e2493ce8b333179f3878e4f311090ad6"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-4VP23BGR.js",
+    "sha256": "242e2d692327bc566632355f1dd1fa38563735f668d707f9ffbbd6171ba60765"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-7UG77GSU.js",
+    "sha256": "ad3f316a6a5531c93138ccc9816fce7b13f4aab38691a08200e1d8c36bd3d922"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-FN53ULK4.js",
+    "sha256": "82f4bd2976323c686e44cd0edced99d0bc7eeaf404622ffa26936c840051e897"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-HVGAYVG4.js",
+    "sha256": "45d8717bd50ffcbdea1fa8891189f3cd5be645e0a1f836dae5176aebf227a7d0"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-IU6ZNCUD.js",
+    "sha256": "ffaebffb9bff116d4f73f764c364b0f45deb830c821dec5eba58e33f04289349"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-OHGFG3JD.js",
+    "sha256": "80bef0c3d5d8accd91fae23cf6f789bf032d25d707a87626ca80719db1805ce0"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-RAYYED3L.js",
+    "sha256": "fb1c3357f9e7da312edfc59068676e1915f907fb8c0103ad721998b4c149d4b6"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-TYBIX4OA.js",
+    "sha256": "56070a34507378893010fee462048d6e27cf47ad1bb1b712869a9b0598b56cea"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/src-WNAGIRBK.js",
+    "sha256": "479b65f69fb30b000e3b3de66f17aa7fa3ab8860245a6251844e2f181f340eb8"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-3QF3HDYT.js",
+    "sha256": "24e328b296ed87f565227c2d7cde27824f08289d7d78584eea091e1e623e66f9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-7NJXSTX6.js",
+    "sha256": "0a91e75577f3b99687f0deed62d58846c5cf1c3f12d192db9a4bd97406bbdffe"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-AKURHUZO.js",
+    "sha256": "edb84f56b9df2e7cce90ed687f61b83adea2bb068acf5e7b7e1f94b9a4668485"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-M26SP5JJ.js",
+    "sha256": "40a95184ff9b9f0cbb40b07c16a0dbe73169ad40b5e28729ee8020172968abd6"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-P4SRGHCR.js",
+    "sha256": "43a78171acedff5b469934ecaa7f4ed5182d9f1fa6ce6f83c423f8ed4102d7bf"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-UHGFYJTU.js",
+    "sha256": "fce4fc081cdf3b785c5b069ccd57ab8f18ce6eebdce808a675429c4d836a1132"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-WSELTSM6.js",
+    "sha256": "d5dd7857ef73c7ac3ac89274684ad2392fdac433b848073c4440d9038c941d19"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/SSAARenderPass-YHAMFBZW.js",
+    "sha256": "e2e8a8c1f0112518c1415ffaf4b58aa58508da0e932937d1cff8fa320cf0d990"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-3GJ2MDEL.js",
+    "sha256": "51aaa2891e5b5a6e563c9a95f5827b347df96e1dc359ef352a94caf8bde3d292"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-3IGAYMCT.js",
+    "sha256": "0cd5a738d434dd62161f2d24a9777e1dd2be9a65d7a8ee0325cce3d7a5d0baeb"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-43K35HV5.js",
+    "sha256": "b5d490d312f6649ce261f222df16c8062b92110b493c840f3390620b29ec19bb"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-5XVUCWU7.js",
+    "sha256": "468ae94516a816ad94fa678312d53b74ad62c04bbcb659a90a01950543df75f9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-DAQ4UAIR.js",
+    "sha256": "a14610d1bb3a4ebe7fcb8d09e76a9488d246c91b9eff41994c9798b13b9c3fb7"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-E5PHAAXH.js",
+    "sha256": "4a9f9809a4b2b43e9abd7b38625e5ebba5c31eeaeeb67087c25ba4225aa1f228"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-HJNRMZZI.js",
+    "sha256": "41d2938b1c8a1aef58f7639e6e9ff5c272e69cb1c848aa22fc6638e75c412d4d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-LGJUYCVP.js",
+    "sha256": "a67ffadc9cf9ae48bb0c064e2a09462d5cd32d6f4022ca3b520808f16fa56a8e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-MYYAJFU4.js",
+    "sha256": "812ebacfc886891faf571a87c84f2fae298328f96bf5fb1fd043a6f221c04b92"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-NSFHIVJX.js",
+    "sha256": "75c7538c9168e06c4dd89aca5a38561411ddcc255ceed03278dec619aecab25e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-OTSHKSA7.js",
+    "sha256": "916d1f75517a33dd17908137c5f27a1e3e4ca47bf7dc7076b451182cea27f45a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-REBT6XUR.js",
+    "sha256": "cd93466d5a30e5bbd6a67cb089efe2d123e650d306f5cf6ade0e1030d75f1a5e"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-S4NLM36O.js",
+    "sha256": "800fbe5825ce931e998d9a3a775c4641404e4c8f4dc174af69bc6982ae1259dc"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-SBUUFZ2U.js",
+    "sha256": "ccb4d213645985a4a3711c7f048a57662c73f3084af4fcedcfe9dd8f12f02bbd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-STPE34QU.js",
+    "sha256": "e4b6db735a45222d40ce36a0630dc63052dfed8565a777cf6b8cfb6e85ce2bf4"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-WUZA2KV2.js",
+    "sha256": "862f08084f56d72a147556f635df6dd87517baf52d9eef43111e291ee8e6071a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-XY7BFXBJ.js",
+    "sha256": "10c2525b08232d0e315872e9f49f06f32448be29ed3dcb8f369a145b7a0e05bc"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/venue-ZDKBOMV4.js",
+    "sha256": "4a5b44fee53faa274f166ee758c6c909d717f3ce2cce078103e8eba103a32b77"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/workers-5ZG6UO4Y.js",
+    "sha256": "2dfd1aa1fe12fc6375fc2f2549730cd18ddb10f761698561ba357ef23fc01496"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/workers-AABUD7AN.js",
+    "sha256": "16c2098b6882c9b1179250cc387b896aaa4eceb6d9722c225e1bb290483121b8"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/workers-OCHU242F.js",
+    "sha256": "99489f6e23bdd309bdba1746e8a443f149fa06bff2f6247d61b611e7560258f3"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/workers-PRU7B6PC.js",
+    "sha256": "8970bb26452ddf4c07c95b4479f76c8e983263e5ad22cda08005f534e5c32a5c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/workers-RAPRKXMM.js",
+    "sha256": "74416f68e3ee8bb47b6fbabb4b174d2bcf7aab9f5209108438ea0f1e25ce6779"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/chunks/workers-RHN3JK5X.js",
+    "sha256": "20c22f778447fbf792b85b6a0b9de6366f751796f5694d0fd28e44e0618de861"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/index.html",
+    "sha256": "e28258bef580ffa4e5da58c73996f6717d0b3febed9b1e4d4ddd25d29240880c"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/realm.css",
+    "sha256": "2a375abfdbc2bff619339e3e61313ea98ec071239a7950306c89f69a3cda831a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/dist/THIRD-PARTY-NOTICES.txt",
+    "sha256": "f7fedc99015c41abccabae2f36b063842983d6d16ebf575f0002b1e9121fde55"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/capture/catalog.js",
+    "sha256": "b87cbf7a02d8b5f19476d9810823a722d3a858d620c238b1c90733b8bd4a3529"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/capture/generate-fixture.mjs",
+    "sha256": "509255dc9c8e07dc80d8d9301008463ffb2f1342e37e03605700bdeab3ebfc60"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/capture/layer.js",
+    "sha256": "52d02037a1db42265143fe5e5b6f79289011f8db0d191040fcfd760d8cf375c4"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/capture/README.md",
+    "sha256": "3058210e3a0918123f03234b469cf501a1b8a6adfdcb892445c344140d510c08"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/capture/spark-components.json",
+    "sha256": "20cc0a5fd41b15ea8b2883e95a9a4384c27692e1037564294fa2030bb98170df"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/capture/THIRD-PARTY-NOTICES.txt",
+    "sha256": "f7fedc99015c41abccabae2f36b063842983d6d16ebf575f0002b1e9121fde55"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/arranger.js",
+    "sha256": "336224dbd1e1119ad762f4570290ff1b6d8085a23a180527b5c99a32ffb6f690"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/artwork-sources.json",
+    "sha256": "4475625230a739b4b0d8e001284114aa1e09d201a695ce1745e005f742ffc707"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/botanicals.js",
+    "sha256": "d5336ef465d336e57af86c396011205b3c94b4f9b63b1401a5d08ab8402c56d9"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/event-desk.html",
+    "sha256": "003a166973c5ae80897bb1e29491dfdd1076504a7df57552def99cce1ada0ffd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/event-desk.js",
+    "sha256": "97adb0390ba4d2e5b5d929190bb00bb228d5cb9d42ee8ec90b118375633726b1"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/finishes.js",
+    "sha256": "9c730178de3b90ba14faad4098e1c5712efb7de9740603342c29e20f2d28403d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/furnishings.js",
+    "sha256": "88f53a74de86865ba2b2e6d165fcb188c04186ff12a7f8c220e98ef88bf86dc7"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/layout.js",
+    "sha256": "7912c1094c00ab8ff09072f2b73ee0c9706c71da4a18d889921a8af40766d57d"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/lighting.js",
+    "sha256": "b659a46ea18860dce62384b74eb635a0424f823af6da8c8ea0260ffe501d9f0f"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/linen.js",
+    "sha256": "785e224302dd8cbe516735189e1a12a221dd45cc86a9eb1dcc017d2b7e6b1f60"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/architecture.js",
+    "sha256": "daf816df9643b2c6a7a01b003c40e40ac06ffdd52a86777d578861fd5bc37c95"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/chandeliers.js",
+    "sha256": "7c79af62c8036c39d3b3c7cd0c61b31b977c2d1cc8bfc5a784720be754f812b1"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/florals.js",
+    "sha256": "7ae6a9ac277f86b7daac34749e84c5d4b6355de65e091e897ee83b7ec2ae7c43"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/furniture.js",
+    "sha256": "d77171fd83dacee70b3f53eb335f5dd6562d6646cccb5657fefa83ac46318043"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/geom.js",
+    "sha256": "1d322dc593715741c3cf75c2e5a927831dc650018f6cb4281fdf76cedd251acb"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/profile.js",
+    "sha256": "96428ea715350310916e6fe0ef9c8835e77353b708bc4f344f264684ba79446a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/tabletop.js",
+    "sha256": "f43997223e430715c5cc88a65ee24cf8b059a186f8bc39909878466dc7c0b86a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/model/textures.js",
+    "sha256": "ecd5d011fb2b9ad0d3c6b915fdd32cdfea4c469997eabd036a76b73d2bc433e7"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/outlook.js",
+    "sha256": "058cf87d54de23f8eb61605a4f9b991f043b6d5a86b2af87df71a68ce538fb60"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/photos-desk.js",
+    "sha256": "fd106d1aac9e6a05df217ff8a2726e1dc5196fbe0df815aa238373463b9718e2"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/photos-venue.js",
+    "sha256": "bb12b0130368d574018fd504c7b1737b19f394733d607d32873602f12f81ed21"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/sources.json",
+    "sha256": "629e640dbefd736c9edfb9bdd6d79436b95dce43aa8e755bbe80007cc97008b5"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/surfaces.js",
+    "sha256": "6c2a1b3154ac0bae684f051090d9ee489379d3e656b2f9c65f422a929cddacdb"
+  },
+  {
+    "path": "presence-app/runtimes/realm/integrations/gigos/venue.js",
+    "sha256": "956d7033af7748efceae1c4300ded79ca3aefb2c421ff6e116bbd6c70c7944f8"
+  },
+  {
+    "path": "presence-app/runtimes/realm/package-lock.json",
+    "sha256": "fc4f2a3b90d8ce4b61f8ce678192edf97a4e50302b1584e09aba5d2cbfe21a15"
+  },
+  {
+    "path": "presence-app/runtimes/realm/package.json",
+    "sha256": "031b03dba4320bb9722de303e30df79c0c3d47d0baed0e6101343154446dee14"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/__pycache__/manifest.cpython-312.pyc",
+    "sha256": "a79769eaeacbff050118b833f1b294a6250f4494d1d6525f49ab319e324059cc"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/bake-lighting.mjs",
+    "sha256": "62b82b1218417c9818e03e37032adedfe1f505278f79a707eb891016300d7f5a"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/build.mjs",
+    "sha256": "b38b36482c24947ae342c3f2cb45bb91de166740e2aee3874e789a4da85634dc"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/check-capture.mjs",
+    "sha256": "c839f4388c2ddf84e627508c5f28fc5c1fd35f09dac1f08fc8e0e361268ed6ce"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/event-desk.mjs",
+    "sha256": "6a0cfca1be3a8dcbeee2e52ac01edc28d8891df098258a56aca816614faa3382"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/manifest.py",
+    "sha256": "bc45964440d3b9d4a50a87af167eb83e96b3534f368e7313ecd75bae9ed1a534"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/prepare-linen.py",
+    "sha256": "84753b30e98683b17ebe0738bf849a2db6626acf00dba1aa5fb3768b6f6ea311"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/prepare-materials.py",
+    "sha256": "d18d8520a3ce3e5303cbb736213364e1df0f99cc296f71a556809ee9e23134f7"
+  },
+  {
+    "path": "presence-app/runtimes/realm/scripts/probe-baker.js",
+    "sha256": "0852cc847eb9f37699c3d8ff5d69b283f44e89fca7ae30ab091d410ebf2d4b33"
+  },
+  {
+    "path": "presence-app/runtimes/realm/server/anu.mjs",
+    "sha256": "2b46d4cdde4ce55e34139ab67e4634f87fdcf9080bd5f313084bf7e441dbe067"
+  },
+  {
+    "path": "presence-app/runtimes/realm/server/cli.mjs",
+    "sha256": "b851f64e3ab2821e23ae703aaa564279e8fd8c65f682461d0fcd29a8200671e4"
+  },
+  {
+    "path": "presence-app/runtimes/realm/server/operations.mjs",
+    "sha256": "352d268c5ce1d0faf053020235957ba420f7585223af1a2221d7d693aafca5df"
+  },
+  {
+    "path": "presence-app/runtimes/realm/server/server.mjs",
+    "sha256": "d198c33ab2aa5c6a4b6f1893426823165f53961b65882a83ec4e45489b0af1b4"
+  },
+  {
+    "path": "presence-app/runtimes/realm/server/store.mjs",
+    "sha256": "92fbf5ead829b2960430891cda9aae836de277ccfda21f3d6e73a37b07a2c7fd"
+  },
+  {
+    "path": "presence-app/runtimes/realm/shared/light.js",
+    "sha256": "ac4b5e5b04a5da0164ed47122b77770a689993b504095b0ef95fe7eb3ea66672"
+  },
+  {
+    "path": "presence-app/runtimes/realm/shared/variants.js",
+    "sha256": "dfb61e4ff71e9aa2b82c81f3d5d70b169d9ab6a785e41420cd332fffd6e2a94f"
+  },
+  {
+    "path": "presence-app/runtimes/realm/worlds/doltone.json",
+    "sha256": "649e6657c481123196d9990ba6a322bf98c46b4629affbbb4efb4dd7293b334a"
+  }
+]

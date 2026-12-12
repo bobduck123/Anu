@@ -1,0 +1,410 @@
+{
+  "scenario": "screens",
+  "adapter": "discrete",
+  "revision": "candidate-06",
+  "utc": "2026-12-12T06:50:49.257Z",
+  "runs": [
+    {
+      "name": "01-arrival-full-interface",
+      "pose": null,
+      "preset": "day",
+      "lot": "doltone",
+      "load": {
+        "firstFrame": 892,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "profile": "standard",
+        "drawCalls": 263,
+        "triangles": 1158447,
+        "spawn": [
+          -1.65,
+          1.6,
+          16.65
+        ],
+        "bindings": 263,
+        "observedReadyMs": 2023,
+        "full": {
+          "firstFrame": 892,
+          "fullQualityFrame": 2017,
+          "cuts": [
+            "Venue cut-guest cut-flowers"
+          ],
+          "trees": 4,
+          "linen": [
+            "linen-albedo.webp",
+            "linen-normal.webp",
+            "linen-roughness.webp"
+          ],
+          "valid": true
+        }
+      },
+      "ready": {
+        "firstFrame": 892,
+        "fullQualityFrame": 2017,
+        "cuts": [
+          "Venue cut-guest cut-flowers"
+        ],
+        "trees": 4,
+        "linen": [
+          "linen-albedo.webp",
+          "linen-normal.webp",
+          "linen-roughness.webp"
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "12-mobile-arrival",
+      "pose": null,
+      "preset": "day",
+      "lot": "doltone",
+      "load": {
+        "firstFrame": 471,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 0.8,
+        "profile": "performance",
+        "drawCalls": 155,
+        "triangles": 656743,
+        "spawn": [
+          -1.65,
+          1.6,
+          16.65
+        ],
+        "bindings": 263,
+        "observedReadyMs": 1428,
+        "full": {
+          "firstFrame": 471,
+          "fullQualityFrame": 1424,
+          "cuts": [
+            "Venue cut-guest cut-flowers"
+          ],
+          "trees": 4,
+          "linen": [
+            "linen-albedo.webp",
+            "linen-normal.webp",
+            "linen-roughness.webp"
+          ],
+          "valid": true
+        }
+      },
+      "ready": {
+        "firstFrame": 471,
+        "fullQualityFrame": 1424,
+        "cuts": [
+          "Venue cut-guest cut-flowers"
+        ],
+        "trees": 4,
+        "linen": [
+          "linen-albedo.webp",
+          "linen-normal.webp",
+          "linen-roughness.webp"
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "02-long-axis",
+      "pose": {
+        "p": [
+          -0.3,
+          1.6,
+          16.8
+        ],
+        "t": [
+          0.3,
+          2.1,
+          -18
+        ]
+      },
+      "preset": "day",
+      "lot": "doltone-design",
+      "load": {
+        "firstFrame": 541,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "profile": "high",
+        "drawCalls": 1,
+        "triangles": 1,
+        "spawn": [
+          -1.65,
+          1.6,
+          16.65
+        ],
+        "bindings": 263,
+        "observedReadyMs": 3189,
+        "full": {
+          "firstFrame": 541,
+          "fullQualityFrame": 3184,
+          "cuts": [
+            "Venue cut-guest cut-flowers"
+          ],
+          "trees": 4,
+          "linen": [
+            "linen-albedo.webp",
+            "linen-normal.webp",
+            "linen-roughness.webp"
+          ],
+          "valid": true
+        }
+      },
+      "ready": {
+        "firstFrame": 3684,
+        "fullQualityFrame": 6584,
+        "cuts": [
+          "Venue cut-guest cut-flowers"
+        ],
+        "trees": 4,
+        "linen": [
+          "linen-albedo.webp",
+          "linen-normal.webp",
+          "linen-roughness.webp"
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "04-bridal-table-florals",
+      "pose": {
+        "p": [
+          0.4,
+          1.5,
+          -10.6
+        ],
+        "t": [
+          0,
+          0.95,
+          -14.6
+        ]
+      },
+      "preset": "day",
+      "lot": "doltone-design",
+      "load": {
+        "firstFrame": 482,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "profile": "high",
+        "drawCalls": 1,
+        "triangles": 1,
+        "spawn": [
+          -1.65,
+          1.6,
+          16.65
+        ],
+        "bindings": 263,
+        "observedReadyMs": 892,
+        "full": {
+          "firstFrame": 482,
+          "fullQualityFrame": 888,
+          "cuts": [
+            "Venue cut-guest cut-flowers"
+          ],
+          "trees": 4,
+          "linen": [
+            "linen-albedo.webp",
+            "linen-normal.webp",
+            "linen-roughness.webp"
+          ],
+          "valid": true
+        }
+      },
+      "ready": {
+        "firstFrame": 1357,
+        "fullQualityFrame": 1813,
+        "cuts": [
+          "Venue cut-garland cut-flowers",
+          "Venue cut-urn cut-flowers",
+          "Venue cut-guest cut-flowers"
+        ],
+        "trees": 4,
+        "linen": [
+          "linen-albedo.webp",
+          "linen-normal.webp",
+          "linen-roughness.webp"
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "05-table-setting-closeup",
+      "pose": {
+        "p": [
+          0.95,
+          1.28,
+          2.35
+        ],
+        "t": [
+          0,
+          0.78,
+          0.9
+        ]
+      },
+      "preset": "dusk",
+      "lot": "doltone-design",
+      "load": {
+        "firstFrame": 552,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "profile": "high",
+        "drawCalls": 1,
+        "triangles": 1,
+        "spawn": [
+          -1.65,
+          1.6,
+          16.65
+        ],
+        "bindings": 263,
+        "observedReadyMs": 818,
+        "full": {
+          "firstFrame": 552,
+          "fullQualityFrame": 814,
+          "cuts": [
+            "Venue cut-guest cut-flowers"
+          ],
+          "trees": 4,
+          "linen": [
+            "linen-albedo.webp",
+            "linen-normal.webp",
+            "linen-roughness.webp"
+          ],
+          "valid": true
+        }
+      },
+      "ready": {
+        "firstFrame": 1265,
+        "fullQualityFrame": 1648,
+        "cuts": [
+          "Venue cut-guest cut-flowers"
+        ],
+        "trees": 4,
+        "linen": [
+          "linen-albedo.webp",
+          "linen-normal.webp",
+          "linen-roughness.webp"
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "06-chandelier-closeup",
+      "pose": {
+        "p": [
+          1.75,
+          2.45,
+          2.7
+        ],
+        "t": [
+          3.35,
+          3.75,
+          0
+        ]
+      },
+      "preset": "dusk",
+      "lot": "doltone-design",
+      "load": {
+        "firstFrame": 509,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "profile": "high",
+        "drawCalls": 1,
+        "triangles": 1,
+        "spawn": [
+          -1.65,
+          1.6,
+          16.65
+        ],
+        "bindings": 263,
+        "observedReadyMs": 875,
+        "full": {
+          "firstFrame": 509,
+          "fullQualityFrame": 873,
+          "cuts": [
+            "Venue cut-guest cut-flowers"
+          ],
+          "trees": 4,
+          "linen": [
+            "linen-albedo.webp",
+            "linen-normal.webp",
+            "linen-roughness.webp"
+          ],
+          "valid": true
+        }
+      },
+      "ready": {
+        "firstFrame": 1311,
+        "fullQualityFrame": 1653,
+        "cuts": [
+          "Venue cut-guest cut-flowers"
+        ],
+        "trees": 4,
+        "linen": [
+          "linen-albedo.webp",
+          "linen-normal.webp",
+          "linen-roughness.webp"
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "08-evening-dinner",
+      "pose": {
+        "p": [
+          -1.6,
+          1.55,
+          16.4
+        ],
+        "t": [
+          0.8,
+          1.6,
+          -18
+        ]
+      },
+      "preset": "dusk",
+      "lot": "doltone-design",
+      "load": {
+        "firstFrame": 589,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "profile": "high",
+        "drawCalls": 1,
+        "triangles": 1,
+        "spawn": [
+          -1.65,
+          1.6,
+          16.65
+        ],
+        "bindings": 263,
+        "observedReadyMs": 831,
+        "full": {
+          "firstFrame": 589,
+          "fullQualityFrame": 828,
+          "cuts": [
+            "Venue cut-guest cut-flowers"
+          ],
+          "trees": 4,
+          "linen": [
+            "linen-albedo.webp",
+            "linen-normal.webp",
+            "linen-roughness.webp"
+          ],
+          "valid": true
+        }
+      },
+      "ready": {
+        "firstFrame": 1250,
+        "fullQualityFrame": 1686,
+        "cuts": [
+          "Venue cut-guest cut-flowers"
+        ],
+        "trees": 4,
+        "linen": [
+          "linen-albedo.webp",
+          "linen-normal.webp",
+          "linen-roughness.webp"
+        ],
+        "valid": true
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "147.0.7727.15"
+}

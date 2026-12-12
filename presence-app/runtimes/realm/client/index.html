@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181a17"><title>Presence · Shared realm</title><link rel="stylesheet" href="/realm.css"></head>
+<body><main id="place">
+<div id="scene"></div>
+<header><div><span class="wordmark">Presence</span><h1 id="title">Entering the realm…</h1></div><nav aria-label="World controls"><button id="lots" aria-expanded="false">Places</button><button id="views" aria-expanded="false">Views</button><button id="arrange" hidden aria-expanded="false">Arrange</button><button id="build" hidden aria-expanded="false">Build</button><button id="options" aria-expanded="false" aria-label="Experience settings">Settings</button></nav></header>
+<section id="panel" aria-label="World controls" hidden></section>
+<footer><div class="caption"><span class="dot"></span><span id="presence" role="status">Connecting</span><span id="provenance"></span></div><button id="action" hidden></button></footer>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div id="touch" aria-label="Walk"><button aria-label="Walk forward" data-walk="w">↑</button><div><button aria-label="Step left" data-walk="a">←</button><button aria-label="Walk backward" data-walk="s">↓</button><button aria-label="Step right" data-walk="d">→</button></div></div>
+<noscript>This spatial world requires JavaScript. The original venue pilot includes an accessible floor plan.</noscript></main><script type="module" src="/app.js"></script></body></html>

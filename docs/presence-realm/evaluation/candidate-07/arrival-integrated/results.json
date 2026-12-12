@@ -1,0 +1,57 @@
+{
+  "scenario": "arrival",
+  "adapter": "integrated",
+  "revision": "candidate-07",
+  "utc": "2026-12-12T06:54:54.531Z",
+  "runs": [],
+  "errors": [],
+  "browser": "147.0.7727.15",
+  "early": {
+    "start": [
+      -1.65,
+      1.6,
+      16.65
+    ],
+    "keydown": 1300.5,
+    "firstMotion": {
+      "at": 1359.5,
+      "position": [
+        -1.648259216039627,
+        1.6,
+        16.621002204028525
+      ],
+      "full": false,
+      "first": 1134.5,
+      "draws": 4
+    }
+  },
+  "load": {
+    "firstFrame": 1135,
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "profile": "standard",
+    "drawCalls": 262,
+    "triangles": 1149207,
+    "spawn": [
+      -1.6360212950651982,
+      1.6,
+      16.417144204638696
+    ],
+    "bindings": 263,
+    "observedReadyMs": 2360,
+    "full": {
+      "firstFrame": 1135,
+      "fullQualityFrame": 2355,
+      "cuts": [
+        "Venue cut-guest cut-flowers"
+      ],
+      "trees": 4,
+      "linen": [
+        "linen-albedo.webp",
+        "linen-normal.webp",
+        "linen-roughness.webp"
+      ],
+      "valid": true
+    }
+  }
+}

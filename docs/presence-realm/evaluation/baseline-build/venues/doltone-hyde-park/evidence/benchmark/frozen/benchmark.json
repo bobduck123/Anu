@@ -1,0 +1,140 @@
+{
+  "label": "frozen",
+  "capturedAt": "2026-12-12T05:49:21.039Z",
+  "base": "http://127.0.0.1:63467",
+  "viewport": "1600×1000 desktop; 390×844@2x emulated phone (desktop GPU)",
+  "results": [
+    {
+      "name": "01-arrival-full-interface",
+      "query": "",
+      "pose": null,
+      "ui": true,
+      "mobile": false,
+      "navigationToFirstFrameMs": 3479,
+      "errors": [],
+      "drawCalls": 416,
+      "triangles": 9738044
+    },
+    {
+      "name": "02-long-axis",
+      "query": "preset=wedding&atmosphere=reception-daylight",
+      "pose": {
+        "p": [
+          -0.3,
+          1.6,
+          16.8
+        ],
+        "t": [
+          0.3,
+          2.1,
+          -18
+        ]
+      },
+      "ui": false,
+      "mobile": false,
+      "navigationToFirstFrameMs": 1241,
+      "errors": [],
+      "drawCalls": 220,
+      "triangles": 8117081
+    },
+    {
+      "name": "04-bridal-table-florals",
+      "query": "preset=wedding&atmosphere=reception-daylight",
+      "pose": {
+        "p": [
+          0.4,
+          1.5,
+          -10.6
+        ],
+        "t": [
+          0,
+          0.95,
+          -14.6
+        ]
+      },
+      "ui": false,
+      "mobile": false,
+      "navigationToFirstFrameMs": 1403,
+      "errors": [],
+      "drawCalls": 108,
+      "triangles": 7959531
+    },
+    {
+      "name": "05-table-setting-closeup",
+      "query": "preset=wedding&atmosphere=evening-dinner",
+      "pose": {
+        "p": [
+          0.95,
+          1.28,
+          2.35
+        ],
+        "t": [
+          0,
+          0.78,
+          0.9
+        ]
+      },
+      "ui": false,
+      "mobile": false,
+      "navigationToFirstFrameMs": 2582,
+      "errors": [],
+      "drawCalls": 173,
+      "triangles": 8116683
+    },
+    {
+      "name": "06-chandelier-closeup",
+      "query": "preset=wedding&atmosphere=evening-dinner",
+      "pose": {
+        "p": [
+          1.75,
+          2.45,
+          2.7
+        ],
+        "t": [
+          3.35,
+          3.75,
+          0
+        ]
+      },
+      "ui": false,
+      "mobile": false,
+      "navigationToFirstFrameMs": 1912,
+      "errors": [],
+      "drawCalls": 151,
+      "triangles": 8050567
+    },
+    {
+      "name": "08-evening-dinner",
+      "query": "preset=wedding&atmosphere=evening-dinner",
+      "pose": {
+        "p": [
+          -1.6,
+          1.55,
+          16.4
+        ],
+        "t": [
+          0.8,
+          1.6,
+          -18
+        ]
+      },
+      "ui": false,
+      "mobile": false,
+      "navigationToFirstFrameMs": 1691,
+      "errors": [],
+      "drawCalls": 266,
+      "triangles": 8117609
+    },
+    {
+      "name": "12-mobile-arrival",
+      "query": "",
+      "pose": null,
+      "ui": true,
+      "mobile": true,
+      "navigationToFirstFrameMs": 1734,
+      "errors": [],
+      "drawCalls": 184,
+      "triangles": 6578429
+    }
+  ]
+}

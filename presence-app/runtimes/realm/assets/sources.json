@@ -1,0 +1,144 @@
+[
+  {
+    "id": "Wood051",
+    "title": "espresso timber",
+    "source": "https://ambientcg.com/a/Wood051",
+    "download": "https://ambientcg.com/get?file=Wood051_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://docs.ambientcg.com/license/",
+    "original": {
+      "file": "Wood051_1K-JPG.zip",
+      "bytes": 6712631,
+      "sha256": "debf3d60f69a09c30613dc95a94da49c8116160ab8a29f77ac8e32cc33f1a1c3"
+    },
+    "maps": {
+      "albedo": {
+        "file": "Wood051/albedo.jpg",
+        "bytes": 871537,
+        "sha256": "f3c6c5456457e8d05c1fee4d2f186f41d0aea2b8a06859b69ce2934e11aa8798",
+        "space": "sRGB",
+        "runtimeFile": "Wood051-albedo.webp",
+        "runtimeSha256": "670687839a78211a34123c4eb7533b2995315306cdb0ae48c4927024284772ff",
+        "runtimeBytes": 37230
+      },
+      "normal": {
+        "file": "Wood051/normal.jpg",
+        "bytes": 1583401,
+        "sha256": "9078dc50c43b55831ae322460fc96b62df68c7a148400bd7755ab2788fec1708",
+        "space": "linear",
+        "runtimeFile": "Wood051-normal.webp",
+        "runtimeSha256": "ca0efc05b4ae1c4c6d03f7b6ebc63eacfff223841d0d0f0be21dda4caef33570",
+        "runtimeBytes": 120484
+      },
+      "roughness": {
+        "file": "Wood051/roughness.jpg",
+        "bytes": 680793,
+        "sha256": "b5736b940d721b49922cb14eebd52fd34f134b7ef99331ecf28565ce40358098",
+        "space": "linear",
+        "runtimeFile": "Wood051-roughness.webp",
+        "runtimeSha256": "ddb2ddb011206bb81021b7cc9266e002e097f5b0066255df22544fab6a3e6a42",
+        "runtimeBytes": 101666
+      }
+    }
+  },
+  {
+    "id": "Marble006",
+    "title": "dark veined marble",
+    "source": "https://ambientcg.com/a/Marble006",
+    "download": "https://ambientcg.com/get?file=Marble006_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://docs.ambientcg.com/license/",
+    "original": {
+      "file": "Marble006_1K-JPG.zip",
+      "bytes": 4682587,
+      "sha256": "21328b7123f40fd49842d8f8934048033445ac248ec60fe75ccb5eae3b3ea774"
+    },
+    "maps": {
+      "albedo": {
+        "file": "Marble006/albedo.jpg",
+        "bytes": 1239605,
+        "sha256": "39102057f5a518e0175bc0474e644546dd2a076d4999e1ec0c93523050ec22f4",
+        "space": "sRGB",
+        "runtimeFile": "Marble006-albedo.webp",
+        "runtimeSha256": "71de7ed15a547e5dddcfa85c0c54f36fed9a4ea5d724cb7015d7265d4a3c43a9",
+        "runtimeBytes": 143242
+      },
+      "normal": {
+        "file": "Marble006/normal.jpg",
+        "bytes": 342803,
+        "sha256": "1a0f766d4a4bd1480790d9a1776a5736ecebef288bbcc945587f5120baf4eac2",
+        "space": "linear",
+        "runtimeFile": "Marble006-normal.webp",
+        "runtimeSha256": "0b2071b65c32706393f0b1b5b7a58c3dc764481b86f236315b6789712fade226",
+        "runtimeBytes": 1192
+      },
+      "roughness": {
+        "file": "Marble006/roughness.jpg",
+        "bytes": 517036,
+        "sha256": "2b29e5ed7e8f711efedaf42a0443615f947648eebb95fc2a37f0fde092debc27",
+        "space": "linear",
+        "runtimeFile": "Marble006-roughness.webp",
+        "runtimeSha256": "9bc01f6e866f7dd5f4845cef5181cdb7b791d79d7d3bae1f9e749c5fc1b4dca3",
+        "runtimeBytes": 41996
+      }
+    }
+  },
+  {
+    "id": "Fabric025",
+    "title": "coarse woven upholstery",
+    "source": "https://ambientcg.com/a/Fabric025",
+    "download": "https://ambientcg.com/get?file=Fabric025_1K-JPG.zip",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://docs.ambientcg.com/license/",
+    "original": {
+      "file": "Fabric025_1K-JPG.zip",
+      "bytes": 8396830,
+      "sha256": "3dbb8bce14c9fdaa4c1b232b264005f1512e687ec653a61f21c44c38f115d4b9"
+    },
+    "maps": {
+      "albedo": {
+        "file": "Fabric025/albedo.jpg",
+        "bytes": 1547684,
+        "sha256": "b1eb39ae8cb49446c1f506e63909c9e7da2033f63b1545f6632e3c3326e0ce2e",
+        "space": "sRGB",
+        "runtimeFile": "Fabric025-albedo.webp",
+        "runtimeSha256": "2a74431592639bbdd16a726b4143e973df1c7ab2932f1fa49f0b027cfa9e292e",
+        "runtimeBytes": 168116
+      },
+      "normal": {
+        "file": "Fabric025/normal.jpg",
+        "bytes": 1996828,
+        "sha256": "960bddae7ee6d4c8c1750237c7e6d00e34f345fd0be5003cfce9ba79a4a86590",
+        "space": "linear",
+        "runtimeFile": "Fabric025-normal.webp",
+        "runtimeSha256": "c6533dae64ca1c8951780a21ef2f93fc9027e8a47eccc1ba235cdb7fdd37e41d",
+        "runtimeBytes": 211140
+      },
+      "roughness": {
+        "file": "Fabric025/roughness.jpg",
+        "bytes": 612477,
+        "sha256": "9d0d33838c87b8ca88f87df584b43137a50a9931253786107221f5a7e41b1447",
+        "space": "linear",
+        "runtimeFile": "Fabric025-roughness.webp",
+        "runtimeSha256": "ec1151e5761fdf2ff171d90acb425394ad7b353efa2be43517c4d5f2d6b3cfda",
+        "runtimeBytes": 84742
+      }
+    }
+  },
+  {
+    "id": "brown_photostudio_02",
+    "title": "Brown Photostudio 02",
+    "source": "https://polyhaven.com/a/brown_photostudio_02",
+    "license": "CC0-1.0",
+    "licenseEvidence": "https://polyhaven.com/license",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/brown_photostudio_02_1k.hdr",
+    "original": {
+      "file": "brown_photostudio_02_1k.hdr",
+      "bytes": 1648130,
+      "sha256": "469abc5e6035b6c450bae8adbb448f8d1fa7c51d9e384e501516c28352c91b58",
+      "runtimeFile": "studio.hdr",
+      "runtimeSha256": "469abc5e6035b6c450bae8adbb448f8d1fa7c51d9e384e501516c28352c91b58",
+      "runtimeBytes": 1648130
+    }
+  }
+]

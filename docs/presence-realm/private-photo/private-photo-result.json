@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Guest consent required; pending upload excluded from picker",
+    "Approved pixels displayed on a real table-bound 3D print in the authorized designer session",
+    "No private media ID, uploader or pixels in public or private world documents",
+    "Deletion removed the owner-authorized bytes and cleared the private 3D surface"
+  ],
+  "rendered": true,
+  "privateOnly": true,
+  "pageErrors": []
+}

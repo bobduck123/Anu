@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hyde Park · Event desk</title><style>body{font:17px/1.5 system-ui;background:#eee9df;color:#2d3029;max-width:42rem;margin:8vh auto;padding:1.5rem}h1{font:normal 42px Georgia;margin-bottom:8px}button,select,a{display:inline-block;padding:.7rem;margin:.2rem 0;font:inherit;color:inherit}button{cursor:pointer}label{display:grid;margin:1rem 0}a{color:#3e5b46}output{display:block;min-height:2rem}</style></head><body><main><small>GigOS · local event design</small><h1>Hyde Park event desk</h1><p>Choose a synthetic private event. Exchange furniture positions with the shared ballroom. Guest assignments and approved media remain under event access controls.</p><label>Private event<select id="events"></select></label><button id="receive" disabled>Save ballroom layout to this event</button><button id="send" disabled>Review event layout in Presence</button><p><a id="studio" href="/">Open seating, photos and event design</a></p><section id="presentation" hidden>
+<h2>Private photo presentation</h2>
+<p>Preview an approved event photo on a ballroom object while this desk is open.</p>
+<label>Approved photo<select id="approved"></select></label>
+<label>Ballroom object<select id="surface"></select></label>
+<button id="refresh-photos" type="button">Refresh approved photos</button>
+<button id="preview-photo" type="button" disabled>Place private photo</button>
+<button id="clear-photo" type="button">Clear photo</button>
+</section><output id="status" role="status">Loading events…</output></main><script type="module" src="/presence-event.js"></script></body></html>
