@@ -57,10 +57,11 @@ async function serveStatic(req, res, root, pathname) {
 }
 
 /** Loopback realm service. An ANU authority and a local editor invite are mutually exclusive. */
-export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, privateDesigns = new Map(), databasePath = ":memory:", staticRoot, editorInvite, authority, walkthrough, port = 0, eventPort = 4399, host = "127.0.0.1"} = {}) {
+export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, privateDesigns = new Map(), databasePath = ":memory:", staticRoot, editorInvite, authority, walkthrough, localStudio, port = 0, eventPort = 4399, host = "127.0.0.1"} = {}) {
   if(!Number.isInteger(eventPort)||eventPort<1||eventPort>65535)throw Error("Invalid local event desk port.");
   if (!["127.0.0.1","::1"].includes(host)) throw new Error("Realm service requires a loopback bind.");
   if (authority && editorInvite) throw new Error("Use one authority mode.");
+  if(localStudio && (authority || databasePath!==":memory:" || !walkthrough)) throw Error("Event rehearsal requires a disposable local pilot.");
   const root = staticRoot ? realpathSync(staticRoot) : null;
   if (root && databasePath !== ":memory:") {
     const relative = path.relative(root, path.resolve(databasePath));
@@ -154,6 +155,10 @@ export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, p
       if (req.headers.origin) requireCondition(req.headers.origin === `http://${req.headers.host}`, "Cross-origin request denied.", 403, "DENIED");
       if (req.headers["sec-fetch-site"] === "cross-site" && req.url.startsWith("/api/")) throw new RealmError(403,"DENIED","Cross-site request denied.");
       const url = new URL(req.url, `http://${req.headers.host}`);
+      if (localStudio && url.pathname.startsWith("/ballroom/")) {
+        requireCondition(req.headers["sec-fetch-site"]!=="cross-site", "Cross-site request denied.", 403, "DENIED");
+        return await localStudio.serve(req,res,url);
+      }
       if (!url.pathname.startsWith("/api/")) return await serveStatic(req,res,root,url.pathname);
       const token = req.headers.cookie?.split(/;\s*/).find(c => c.startsWith(cookieName + "="))?.slice(cookieName.length + 1);
       let session = store.getSession(token);
@@ -187,7 +192,7 @@ export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, p
           if (bearer) bearerSessions.set(next.token,{bearer,expires:session.expires});
           res.setHeader("Set-Cookie", `${cookieName}=${next.token}; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=${SESSION_SECONDS}`);
         }
-        return json(res,200,{actor:publicActor(session),mode:session.mode,authority:authority ? "anu" : "local",eventPort});
+        return json(res,200,{actor:publicActor(session),mode:session.mode,authority:authority ? "anu" : "local",eventPort,...(localStudio?{eventStudio:true}:{})});
       }
       requireCondition(session && (session.mode !== "anu" || bearerSessions.has(token)), "Open a realm session first.", 401, "UNAUTHENTICATED");
       if (url.pathname === "/api/worlds" && req.method === "GET") {
@@ -322,6 +327,7 @@ export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, p
       for (const peer of [...streams.values()]) drop(peer);
       await new Promise(ok => { server.close(ok); server.closeAllConnections(); });
       store.close();
+      await localStudio?.close();
     },
   };
 }

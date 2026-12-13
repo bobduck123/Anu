@@ -11,7 +11,8 @@ const config=JSON.parse(readFileSync(0,'utf8'));
 const require=createRequire(import.meta.url);
 const resolved=JSON.parse(execFileSync(process.env.REALM_PYTHON||'python',
   ['scripts/manifest.py','resolve','--worlds','worlds','--contracts','contracts'],{encoding:'utf8',maxBuffer:32*1024*1024}));
-const server=createRealmServer({worlds:resolved.map(x=>x.world),staticRoot:'dist',editorInvite:randomUUID(),
+const localStudio=config.events ? await (await import('../integrations/gigos/studio.mjs')).createStudio() : undefined;
+const server=createRealmServer({localStudio, ...(localStudio?{host:'::1'}:{}),worlds:resolved.map(x=>x.world),staticRoot:'dist',editorInvite:randomUUID(),
   fallbacks:new Map(resolved.map(x=>[x.world.id,x.fallback])),
   seedDigests:new Map(resolved.map(x=>[x.world.id,x.digest])),
   walkthrough:localWalkthrough(config)});
@@ -39,8 +40,8 @@ if(config.demo){
     if(config.fallback)await page.locator('#plan').waitFor();
     else await page.waitForFunction(()=>window.realm?.connected&&realm.place?.fullQualityFrame);
     const shot=name=>page.screenshot({path:path.join(out,name+'.jpg'),quality:92});
-    const pos=()=>page.evaluate(()=>window.realm.place?.eye.toArray()||null);
-    const before=await pos();
+    const pos=()=>page.evaluate(()=>window.realm?.place?.eye.toArray()||null);
+    let before=await pos();
     const start=page.getByRole('button',{name:'Request a walkthrough'});
     await shot('entry');
     if(config.fallback){
@@ -49,6 +50,11 @@ if(config.demo){
       }
       await page.locator('#plan').click();await page.waitForURL('**/fallback.svg');await page.goBack();
       await start.waitFor();
+    }
+    if(config.events){
+      try { await (await import('./studio-proof.mjs')).checkEventStudio(page,url,report,shot,config.fallback); }
+      catch(error){await shot('failed');throw error;}
+      before=await pos();
     }
     await start.click();await page.keyboard.press('Escape');assert.ok(await start.evaluate(o=>o===document.activeElement));
     await start.click();const submit=page.getByRole('button',{name:'Send request'});
@@ -97,7 +103,7 @@ if(config.demo){
     await shot('receipt');await page.locator('#dismiss').click();
     assert.deepEqual(await pos(),before);
     assert.ok(await page.evaluate(()=>![JSON.stringify(localStorage),JSON.stringify(sessionStorage),
-      JSON.stringify(window.realm.world)].some(x=>x.includes('visitor@example.test'))));
+      JSON.stringify(window.realm?.world??{})].some(x=>x.includes('visitor@example.test'))));
     await page.reload();await start.waitFor();assert.equal(report.requests,1);
     // Ambiguous response simulation is separate from the actual Flask capture.
     await page.unrouteAll();

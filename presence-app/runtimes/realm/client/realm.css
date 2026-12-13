@@ -43,3 +43,18 @@ header h1,#panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400
 #request #receipt:empty{display:none}
 #request button{min-height:44px;width:100%;margin-top:6px}
 @media(max-width:640px){#walkthrough{padding:6px 10px;font-size:13px}footer:has(#walkthrough:not([hidden])) #provenance{display:none}#place:has(#walkthrough:not([hidden])) #touch{bottom:120px}#place:has(#walkthrough:not([hidden])) #action{max-width:54vw}}
+
+#event-modes{position:absolute;z-index:2;top:112px;left:clamp(16px,3vw,50px);display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0;background:#161c18ed;border:1px solid #d6ccb657;border-radius:5px}
+#event-modes a{display:grid;align-items:center;min-height:44px;padding:6px 15px;font-size:14px;text-decoration:none;color:#fff8e7}
+#event-modes a:first-child{color:#f0d197}
+#event-modes a:hover,#event-modes a:focus-visible{background:#465344;outline:1px solid #edcc92}
+#place:has(#panel:not([hidden])) #event-modes{display:none}
+@media(max-width:850px){#event-modes{top:147px}}
+@media(max-width:640px){
+ #place:has(#event-modes:not([hidden])){grid-template-rows:auto auto minmax(0,1fr)}
+ #event-modes{position:relative;top:auto;left:auto;grid-row:2;align-self:start;justify-self:start;margin:0 13px;max-width:calc(100vw - 26px);z-index:1}
+ #event-modes a{font-size:12px;padding-inline:clamp(7px,2vw,13px);min-height:42px}
+ #place:has(#event-modes:not([hidden])) #fallback{grid-row:3}
+}
+
+#place:has(#fallback:not([hidden])) #event-modes{position:relative;inset:auto;align-self:center}

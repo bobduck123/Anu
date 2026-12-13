@@ -265,6 +265,7 @@ const app={
   },
   async openLot(id){
     const epoch=++this.epoch;this.stream?.close();await this.voice?.stop(false);if(epoch!==this.epoch)return;this.place?.destroy();this.place=null;this.audio?.pause();this.audio=null;
+    byId('event-modes').hidden=true;
     byId('walkthrough').hidden=true;
     byId('retry').disabled=true;byId('recovery').textContent='Trying the 3D view…';
     byId('build').hidden=byId('arrange').hidden=true;
@@ -274,6 +275,7 @@ const app={
       const data=await api('/api/worlds/'+encodeURIComponent(id));if(epoch!==this.epoch)return;
       readFailed=false;
       byId('walkthrough').hidden=!data.walkthrough;
+      byId('event-modes').hidden=!this.eventStudio||id!=='doltone';
       Object.assign(this,{world:data.world,revision:data.revision,permissions:data.permissions,approval:data.approval??null});
       const url=new URL(location.href);url.searchParams.set('lot',id);history.replaceState(null,'',url);
       byId('title').textContent=this.world.title;document.title=this.world.title+' · Presence';
@@ -330,6 +332,14 @@ async function boot(){
   const invite=new URLSearchParams(location.hash.slice(1)).get('invite');
   if(invite)history.replaceState(null,'',location.pathname+location.search);
   const session=await api('/api/session',invite?{invite}:{});
+  app.eventStudio=session.eventStudio;
+  if(app.eventStudio){
+    const saved=sessionStorage.getItem('presence-event-id');
+    if(saved&&/^[a-zA-Z0-9_-]{1,100}$/.test(saved)){
+      const link=el('a','Resume event',{href:'/ballroom/?view=design&design='+encodeURIComponent(saved)});
+      byId('event-modes').append(link);
+    }
+  }
   app.actor=session.actor;app.authority=session.authority;app.openEventDesk=eventLink(app,session.eventPort);app.lots=(await api('/api/worlds')).worlds;
   app.profile=Object.hasOwn(profiles,params.get('profile'))?params.get('profile'):(matchMedia('(pointer:coarse)').matches?'performance':'standard');
   if(!app.lots.length)throw Error('There are no accessible lots in this realm.');
