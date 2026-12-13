@@ -1,3 +1,4 @@
+import {venuePlan} from './venue-plan.js';
 import {bindWalkthrough} from './walkthrough.js';
 import {Place,profiles} from './scene.js';
 import {byId,el,button,field,select,api,group} from './ui.js';
@@ -108,11 +109,23 @@ const app={
     }
     if(this.activePanel==='views'){
       panel.append(el('h2','Views'));
+      const {x,z}=this.place.eye;
+      const distance=e=>Math.hypot(e.position[0]-x,e.position[2]-z);
+      const nearest=w.entities.filter(e=>e.behavior==='seat').sort((a,b)=>distance(a)-distance(b))[0];
+      if(nearest)panel.append(button(this.place.seated?'Return to standing':'Take the nearest seat',()=>{
+        this.select(nearest.id);this.act();this.returnFocus();
+      }));
       for(const v of [{id:'entry',label:'At the door',...w.spawn},...(w.cameras??[])]){
-        panel.append(button(v.label,()=>{this.place.pose(v);this.closePanel();this.place.canvas.focus();}));
+        panel.append(button(v.label,()=>{this.place.seated=false;this.place.pose(v);this.closePanel();this.place.canvas.focus();}));
       }
+      if(w.capability==='gigos.venue'&&w.footprint?.length)panel.append(venuePlan(w,this.place.eye));
       const interactive=w.entities.filter(e=>e.behavior!=='none');
-      panel.append(field('Objects in this place',select([['','Choose an object'],...interactive.map(e=>[e.id,e.label+' · '+e.id.slice(-5)])],this.selected,id=>{this.select(id);this.closePanel();action.focus();})));
+      const counts=new Map();
+      const choices=interactive.map(e=>{
+        const n=(counts.get(e.label)??0)+1;counts.set(e.label,n);
+        return [e.id,e.label+' '+n];
+      });
+      panel.append(field('Objects in this place',select([['','Choose an object'],...choices],this.selected,id=>{this.select(id);this.closePanel();action.focus();})));
     }
     if(this.activePanel==='lighting'){
       const entity=this.entity(),rev=this.revision,can=this.permissions.edit;
@@ -194,7 +207,7 @@ const app={
     byId('walkthrough').hidden=true;
     byId('retry').disabled=true;byId('recovery').textContent='Trying the 3D view…';
     byId('build').hidden=byId('arrange').hidden=true;
-    this.connected=false;this.peers=[];this.selected=null;this.arrangeName='';this.placement=null;this.closePanel();action.hidden=true;
+    this.connected=false;this.peers=[];this.selected=null;this.arrangeName='';this.savedTable=null;byId('samples').textContent='';this.placement=null;this.closePanel();action.hidden=true;
     let readFailed=true;
     try{
       const data=await api('/api/worlds/'+encodeURIComponent(id));if(epoch!==this.epoch)return;
@@ -208,6 +221,7 @@ const app={
       this.voice=new SpatialVoice(this.actor.id,(type,d)=>this.api(type,d),m=>this.notice(m));
       const place=new Place(byId('scene'),this.world,this.profile,{
         avatarId:this.actor.id,overlay:params.get('overlay'),baking:params.has('capture')&&params.has('bake'),measure:params.has('capture')?name=>performance.mark(name):undefined,
+        progress:text=>{if(this.epoch===epoch)byId('samples').textContent=text;},
         notice:m=>this.notice(m),select:id=>this.select(id),act:()=>this.act(),
         isEditing:()=>this.permissions.edit&&['build','arrange'].includes(this.activePanel),revision:()=>this.revision,
         dragEntity:entity=>this.activePanel==='arrange'?selectedTable(this.world,entity?.id):entity,

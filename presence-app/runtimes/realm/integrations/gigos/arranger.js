@@ -1,4 +1,5 @@
 import {button,el,field,group,select} from '../../client/ui.js';
+import {lightControls} from '../../client/light-controls.js';
 import {moveSet,snapChanged} from '../../client/build-mode.js';
 
 export function available(world,permissions){
@@ -77,6 +78,13 @@ export function renderArranger(app,panel){
       step.setAttribute('aria-label','Move table 25 cm '+label);step.title=step.getAttribute('aria-label');steps.append(step);
     }
     panel.append(steps);
+    const prior=app.savedTable;
+    if(prior?.id===current.table.id){
+      const [x,,z]=current.table.position;
+      const cm=Math.round(100*Math.hypot(x-prior.x,z-prior.z));
+      const comparison=el('p',prior.name+' to now · '+cm+' cm from saved position · '+prior.style+' to '+style.selectedOptions[0].textContent);
+      comparison.dataset.comparison='';panel.append(comparison);
+    }
   }else panel.append(el('p',sets.length?'Select a table or chair in the room.':'This design has no grouped tables and chairs.'));
   panel.append(group(button('Undo',()=>app.commit([{type:'undo'}],app.revision,'Change undone.')),
     button('Open private seating desk',app.openEventDesk)));
@@ -88,7 +96,41 @@ export function renderArranger(app,panel){
   form.onsubmit=async event=>{
     event.preventDefault();const layout=name.value.trim();
     if(!layout){name.focus();return;}
-    await app.commit([{type:'snapshot',name:layout}],app.revision,'Saved layout · '+layout);
+    const table=current?.table,prior=table&&{name:layout,id:table.id,x:table.position[0],z:table.position[2],
+      style:panel.querySelector('[aria-label="Place settings"]').selectedOptions[0].textContent};
+    const epoch=app.epoch;
+    if(await app.commit([{type:'snapshot',name:layout}],revision,'Saved layout · '+layout)&&app.epoch===epoch){
+      app.savedTable=prior;
+      if(app.activePanel==='arrange')app.renderPanel();
+    }
   };
-  panel.append(form);
+  const revision=app.revision;
+  const versions=el('div');
+  const load=button('Saved layouts',async()=>{
+    load.disabled=true;
+    try{
+      const {snapshots}=await app.api('snapshots');
+      if(!versions.isConnected)return;
+      if(!snapshots.length)return app.notice('No layouts saved yet.');
+      const list=select(snapshots.map(s=>[s.name,s.name+' · Revision '+s.revision]),snapshots[0].name);
+      versions.replaceChildren(field('Select a layout',list),button('Restore layout',()=>
+        app.commit([{type:'restore',name:list.value}],revision,'Layout restored.')));
+      list.focus();
+    }catch(error){app.notice(error.message);}
+    finally{load.disabled=false;}
+  });
+  versions.append(load);panel.append(form,versions);
+
+  const lights=app.world.entities.filter(e=>e.behavior==='switch');
+  if(!lights.length)return;
+  const details=el('div');
+  const pick=select([['','Choose a fixture'],...lights.map((e,i)=>[e.id,e.label+' '+(i+1)])],'',id=>{
+    const item=lights.find(e=>e.id===id);
+    details.replaceChildren();
+    if(!item)return;
+    const controls=lightControls(item,light=>app.commit([{type:'lighting',id,light}],revision,'Fixture settings saved.'));
+    controls.open=true;details.append(controls);
+    controls.querySelector('input')?.focus({preventScroll:true});
+  });
+  panel.append(field('Room lighting',pick),details);
 }

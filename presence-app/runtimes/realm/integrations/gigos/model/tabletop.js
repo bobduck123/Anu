@@ -65,6 +65,9 @@ function napkin(w = .12, d = .2) {
 }
 
 // A place setting with every piece modelled; y = 0 sits on the tablecloth.
+// Each base sits inside a 36 degree sector. Also used by contact shadows.
+export const glassPositions=[["water",.088,-.211],["wine",.045,-.292],["flute",-.04,-.33]];
+export const sidePlate=[-.07,-.231];
 export function placeSetting(p, {charger = "champagne", x = 0, z = 0, a = 0} = {}) {
   const m = new THREE.Matrix4().makeRotationY(a).setPosition(x, 0, z);
   const add = (key, g) => { g.applyMatrix4(m); p.push({key, geo: g}); };
@@ -74,18 +77,14 @@ export function placeSetting(p, {charger = "champagne", x = 0, z = 0, a = 0} = {
   add("porcelain", lathe(plateProfile(.105, .22, .018), 40).translate(0, (ck ? .011 : 0) + .016, 0));
   add("napkin", napkin().translate(0, (ck ? .011 : 0) + .028, .0));
   // Bread plate and butter knife, upper left (kept tight: ten covers share a 1.8 m round).
-  add("porcelain", lathe(plateProfile(.07, .25, .013), 32).translate(-.16, 0, -.19));
-  add("silverPlate", knife(.15).rotateY(Math.PI / 2 - .25).translate(-.16, .014, -.19));
-  // Forks left, knife and spoon right, dessert spoon above.
-  add("silverPlate", fork(.2).translate(-.157, 0, .02));
-  add("silverPlate", fork(.18).translate(-.18, 0, .03));
-  add("silverPlate", knife(.23).translate(.155, 0, .01));
-  add("silverPlate", spoon(.2).translate(.18, 0, .02));
-  add("silverPlate", spoon(.16).rotateY(Math.PI / 2).translate(0, 0, -.165));
-  // Glassware, upper right: water goblet, red wine, flute.
-  add("crystalGlass", glassware("water").translate(.12, 0, -.2));
-  add("crystalGlass", glassware("wine").translate(.19, 0, -.15));
-  add("crystalGlass", glassware("flute").translate(.06, 0, -.24));
+  add("porcelain", lathe(plateProfile(.062, .25, .013), 36).translate(sidePlate[0], 0, sidePlate[1]));
+  add("silverPlate", knife(.112).rotateY(Math.PI / 2 - .25).translate(sidePlate[0], .014, sidePlate[1]));
+  add("silverPlate", fork(.2).rotateY(Math.PI).translate(-.179, 0, .04));
+  add("silverPlate", fork(.16).rotateY(Math.PI).translate(-.201, 0, .086));
+  add("silverPlate", knife(.21).rotateY(Math.PI).translate(.178, 0, .04));
+  add("silverPlate", spoon(.16).rotateY(Math.PI).translate(.202, 0, .089));
+  add("silverPlate", spoon(.13).rotateY(Math.PI / 2).translate(-.006, .006, -.163));
+  for (const [kind, dx, dz] of glassPositions) add("crystalGlass", glassware(kind).translate(dx, 0, dz));
 }
 
 export function menuCard(p) {

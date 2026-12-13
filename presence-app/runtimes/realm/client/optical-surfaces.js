@@ -1,4 +1,4 @@
-import {FramebufferTexture,LinearFilter,Vector2} from 'three';
+import {FramebufferTexture,LinearFilter,ShaderChunk,Vector2} from 'three';
 
 // Standard samples the room's opaque colour at the current viewpoint. The
 // transmitted image is offset by the view-space normal and the optical depth.
@@ -22,18 +22,28 @@ export function opticalSurfaces(profile,viewCamera){
   }
   function decorate(mat,key){
     const gem=key==='crystal';
-    mat.roughness=gem?.04:.025;mat.metalness=0;mat.clearcoat=0;
-    mat.ior=gem?1.61:1.51;
+    mat.roughness=gem?.012:.006;mat.metalness=0;mat.clearcoat=0;
+    mat.ior=gem?1.64:1.51;
+    if(!gem)mat.envMapIntensity=1.43;
     if(profile==='high'){
-      mat.transmission=.98;mat.thickness=gem?.021:.0025;
+      mat.transmission=.98;mat.thickness=gem?.029:.0016;
       mat.opacity=1;mat.transparent=false;mat.attenuationDistance=gem?.65:2.2;
-      mat.onBeforeCompile=()=>{};return mat;
+      // Three adds the derivative of the surface normal to specular
+      // roughness. On a narrow stem this also blurs transmitted detail as
+      // if etched. Retain specular antialiasing and use the glass finish
+      // alone to select the transmission mip.
+      mat.onBeforeCompile=shader=>{
+        const transmission=ShaderChunk.transmission_fragment.replace('n, v, material.roughness,','n, v, roughness,');
+        shader.fragmentShader=shader.fragmentShader.replace('#include <transmission_fragment>',transmission);
+      };
+      mat.customProgramCacheKey=()=>'polished-transmission-v1';
+      return mat;
     }
     if(profile!=='standard')return mat;
     mat.transparent=true;mat.depthWrite=false;mat.opacity=.92;
     mat.onBeforeRender=bind;
     mat.onBeforeCompile=shader=>{
-      Object.assign(shader.uniforms,{roomPixels:screen,roomSize:resolution,useRoomPixels:active,opticalDepth:{value:gem?.075:.027}});
+      Object.assign(shader.uniforms,{roomPixels:screen,roomSize:resolution,useRoomPixels:active,opticalDepth:{value:gem?.064:.015}});
       shader.fragmentShader='uniform sampler2D roomPixels; uniform vec2 roomSize; uniform float useRoomPixels; uniform float opticalDepth;\n'+shader.fragmentShader;
       shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>',`#include <colorspace_fragment>
         if(useRoomPixels>0.5){

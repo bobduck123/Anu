@@ -2,21 +2,21 @@ import {BufferGeometry,Float32BufferAttribute} from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const turn=2*Math.PI;
-export function drapedNapkin(){
+export function drapedNapkin(bias=0){
   // The cover centre sits 0.67 m out on a 0.9 m round. Clear both ceramic
   // rims before following the outer envelope of the skirt's rising pleats.
   const smooth=(a,b,x)=>{const f=Math.max(0,Math.min(1,(x-a)/(b-a)));return f*f*(3-2*f);};
-  return sheet(16,40,(uu,v)=>{
-    const u=1-uu,t=v*.53-.11,edge=.243;
+  return sheet(22,44,(uu,v)=>{
+    const u=1-uu,t=v*(.53+.029*bias)-.11+v*v*(u-.5)*.026*bias,edge=.243;
     const fall=Math.max(0,t-edge);
-    const x=(u-.5)*(.132+fall*.11)+.0037*Math.sin(turn*v+1.8*u);
+    const x=(u-.5)*(.132+fall*.11+.008*bias)+.004*Math.sin(turn*v+1.8*u)+bias*(.011*v+.07*fall);
     const radius=Math.hypot(x,t);
     const china=.013*(1-smooth(.168,.193,radius))+
       .019*(1-smooth(.136,.16,radius))+.014*(1-smooth(.107,.13,radius));
-    const pleat=.5+.5*Math.cos((u*2.65+v*.12)*turn);
-    const y=.002+china+.003*pleat+.0025*Math.sin(Math.PI*u)-fall;
+    const pleat=.5+.5*Math.cos((u*(2.65+.32*bias)+v*(.12+.33*bias))*turn);
+    const y=.002+china+.008*pleat+.002*Math.cos(turn*u*5)*v*v+.002*smooth(.96,1,v)+.0025*Math.sin(Math.PI*u)-fall;
     const skirt=.168*Math.pow(fall/.737,.82);
-    const z=Math.min(t,edge)+skirt+.007*pleat*smooth(0,.033,fall);
+    const z=Math.min(t,edge)+skirt+(.019*pleat+.003*Math.sin(8*v+3*u)+.003)*smooth(0,.033,fall);
     return [x,y,z,u*.132/.65,v*.53/.65];
   });
 }

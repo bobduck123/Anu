@@ -30,6 +30,13 @@ try{
   const url=origin+'/?lot=doltone&profile=performance&capture=1';
   await page.goto(url);await page.waitForFunction(()=>window.realm?.connected);
   assert.equal(await page.locator('#arrange').isHidden(),true);
+  await page.locator('#views').click();
+  assert.ok((await page.getByLabel('Objects in this place').locator('option').allTextContents()).every(s=>!s.includes('wed-')));
+  await page.getByText('Find yourself on the plan').click();
+  await page.getByRole('img',{name:/Provisional room plan/}).waitFor();
+  await page.getByRole('button',{name:'Take the nearest seat'}).click();
+  assert.equal(await page.evaluate(()=>realm.place.seated),true);
+  await page.locator('#action').click();assert.equal(await page.evaluate(()=>realm.place.seated),false);
   await page.goto(url+'#invite=synthetic-arranger-proof');await page.reload();
   await page.getByRole('button',{name:'Arrange',exact:true}).click();
   await page.getByRole('heading',{name:'Arrange tables'}).waitFor();
@@ -80,6 +87,20 @@ try{
   await page.getByRole('button',{name:'Undo',exact:true}).click();await page.waitForFunction(()=>!realm.busy&&document.querySelector('#feedback').textContent==='Change undone.');
   assert.deepEqual(await group(),from);
   assert.equal(await page.evaluate(id=>realm.world.entities.find(e=>e.id===id).light.kelvin,switchId),4100);
+  assert.match(await page.locator('[data-comparison]').innerText(),/25 cm from saved/);
+  await page.getByLabel('Room lighting').selectOption(switchId);
+  await page.getByLabel('Colour temperature (K)').fill('3350');
+  await page.getByRole('button',{name:'Apply fixture'}).click();
+  await page.waitForFunction(id=>!realm.busy&&realm.world.entities.find(e=>e.id===id).light.kelvin===3350,switchId);
+  await page.getByRole('button',{name:'Saved layouts'}).click();
+  await page.getByLabel('Select a layout').selectOption('Evening reception');
+  await page.getByRole('button',{name:'Restore layout'}).click();
+  await page.waitForFunction(()=>!realm.busy&&document.querySelector('#feedback').textContent==='Layout restored.');
+  assert.deepEqual(await group(),after);
+  assert.equal(await page.evaluate(id=>realm.world.entities.find(e=>e.id===id).light.kelvin,switchId),4100);
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await page.waitForFunction(()=>!realm.busy&&document.querySelector('#feedback').textContent==='Change undone.');
+  assert.deepEqual(await group(),from);
   await page.locator('#build').click();
   await page.getByText('Versions and interchange',{exact:true}).click();
   await page.getByRole('button',{name:'Load a saved configuration'}).click();
@@ -100,7 +121,7 @@ try{
   assert.deepEqual(errors,[]);
   const result={browser:browser.version(),authorizedLot:'doltone-design',visitorArrangeHidden:true,namedTableSets:labels.length-1,
     gesture:'dragged a chair by pointer',groupSize:from.length,deltaMeters:[dx,dz],namedLayout:saved[0],undoVerified:true,
-    restoredInAdvancedBuild:true,fixtureKelvinAfterUndoAndRestore:4100,mobileViewport:[390,844],mobileVisibleCanvasHeight:panel.y,
+    seatShortcut:true,restoredInArrange:true,adjustedInArrange:3350,restoredInAdvancedBuild:true,fixtureKelvinAfterUndoAndRestore:4100,mobileViewport:[390,844],mobileVisibleCanvasHeight:panel.y,
     seatingDesk:'original local destination requested; isolated routing check',pageErrors:errors};
   if(evidence)writeFileSync(path.join(evidence,'arranger-proof.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify(result));

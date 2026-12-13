@@ -1,4 +1,5 @@
 import * as T from "three";
+import {glassPositions,sidePlate} from './model/tabletop.js';
 import {whitePoint} from '../../client/lights.js';
 import {opticalSurfaces} from '../../client/optical-surfaces.js';
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
@@ -53,7 +54,7 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
   Object.assign(day.shadow.camera,{left:-23,right:23,top:14,bottom:-14,near:.2,far:70});
   day.shadow.camera.updateProjectionMatrix();day.shadow.normalBias=.018;day.shadow.bias=-.00018;
   const bounce=new T.HemisphereLight(0xffeedb,0x896f58,.8);
-  const fill=new T.DirectionalLight(0xdce8ee,.6);fill.position.set(4,2,-6);
+  const fill=new T.DirectionalLight(0xdce8ee,.6);fill.position.set(-4,2.5,-6);
   root.add(day,day.target,bounce,fill);
   const illumination=Array.from({length:profile==="high"?4:2},()=>{
     const lamp=new T.PointLight(0xffdfb3,0,10,2);root.add(lamp);return lamp;
@@ -88,7 +89,7 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
         reflectionBusy=true;
         const hidden=[];
         try{
-          for(const b of batches.values())if(b.visible && /setting|flowers|candles|contact|heliophila|rose|cut-/.test(b.name)){b.visible=false;hidden.push(b);}
+          for(const b of batches.values())if(b.visible && /setting|hem-|flowers|candles|contact|heliophila|rose|cut-/.test(b.name)){b.visible=false;hidden.push(b);}
           renderReflection.call(this,r,s,c,...rest);
           lastPosition.copy(c.position);lastDirection.copy(facing);lastRevision=revision;
         }finally{for(const b of hidden)b.visible=true;reflectionBusy=false;}
@@ -179,7 +180,12 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
         const matrix=compose(x,y,z,yaw,w/.42,h/.93,d/.45);
         if(e.material==="brass")emit(tier,matrix);
         else emit(tier,matrix,"champagneGold");
-        shadow(w*1.5,d*1.45);
+        shadow(w*1.6,d*1.55);
+        if(close)for(const side of [-1,1]){
+          for(const [dx,dz] of [[.18,.175],[.1836,-.2]]){
+            add("contact",contact,matrix.clone().multiply(compose(dx*side,.005,dz,0,.14,1,.135)),e);
+          }
+        }
       }else if(asset.startsWith("table-")){
         const bridal=asset==="table-bridal-module", radius=w*.5;
         const base=compose(x,y,z,yaw, w/(bridal?2.4:1.8),h/.755,d/(bridal?.76:1.8));
@@ -192,9 +198,19 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
           const pz=bridal?-.18:Math.cos(a)*.67;
           if(e.variant!=='cleared'&&(close||dist<17)){
             const style=e.variant==='ringed'?'setting':'draped-setting';
-            emit(close?style:'distant-setting',transform(px,.761,pz,bridal?Math.PI:a));
+            const setting=transform(px,.757,pz,bridal?Math.PI:a);
+            emit(close?style:'distant-setting',setting);
+            if(close){
+              if(style==='draped-setting')emit('hem-'+((i+e.id.charCodeAt(e.id.length-1))%3),setting);
+              const patch=(dx,dz,size)=>add("contact",contact,
+                setting.clone().multiply(compose(dx,-.0005,dz,0,size,1,size)),e);
+              patch(0,0,.455);
+              patch(...sidePlate,.21);
+              for(const [,dx,dz] of glassPositions)patch(dx,dz,.145);
+            }
           }
         }
+        if(close&&!bridal)add("contact",contact,base.clone().multiply(compose(0,.756,0,0,.36,1,.36)),e);
         if(bridal){
           if(dist<10 && cuts.ready){
             add("cut-garland",cuts.parts("garland"),transform(0,.769,.25),e);
@@ -288,8 +304,8 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
       day.intensity=(daylight?3.2:night?.025:.19)*env.intensity;
       day.color.set(daylight?0xffe7c9:night?0x9ab3d9:0xf8b784);
       day.position.set(19,daylight?8.4:4.6,daylight?8:14);
-      fill.intensity=(night?.06:daylight?.36:.09)*env.intensity;
-      bounce.intensity=(night?.20:daylight?.46:.35)*env.intensity;
+      fill.intensity=(night?.06:daylight?.53:.13)*env.intensity;
+      bounce.intensity=(night?.20:daylight?.40:.32)*env.intensity;
       scene.environmentIntensity=(daylight?.39:night?.115:.26)*env.intensity;
       renderer.toneMappingExposure=daylight?.86:night?.68:.77;
       architecture.backdrop.material.color.set(daylight?0xffffff:night?0x192236:0x777789);

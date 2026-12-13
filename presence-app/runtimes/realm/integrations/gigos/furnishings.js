@@ -27,13 +27,14 @@ export function createFurnishings(surface) {
       for(const y of [.55,.71,.89])add("champagneGold",new T.BoxGeometry(.365,.028,.027).translate(0,y,-.175));
       for(const x of [-.11,0,.11])add("champagneGold",new T.CylinderGeometry(.007,.007,.32,4).translate(x,.72,-.175));
     }
+    if(id.startsWith("hem-"))add("napkin",drapedNapkin(Number(id.at(-1))-1));
     if(id==="round")add("linen",tablecloth(.9,.755));
     if(id==="bridal")parts=rectLinen(2.4,.76,"linen");
     if(id==="setting"||id==="draped-setting"){
       placeSetting(parts,{charger:"champagne"});
       const napkin=parts.find(p=>p.key==="napkin");
       napkin.geo.dispose();
-      if(id==="draped-setting")napkin.geo=drapedNapkin();
+      if(id==="draped-setting")parts.splice(parts.indexOf(napkin),1);
       else{
         napkin.geo=foldedNapkin(.15,.195).rotateY(-.24).translate(0,.037,0);
         const collar=new T.CylinderGeometry(.024,.024,.020,32,1,true);
@@ -53,7 +54,7 @@ export function createFurnishings(surface) {
       add("floral",mound({rx:bridal?.26:.19,ry:bridal?.14:.12,rz:.15,cy:.21,blooms:bridal?8:4,
         sprays:3,leaves:7,sprigs:2,minSize:.052,maxSize:.083,detail:.26,seed:bridal?19:24}));
     }
-    if(id==="candles")parts=candleGroup("taper",[[-.27,-.05,.29],[.23,.13,.19],[.20,-.13,.35]]);
+    if(id==="candles")parts=candleGroup("taper",[[-.221,-.041,.29],[.186,.11,.19],[.175,-.121,.35]]);
     if(id==="garland")add("floral",garland({length:2.35,width:.29,height:.16,seed:19,detail:.45,density:.95}));
     if(id==="dance"){
       add("wood",new T.BoxGeometry(1,.028,1).translate(0,.014,0));

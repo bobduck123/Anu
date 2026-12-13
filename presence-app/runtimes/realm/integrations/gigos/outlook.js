@@ -16,8 +16,8 @@ export function createParkOutlook(outlook,halfWidth,texture,invalidate,manager){
   // Use the same park canopy in multiple orientations and sizes. Coordinates
   // are metres from the outer wall at the provisional ballroom elevation.
   const trees=[
-    [11,-5.9,-22,.53,.92],[12,-6.8,-6,.61,1.92],[15,-7.2,12,.69,-.72],
-    [16,-5.9,28,.58,2.1],[29,-6.2,-34,.72,.52],[30,-8.2,-14,.79,-1.45],
+    [9,-5.1,-20,.55,-.64],[17,-7.1,-7,.66,2.92],[10,-5.25,10,.55,-1.95],
+    [21,-6.9,25,.72,1.35],[29,-6.2,-34,.72,.52],[30,-8.2,-14,.79,-1.45],
     [27,-6.4,5,.67,2.45],[32,-6.2,27,.8,-2.85],
   ];
   const far=trees.slice(4),near=trees.slice(0,4);
@@ -31,7 +31,7 @@ export function createParkOutlook(outlook,halfWidth,texture,invalidate,manager){
   const silhouette=new T.Object3D();
   far.forEach(([x,y,z,scale,yaw],i)=>{
     silhouette.position.set(halfWidth+x,y+9.8*scale,z);
-    silhouette.scale.setScalar(scale);
+    silhouette.scale.set(scale,scale*[.79,1.05,.85,1.14][i],scale);
     silhouette.rotation.y=-Math.PI/2+.13*Math.sin(yaw);
     silhouette.updateMatrix();cards.setMatrixAt(i,silhouette.matrix);
   });
@@ -68,7 +68,9 @@ export function createParkOutlook(outlook,halfWidth,texture,invalidate,manager){
       tree.name=leaves?'Jacaranda leafy crowns':'Jacaranda trunks and branches';
       tree.renderOrder=leaves?4:3;
       near.forEach(([x,y,z,scale,yaw],i)=>{
-        placement.position.set(halfWidth+x,y,z);placement.scale.setScalar(scale);placement.rotation.y=yaw;
+        placement.position.set(halfWidth+x,y,z);placement.scale.set(scale*[.87,1.17,1.08,.9][i],scale,scale*[1.12,.87,.77,1.11][i]);
+        placement.rotation.set([.04,-.07,.06,.02][i],yaw,0);
+        if(leaves)tree.setColorAt(i,new T.Color([0xf6f4cf,0xb6c9c0,0xddeabd,0xc7d4df][i]));
         placement.updateMatrix();matrix.multiplyMatrices(placement.matrix,piece.matrixWorld);tree.setMatrixAt(i,matrix);
       });
       tree.computeBoundingSphere();outlook.add(tree);

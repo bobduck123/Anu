@@ -234,11 +234,17 @@ export class Place {
       this.preparing=true;const epoch=this.previewEpoch;
       import('./preview.js').then(m=>m.makePreview(this.renderer,this.scene,this.camera)).then(p=>{
         if(this.dead||this.previewEpoch!==epoch)p.dispose();else{this.preview=p;this.events.notice(p.label);this.changed=true;}
-      }).catch(err=>{this.failedPreview=true;this.events.notice('Preview unavailable. '+err.message);}).finally(()=>{this.preparing=false;});
+      }).catch(err=>{this.failedPreview=true;this.events.notice('Preview unavailable. You can continue exploring the room.');}).finally(()=>{this.preparing=false;});
     }
     if(!this.changed && (!this.preview || this.preview.done?.() || this.preview.samples()>=64))return;
     if(this.changed)this.stillSince=now;
     if(this.arrival)this.arrival.draw();else if(this.preview)this.preview.draw();else if(this.fidelity)this.fidelity.render();else this.renderer.render(this.scene,this.camera);
+    if(this.profile==='preview'){
+      const count=Math.floor(this.preview?.samples()??0);
+      const text=this.failedPreview?'':this.preview?.done?.()?'8 samples · Raster':this.preview?
+        count+' / 64 samples · Path traced':'Hold still to refine';
+      if(text!==this.progressText){this.progressText=text;this.events.progress?.(text);}
+    }
     this.draws++;this.changed=false;
     if(!this.firstFrame){
       this.firstFrame=performance.now();this.events.measure?.('First scene draw');

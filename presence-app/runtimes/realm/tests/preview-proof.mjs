@@ -22,9 +22,10 @@ try{
   await page.goto(base+'/?capture&profile=preview',{waitUntil:'domcontentloaded'});
   const started=Date.now();
   await page.waitForFunction(()=>window.realm?.place?.preview?.samples()>=4||window.realm?.place?.failedPreview,null,{timeout:190000});
+  assert.match(await page.locator('#samples').innerText(),/\d+ \/ 64 samples/);
   const info=await page.evaluate(()=>({label:realm.place.preview?.label,samples:realm.place.preview?.samples(),firstFrame:realm.place.firstFrame,environmentWidth:realm.place.hdr?.image.width,failed:!!realm.place.failedPreview,feedback:document.getElementById('feedback').textContent}));
   const evidence=process.env.REALM_EVIDENCE||path.join(root,'.local','proof');mkdirSync(evidence,{recursive:true});
   await page.screenshot({path:path.join(evidence,'architectural-preview.jpg')});
-  const data={...info,elapsedMs:Date.now()-started,errors};writeFileSync(path.join(evidence,'architectural-preview.json'),JSON.stringify(data,null,2));console.log(JSON.stringify(data));
+  const data={progress:await page.locator('#samples').innerText(),...info,elapsedMs:Date.now()-started,errors};writeFileSync(path.join(evidence,'architectural-preview.json'),JSON.stringify(data,null,2));console.log(JSON.stringify(data));
   assert.equal(info.failed,false);assert.equal(info.label,'Path traced');assert.ok(info.samples>=4);assert.ok(info.environmentWidth>=512);assert.deepEqual(errors,[]);
 }finally{await browser?.close();await service.close();}
