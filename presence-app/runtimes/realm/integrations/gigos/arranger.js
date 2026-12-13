@@ -39,7 +39,7 @@ function frame(app,table){
 export async function openArranger(app){
   if(!available(app.world,app.permissions))return;
   if(!app.permissions.edit)await app.openLot(app.permissions.designLot);
-  if(!app.permissions.edit||app.world.visibility!=='private'||app.world.capability!=='gigos.venue')return;
+  if(!app.place||!app.permissions.edit||app.world.visibility!=='private'||app.world.capability!=='gigos.venue')return;
   const table=selectedTable(app.world,app.selected)??tableSets(app.world)[0]?.table;
   app.show('arrange');
   if(table){app.select(table.id);frame(app,table);}

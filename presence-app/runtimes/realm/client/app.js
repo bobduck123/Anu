@@ -166,16 +166,23 @@ const app={
       this.approval.publicRevision=result.publicRevision;this.approval.canRevert=result.canRevert;this.renderPanel();this.notice('Local walkthrough revision '+result.publicRevision+' is available.');
     }catch(err){this.notice(err.message);const fresh=await api('/api/worlds/'+encodeURIComponent(this.world.id));this.approval=fresh.approval;this.renderPanel();}
   },
-  recover(id,epoch){
+  recover(id,epoch,readFailed=false){
     if(epoch!==this.epoch)return;
     ++this.epoch;
     this.stream?.close();this.connected=false;void this.voice?.stop(false);this.audio?.pause();
     this.place?.destroy();this.place=null;this.closePanel();
     for(const name of ['build','arrange','touch'])byId(name).hidden=true;
-    byId('presence').textContent='Floor plan view';
+    byId('presence').textContent=readFailed?'Place unavailable':'Floor plan view';
+    byId('plan-title').textContent=readFailed?'Connection interrupted':'Ballroom floor plan';
+    for(const item of [byId('plan'),byId('schematic'),byId('recovery').nextElementSibling])item.hidden=readFailed;
+    byId('retry').textContent=readFailed?'Reconnect':'Retry 3D';
     byId('plan').href='/api/worlds/'+encodeURIComponent(id)+'/fallback.svg';
-    byId('schematic').src=byId('plan').href;
-    byId('recovery').textContent='The 3D view couldn’t open. Explore the plan here or try again.';
+    if(!readFailed){
+      const schematic=byId('schematic');
+      schematic.onerror=()=>{schematic.hidden=true;byId('plan').hidden=true;byId('recovery').textContent='The plan is unavailable. Check your connection and try again.';};
+      schematic.src=byId('plan').href;
+    }
+    byId('recovery').textContent=readFailed?'Check your connection and try again.':'The 3D view couldn’t open. Explore the plan here or try again.';
     byId('retry').disabled=false;
     byId('retry').onclick=()=>this.openLot(id);
     fallback.hidden=false;
@@ -186,8 +193,10 @@ const app={
     byId('retry').disabled=true;byId('recovery').textContent='Trying the 3D view…';
     byId('build').hidden=byId('arrange').hidden=true;
     this.connected=false;this.peers=[];this.selected=null;this.arrangeName='';this.placement=null;this.closePanel();action.hidden=true;
+    let readFailed=true;
     try{
       const data=await api('/api/worlds/'+encodeURIComponent(id));if(epoch!==this.epoch)return;
+      readFailed=false;
       Object.assign(this,{world:data.world,revision:data.revision,permissions:data.permissions,approval:data.approval??null});
       const url=new URL(location.href);url.searchParams.set('lot',id);history.replaceState(null,'',url);
       byId('title').textContent=this.world.title;document.title=this.world.title+' · Presence';
@@ -217,7 +226,7 @@ const app={
       stream.addEventListener('signal',event=>void this.voice.receive(JSON.parse(event.data)).catch(()=>this.notice('Voice connection interrupted.')));
       if(!document.querySelector('dialog[open]'))place.canvas.focus();
       this.updateStatus();
-    }catch{this.recover(id,epoch);}
+    }catch{this.recover(id,epoch,readFailed);}
   }
 };
 for(const id of ['views','lots','options','build'])byId(id).onclick=()=>{if(!app.world)return;if(app.activePanel===id)app.closePanel();else app.show(id);};

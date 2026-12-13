@@ -12,8 +12,9 @@ const engine=process.env.REALM_BROWSER||'chromium';
 const driver=require(process.env.PLAYWRIGHT_MODULE||'playwright')[engine];
 const dir=mkdtempSync(path.join(tmpdir(),'plan-')),out=process.env.REALM_EVIDENCE||dir;
 mkdirSync(out,{recursive:true});
+const invite=randomUUID();
 const child=spawn(process.execPath,['server/cli.mjs','--port','0','--db',path.join(dir,'isolated.sqlite')],
-  {windowsHide:true,env:{...process.env,REALM_EDITOR_INVITE:randomUUID()},stdio:['ignore','pipe','pipe']});
+  {windowsHide:true,env:{...process.env,REALM_EDITOR_INVITE:invite},stdio:['ignore','pipe','pipe']});
 const report={engine,paths:[],errors:[],axe:[]};
 let browser;
 try{
@@ -38,6 +39,7 @@ try{
         assert.ok(await link.isVisible());
         assert.ok(await page.locator('#schematic').evaluate(o=>o.naturalWidth>0));
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+        assert.ok(await page.locator('#place').evaluate(o=>o.scrollWidth<=o.clientWidth),'container overflow at '+width);
         assert.doesNotMatch(await page.locator('body').innerText(),/THREE|WebGLRenderer|undefined/);
         assert.ok(await page.locator('#retry').isEnabled());
       };
@@ -74,7 +76,11 @@ try{
   if(engine==='chromium'){
     const page=await browser.newPage();
     page.on('pageerror',e=>report.errors.push(e.message));
-    await page.goto(base+'/?capture=1&profile=performance');
+    await page.route('**/api/worlds/doltone',route=>route.abort(),{times:1});
+    await page.goto(base+'/?capture=1&profile=performance#invite='+invite);
+    await page.getByText('Connection interrupted').waitFor();
+    assert.ok(await page.locator('#plan').isHidden());
+    await page.getByRole('button',{name:'Reconnect'}).click();
     await page.waitForFunction(()=>window.realm?.place?.fullQualityFrame);
     await page.evaluate(()=>realm.place.renderer.getContext().getExtension('WEBGL_lose_context').loseContext());
     await page.locator('#plan').waitFor();
@@ -82,6 +88,14 @@ try{
     await page.waitForFunction(()=>realm.connected&&realm.place?.fullQualityFrame);
     assert.equal(await page.locator('#scene canvas').count(),1);
     assert.ok(await page.locator('#fallback').isHidden());report.recovered=true;
+    await page.evaluate(()=>{
+      const get=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:get.call(this,type,...args);};
+    });
+    await page.locator('#arrange').click();await page.locator('#plan').waitFor();
+    assert.ok(await page.locator('#arrange').isHidden());
+    assert.equal(await page.evaluate(()=>realm.world.id),'doltone-design');
+    report.designerRecovery=true;
   }
   assert.deepEqual(report.errors,[]);
   for(const a of report.axe)assert.deepEqual(a.violations,[]);
