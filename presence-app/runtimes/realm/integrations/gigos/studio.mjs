@@ -11,7 +11,7 @@ const here=fileURLToPath(new URL('.',import.meta.url));
 const root=path.resolve(here,'../..');
 const text=file=>readFile(file,'utf8');
 const prefix='/ballroom';
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
+const types={'.glb':'model/gltf-binary','.webp':'image/webp','.html':'text/html','.js':'text/javascript','.css':'text/css'};
 
 export async function studioAssets(pilot){
   const pins=JSON.parse(await text(path.join(here,'studio-source.json')));
@@ -90,7 +90,7 @@ export async function createStudio(directory=process.env.DOLTONE_PILOT||'C:/Dev/
       if(/^\/u\/[A-Za-z0-9_-]{24}$/.test(route))route='/upload.html';
       if(/^\/g\/[A-Za-z0-9_-]{24}$/.test(route))route='/seat.html';
       if(!assets.has(route)||req.method!=='GET'){res.writeHead(404);res.end();return;}
-      res.writeHead(200,{'content-type':types[path.extname(route)]+'; charset=utf-8','cache-control':'no-store',
+      res.writeHead(200,{'content-type':types[path.extname(route)]+(/\.(glb|webp)$/.test(route)?'':'; charset=utf-8'),'cache-control':'no-store',
         'permissions-policy':'camera=(), microphone=(), geolocation=(), payment=()',
         'content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"});
       res.end(assets.get(route));

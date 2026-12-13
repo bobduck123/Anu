@@ -11,6 +11,10 @@ const config=JSON.parse(readFileSync(0,'utf8'));
 const require=createRequire(import.meta.url);
 const resolved=JSON.parse(execFileSync(process.env.REALM_PYTHON||'python',
   ['scripts/manifest.py','resolve','--worlds','worlds','--contracts','contracts'],{encoding:'utf8',maxBuffer:32*1024*1024}));
+if(config.events && config.connections){
+  resolved.push(...JSON.parse(execFileSync(process.env.REALM_PYTHON||'python',
+    ['scripts/manifest.py','resolve','--worlds','integrations/places/worlds','--contracts','integrations/places/contracts'],{encoding:'utf8'})));
+}
 const localStudio=config.events ? await (await import('../integrations/gigos/studio.mjs')).createStudio(undefined,config.connections) : undefined;
 const server=createRealmServer({localStudio, ...(localStudio&&!config.connections?{host:'::1'}:{}),worlds:resolved.map(x=>x.world),staticRoot:'dist',editorInvite:randomUUID(),
   fallbacks:new Map(resolved.map(x=>[x.world.id,x.fallback])),

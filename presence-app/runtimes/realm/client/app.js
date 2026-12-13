@@ -11,6 +11,9 @@ import {available as canArrange,openArranger,selectedTable,moveTable,renderArran
 
 const panel=byId('panel'), action=byId('action'), feed=byId('feedback');
 const fallback=byId('fallback');
+const visits=Object.create(null);
+const planDescription=byId('recovery').nextElementSibling;
+const originalPlan=[planDescription.textContent,byId('schematic').alt];
 const params=new URLSearchParams(location.search);
 const app={
   grid:.25, selected:null, activePanel:null, peers:[], revision:0, epoch:0,
@@ -51,6 +54,7 @@ const app={
   act(){
     if(this.activePanel==='arrange')return;
     const e=this.entity();if(!e)return;
+    if(this.room&&e.behavior==='inventory'){this.show('room');return;}
     switch(e.behavior){
       case 'seat':{
         if(this.place.seated){this.place.pose(this.beforeSeat);this.place.seated=false;}
@@ -60,7 +64,7 @@ const app={
         }
         this.closePanel();this.updateAction();break;
       }
-      case 'portal':{const lot=this.lots.find(l=>l.id===e.targetLot);if(lot)this.openLot(lot.id);else if(this.explore)this.explore();else this.notice('This destination is unavailable.');break;}
+      case 'portal':{const lot=this.lots.find(l=>l.id===e.targetLot);if(lot)this.openLot(lot.id);else this.notice('This destination is unavailable.');break;}
       case 'media':this.play(e);break;
       case 'door':if(this.permissions.edit)void this.commit([{type:'interact',id:e.id}],this.revision,e.active?'Door closed.':'Door opened.');else this.notice('A designer controls this shared door.');break;
       case 'switch':this.show('lighting');break;
@@ -84,13 +88,15 @@ const app={
   renderPanel(){
     if(!this.activePanel)return;panel.hidden=false;panel.dataset.panel=this.activePanel;panel.replaceChildren();
     const w=this.world,close=button('Close',()=>{this.closePanel();this.returnFocus();});
+    if(this.activePanel==='room'&&this.room){
+      this.room.render(panel);panel.append(close);return;
+    }
     if(!this.place){
       panel.append(el('h2',({views:'Views',lots:'Places',options:'Experience settings'})[this.activePanel]??'Floor plan'));
       if(this.activePanel==='views'){
-        panel.append(el('p','Camera views need 3D. The plan shows the long axis from the entrance to the stage.'));
+        panel.append(el('p',this.room?'Camera views need 3D. Room controls are still available.':'Camera views need 3D. The plan shows the long axis from the entrance to the stage.'));
         for(const v of w?.cameras??[]){const choice=button(v.label,()=>{});choice.disabled=true;panel.append(choice);}
       }else if(this.activePanel==='lots'){
-        if(this.explore)panel.append(button('Explore Presence rooms',this.explore));
         for(const lot of this.lots){const choice=button(lot.title,()=>this.openLot(lot.id));choice.disabled=lot.id===w?.id;panel.append(choice);}
       }else panel.append(el('p','You can zoom the floor plan in your browser. Retry 3D to use camera and lighting controls.'));
       panel.append(close);return;
@@ -106,7 +112,6 @@ const app={
     }
     if(this.activePanel==='lots'){
       panel.append(el('h2','Places'));
-      if(this.explore)panel.append(button('Explore Presence rooms',this.explore));
       for(const lot of this.lots){const b=button(lot.title,()=>this.openLot(lot.id));b.disabled=lot.id===w.id;panel.append(b);}
     }
     if(this.activePanel==='views'){
@@ -248,9 +253,12 @@ const app={
     this.stream?.close();this.connected=false;void this.voice?.stop(false);this.audio?.pause();
     this.place?.destroy();this.place=null;this.closePanel();
     for(const name of ['build','arrange','touch'])byId(name).hidden=true;
-    if(readFailed)byId('walkthrough').hidden=true;
+    this.room?.stop?.();
+    if(readFailed){byId('walkthrough').hidden=byId('room').hidden=true;this.room=null;}
     byId('presence').textContent=readFailed?'Place unavailable':'Floor plan view';
-    byId('plan-title').textContent=readFailed?'Connection interrupted':'Ballroom floor plan';
+    byId('plan-title').textContent=readFailed?'Connection interrupted':this.room?this.world.title+' · floor plan':'Ballroom floor plan';
+    planDescription.textContent=this.room?'Use '+this.room.label+' to explore the room or Places to travel.':originalPlan[0];
+    byId('schematic').alt=this.room?this.world.title+' with '+this.world.entities.filter(e=>e.behavior!=='none').map(e=>e.label).join(', '):originalPlan[1];
     for(const item of [byId('plan'),byId('schematic'),byId('recovery').nextElementSibling])item.hidden=readFailed;
     byId('retry').textContent=readFailed?'Reconnect':'Retry 3D';
     byId('plan').href='/api/worlds/'+encodeURIComponent(id)+'/fallback.svg';
@@ -266,6 +274,7 @@ const app={
     if(!document.querySelector('dialog[open]'))this.returnFocus();
   },
   async openLot(id){
+    this.room?.stop?.();this.room=null;byId('room').hidden=true;
     const epoch=++this.epoch;this.stream?.close();await this.voice?.stop(false);if(epoch!==this.epoch)return;this.place?.destroy();this.place=null;this.audio?.pause();this.audio=null;
     byId('event-modes').hidden=true;
     byId('walkthrough').hidden=true;
@@ -279,12 +288,14 @@ const app={
       byId('walkthrough').hidden=!data.walkthrough;
       byId('event-modes').hidden=!this.eventStudio||id!=='doltone';
       Object.assign(this,{world:data.world,revision:data.revision,permissions:data.permissions,approval:data.approval??null});
+      this.room=this.destination?.(this,visits);
+      if(this.room){byId('room').textContent=this.room.label;byId('room').hidden=false;}
       const url=new URL(location.href);url.searchParams.set('lot',id);history.replaceState(null,'',url);
       byId('title').textContent=this.world.title;document.title=this.world.title+' · Presence';
       byId('provenance').textContent=this.world.capability==='gigos.venue'?'Provisional venue model':'';
       this.voice=new SpatialVoice(this.actor.id,(type,d)=>this.api(type,d),m=>this.notice(m));
       const place=new Place(byId('scene'),this.world,this.profile,{
-        avatarId:this.actor.id,overlay:params.get('overlay'),baking:params.has('capture')&&params.has('bake'),measure:params.has('capture')?name=>performance.mark(name):undefined,
+        room:this.room,avatarId:this.actor.id,overlay:params.get('overlay'),baking:params.has('capture')&&params.has('bake'),measure:params.has('capture')?name=>performance.mark(name):undefined,
         progress:text=>{if(this.epoch===epoch)byId('samples').textContent=text;},
         notice:m=>this.notice(m),select:id=>this.select(id),act:()=>this.act(),
         isEditing:()=>this.permissions.edit&&['build','arrange'].includes(this.activePanel),revision:()=>this.revision,
@@ -305,10 +316,10 @@ const app={
       this.stream=this.subscribe(id,epoch,place);
       if(!document.querySelector('dialog[open]'))place.canvas.focus();
       this.updateStatus();
-    }catch{this.recover(id,epoch,readFailed);}
+    }catch(error){if(params.has('capture'))console.warn('Room load failed',error);this.recover(id,epoch,readFailed);}
   }
 };
-for(const id of ['views','lots','options','build'])byId(id).onclick=()=>{if(!app.world)return;if(app.activePanel===id)app.closePanel();else app.show(id);};
+for(const id of ['views','lots','room','options','build'])byId(id).onclick=()=>{if(!app.world)return;if(app.activePanel===id)app.closePanel();else app.show(id);};
 byId('arrange').onclick=()=>{if(app.activePanel==='arrange')app.closePanel();else void openArranger(app);};
 bindWalkthrough(app);
 action.onclick=()=>app.act();
@@ -328,7 +339,7 @@ for(const b of document.querySelectorAll('[data-walk]')){
   };
   b.onblur=()=>{clearTimeout(step);app.place?.keys.delete(b.dataset.walk);};
 }
-window.addEventListener('pagehide',()=>{app.stream?.close();app.voice?.stop(false);app.place?.destroy();});
+window.addEventListener('pagehide',()=>{app.room?.stop?.();app.stream?.close();app.voice?.stop(false);app.place?.destroy();});
 window.addEventListener('pageshow',e=>{if(e.persisted&&app.world&&fallback.hidden)void app.openLot(app.world.id);});
 async function boot(){
   const invite=new URLSearchParams(location.hash.slice(1)).get('invite');
@@ -336,8 +347,7 @@ async function boot(){
   const session=await api('/api/session',invite?{invite}:{});
   app.eventStudio=session.eventStudio;
   if(session.connections){
-    const {showPlaces}=await import('/ballroom/doors.js');
-    app.explore=()=>showPlaces({app});
+    app.destination=(await import('../integrations/places/controls.js')).destination;
   }
   if(app.eventStudio){
     const saved=sessionStorage.getItem('presence-event-id');

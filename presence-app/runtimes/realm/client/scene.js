@@ -29,8 +29,12 @@ export class Place {
     this.resize();this.pose(world.spawn);this.input();
   }
   async initialize(){
-    const environment=loadEnvironment(this.scene,()=>this.invalidate(),this.controller.signal).then(texture=>{if(this.dead)texture.dispose();else this.hdr=texture;}).catch(error=>{if(!this.dead)this.events.notice(error.message);});
-    if(this.world.capability==='gigos.venue'){
+    const environment=this.events.room ? Promise.resolve() : loadEnvironment(this.scene,()=>this.invalidate(),this.controller.signal).then(texture=>{if(this.dead)texture.dispose();else this.hdr=texture;}).catch(error=>{if(!this.dead)this.events.notice(error.message);});
+    if(this.events.room){
+      const {destinationLayer}=await import('../integrations/places/layer.js');
+      if(this.dead)return;
+      this.layer=await destinationLayer(this,this.events.room);
+    }else if(this.world.capability==='gigos.venue'){
       const {createVenueLayer}=await import('../integrations/gigos/venue.js');
       this.events.measure?.('Venue module loaded');
       if(this.dead)return;
@@ -57,7 +61,7 @@ export class Place {
       if(this.dead)return;
       this.fidelity=fidelity(this.renderer,this.scene,this.camera);this.resize();
     }
-    if(this.layer && !this.events.baking){
+    if(this.layer && !this.events.room && !this.events.baking){
       this.arrival=progressiveArrival(this.renderer,this.scene,this.camera);
       this.compileEntry=async()=>{
         await Promise.all([environment,this.layer.modelReady]);
@@ -110,7 +114,7 @@ export class Place {
   apply(world){
     this.world=world;this.layer?.apply(world);this.capture?.apply(world);this.bakedLighting?.apply(world);
     const seen=new Set();
-    for(const e of world.entities){if(e.asset?.startsWith('gigos:'))continue;
+    for(const e of world.entities){if(this.events.room || e.asset?.startsWith('gigos:'))continue;
       seen.add(e.id);const signature=JSON.stringify(e);const prev=this.entities.get(e.id);
       if(prev?.signature===signature)continue;
       if(prev)releaseEntity(prev.object);
