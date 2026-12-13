@@ -7,7 +7,7 @@ import {createParkOutlook} from '../outlook.js';
 
 const CARPET_TILE_M=[4.8,2.7];
 
-export function buildArchitecture(venue, surfaces, invalidate) {
+export function buildArchitecture(venue, surfaces, invalidate, manager) {
 const {material, carpetMaps, parkBackdrop} = surfaces;
 const unit = new THREE.BoxGeometry(1, 1, 1);
 
@@ -306,7 +306,7 @@ function flatPolygon(points, y, faceDown, mat, holes = []) {
   spk.build(ceiling, "ceiling-speakers");
 
   // ---------- Outlook and exterior --------------------------------------------------
-  const backdrop = createParkOutlook(outlook,hw,parkBackdrop,invalidate);
+  const backdrop = createParkOutlook(outlook,hw,parkBackdrop,invalidate,manager);
   const roof = flatPolygon(venue.footprint.map(([x, z]) => [x * 1.01 + (x > 0 ? WT + .3 : -.3), z * 1.01]), H + .9, false, "softBlack");
   roof.name = "roof"; roof.castShadow = true; ceiling.add(roof);
 

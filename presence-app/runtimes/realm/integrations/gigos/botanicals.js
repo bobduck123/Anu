@@ -63,10 +63,10 @@ function physicalGeometry(node){
   return geometry.applyMatrix4(node.matrixWorld);
 }
 
-export function createCutFlowers(onReady){
+export function createCutFlowers(onReady,manager){
   const arrangements=new Map();
   let disposed=false,material,atlas;
-  new GLTFLoader().load('/assets/gigos-cut-botanicals.glb',asset=>{
+  new GLTFLoader(manager).load('/assets/gigos-cut-botanicals.glb',asset=>{
     const specimens=new Map();
     asset.scene.updateMatrixWorld(true);
     asset.scene.traverse(node=>{

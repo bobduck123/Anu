@@ -39,7 +39,11 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
   const finishes=createVenueFinishes(materials,invalidate);
   optics.decorate(finishes.material('crystalGlass'),'crystalGlass');
   const furnishings=createFurnishings(finishes.material);
-  const architecture=buildArchitecture(profileData,finishes,invalidate);
+  // Keep arrival interactive. Compile the reflection and display variants
+  // from the same model set, independent of network / decoder ordering.
+  const models=new T.LoadingManager();
+  const modelReady=new Promise(resolve=>{models.onLoad=resolve;});
+  const architecture=buildArchitecture(profileData,finishes,invalidate,models);
   root.add(architecture.root);
   const lightWindows=fitVenueLighting(root,finishes,glowTexture,profile);
   const day=new T.DirectionalLight(0xffe7c3,3);
@@ -105,7 +109,7 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
   // Its owning table supplies placement and persistence. Slow media never
   // prevents a visitor from entering the room.
   function loadBotanical(path,accept){
-    new GLTFLoader().load(path,gltf=>{
+    new GLTFLoader(models).load(path,gltf=>{
     let mesh;gltf.scene.traverse(n=>{if(n.isMesh&&!mesh)mesh=n;});
     if(!mesh)return;
     if(destroyed){mesh.material.map?.dispose();mesh.material.normalMap?.dispose();releaseTree(gltf.scene);return;}
@@ -114,7 +118,7 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
     updateBatches();invalidate();
       },undefined,()=>{});
   }
-  const cuts=createCutFlowers(()=>{if(!destroyed){updateBatches();invalidate();}});
+  const cuts=createCutFlowers(()=>{if(!destroyed){updateBatches();invalidate();}},models);
   loadBotanical("/assets/gigos-heliophila.glb",mesh=>flowerMesh=mesh);
   loadBotanical("/assets/gigos-white-rose.glb",mesh=>{
     roseMesh=mesh;roseForms.push(mesh.geometry);
@@ -347,5 +351,5 @@ export function createVenueLayer({scene,renderer,camera,world,profile,materials,
     day.shadow.dispose();releaseTree(root);disposeTextures();
   }
   apply(world);
-  return {apply,tick,pickHit,pick:ray=>pickHit(ray)?.id??null,reflectionTarget:mirrors[0]?.reflective.getRenderTarget(),dispose};
+  return {modelReady,get modelsLoaded(){return !!(flowerMesh&&roseMesh&&cuts.ready&&architecture.outlook.getObjectByName("Jacaranda leafy crowns"));},apply,tick,pickHit,pick:ray=>pickHit(ray)?.id??null,reflectionTarget:mirrors[0]?.reflective.getRenderTarget(),dispose};
 }

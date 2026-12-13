@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 // The windows look over an illustrative park. Tree positions are independent
 // of the camera, so the near crowns, far limbs and horizon move in parallax.
-export function createParkOutlook(outlook,halfWidth,texture,invalidate){
+export function createParkOutlook(outlook,halfWidth,texture,invalidate,manager){
   const backdrop=new T.Mesh(new T.SphereGeometry(70,40,20),
     new T.MeshBasicMaterial({map:texture,side:T.BackSide,toneMapped:true,depthWrite:false}));
   backdrop.name='Distant park sky and treeline';
@@ -37,7 +37,7 @@ export function createParkOutlook(outlook,halfWidth,texture,invalidate){
   });
   cards.computeBoundingSphere();outlook.add(cards);
   cardGeo.addEventListener('dispose',()=>cardMap.dispose());
-  const loader=new GLTFLoader();
+  const loader=new GLTFLoader(manager);
   loader.load('/assets/gigos-jacaranda.glb',gltf=>{
     const imported=[],textures=new Set();
     gltf.scene.updateMatrixWorld(true);

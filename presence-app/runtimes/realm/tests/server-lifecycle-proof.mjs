@@ -56,14 +56,36 @@ try{
       const settled=await page.waitForFunction(()=>{
         const p=realm.place;let rose=false;
         p.scene.traverse(o=>{if(o.isInstancedMesh&&/rose/.test(o.name)&&o.material?.map?.image?.width)rose=true;});
-        return rose&&(p.profile!=='standard'||p.bakedLighting)&&!p.changed&&performance.now()-p.lastDraw>850;
+        return rose&&p.fullQualityFrame&&p.hdr&&p.layer.modelsLoaded&&(p.profile!=='standard'||p.bakedLighting)&&!p.changed&&performance.now()-p.lastDraw>850;
       },null,{timeout:11000}).then(()=>true,error=>{if(error.name!=='TimeoutError')throw error;return false;});
       await cdp.send('HeapProfiler.collectGarbage');
       const result=await page.evaluate(async()=>{
         const p=realm.place,r=p.renderer,gl=r.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+        const materials=new Map(),pending=[];
+        p.scene.traverse(object=>{
+          for(const m of [object.material].flat().filter(Boolean)){
+            const owner=[object.name||object.type,m.name||m.type,m.map?.name||'',m.normalMap?.name||''].join('/');
+            for(const key of r.properties.get(m).programs?.keys()||[]){
+              if(!materials.has(key))materials.set(key,new Set());
+              materials.get(key).add(owner);
+            }
+            if(m.map&&!m.map.image?.width)pending.push(owner);
+          }
+        });
+        const shaders=r.info.programs.map(program=>({
+          key:program.cacheKey,uses:program.usedTimes,owners:[...(materials.get(program.cacheKey)||[])].sort()
+        })).sort((a,b)=>a.key.localeCompare(b.key));
+        for(const [i,program] of r.info.programs.entries()){
+          const source=[program.vertexShader,program.fragmentShader].map(s=>gl.getShaderSource(s)).join('\n');
+          const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source));
+          const signature=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+          shaders.find(s=>s.key===program.cacheKey).signature=signature;
+        }
         const begin=performance.now(),frames=p.draws,renderPass=r.info.render.frame,callbacks=renderAudit.frameCallbacks;
         await new Promise(ok=>setTimeout(ok,1800));
-        return {visibility:document.visibilityState,elapsedMs:Math.round(performance.now()-begin),drawnFrames:p.draws-frames,
+        return {shaders,pose:[...p.eye.toArray(),p.yaw,p.pitch],light:realm.world.environment.preset,
+          hdr:!!p.hdr,probe:!!p.bakedLighting,full:!!p.fullQualityFrame,pending:[...new Set(pending)],
+          visibility:document.visibilityState,elapsedMs:Math.round(performance.now()-begin),drawnFrames:p.draws-frames,
           rendererPasses:r.info.render.frame-renderPass,animationFrameCallbacks:renderAudit.frameCallbacks-callbacks,
           geometry:r.info.memory.geometries,textures:r.info.memory.textures,programs:r.info.programs.length,
           dpr:r.getPixelRatio(),adapter:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
@@ -79,8 +101,10 @@ try{
         }});
         return {mirrors,layerRequestsDraw:p.layer.tick(0),hasBakedLight:!!p.bakedLighting,changed:p.changed,lastDrawAge:performance.now()-p.lastDraw};
       });
+      await page.locator('#scene canvas').screenshot({path:path.join(evidence,profile+'-'+stage+'.png'),style:'#place > :not(#scene){visibility:hidden!important}'});
       measurements.samples.push({stage,settled,...result,jsHeapUsedAfterGc:heap.usedSize});
       save();
+      assert.ok(settled,stage+' assets or draw queue not settled');assert.deepEqual(result.pending,[]);
       assert.equal(result.visibility,'visible');assert.equal(result.drawnFrames,0);
       assert.equal(result.rendererPasses,0);assert.equal(result.contextsCreated-result.contextsLost,1);
       assert.equal(result.attachedCanvases,1);assert.equal(result.detachedPlacesAlive,0);
@@ -115,7 +139,9 @@ try{
       await chooseLot('doltone');
       await sample('return to walkthrough '+cycle,'doltone');
     }
-    const footprint=s=>[s.geometry,s.textures,s.programs];
+    const footprint=s=>[s.geometry,s.textures,s.programs,s.pose,s.light,s.hdr,s.probe,s.full,
+      // Custom shader ids are renderer-local. Include stable source fingerprints.
+      s.shaders.map(x=>x.signature).sort()];
     for(const label of ['private entry','after edit','return']){
       const list=measurements.samples.filter(s=>s.stage.startsWith(label)).map(footprint);
       assert.deepEqual(list[0],list[1]);assert.deepEqual(list[1],list[2]);
@@ -123,7 +149,8 @@ try{
     assert.deepEqual(measurements.errors,[]);
     await context.close();
   }
-  save();console.log(JSON.stringify(Object.fromEntries(Object.entries(summary.profiles).map(([k,v])=>[k,{samples:v.samples.length,last:v.samples.at(-1),costP50Ratio:v.matchedRoute?.costP50Ratio}]))));
+  const footprintSummary=({shaders,...metrics})=>metrics;
+  save();console.log(JSON.stringify(Object.fromEntries(Object.entries(summary.profiles).map(([k,v])=>[k,{samples:v.samples.length,last:footprintSummary(v.samples.at(-1)),costP50Ratio:v.matchedRoute?.costP50Ratio}]))));
 }catch(error){summary.errors.push(error.message);save();throw error;}
 finally{
   await browser?.close();

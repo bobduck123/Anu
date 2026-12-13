@@ -60,7 +60,8 @@ export class Place {
     if(this.layer && !this.events.baking){
       this.arrival=progressiveArrival(this.renderer,this.scene,this.camera);
       this.compileEntry=async()=>{
-        await environment;
+        await Promise.all([environment,this.layer.modelReady]);
+        this.events.measure?.('Venue models settled');
         if(this.dead)return;
         try{
           const target=this.layer?.reflectionTarget;
