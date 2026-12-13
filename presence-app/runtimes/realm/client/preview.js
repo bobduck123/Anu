@@ -57,7 +57,8 @@ export async function makePreview(renderer,scene,camera) {
   const triangleCount=sceneCost(scene);
   if(triangleCount<3000000 && renderer.capabilities.maxTextureSize>=8192){
     const {WebGLPathTracer}=await import('three-gpu-pathtracer');
-    const {GenerateMeshBVHWorker}=await import('three-mesh-bvh/worker');
+    // This worker stalls a Next production build, so Turbopack skips it. The realm's own build still bundles it.
+    const {GenerateMeshBVHWorker}=await import(/* turbopackIgnore: true */ 'three-mesh-bvh/worker');
     const tracer=new WebGLPathTracer(renderer),worker=new GenerateMeshBVHWorker();
     const snapshot=traceScene(scene);
     try {
