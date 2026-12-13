@@ -181,12 +181,72 @@ const app={
       this.approval.publicRevision=result.publicRevision;this.approval.canRevert=result.canRevert;this.renderPanel();this.notice('Local walkthrough revision '+result.publicRevision+' is available.');
     }catch(err){this.notice(err.message);const fresh=await api('/api/worlds/'+encodeURIComponent(this.world.id));this.approval=fresh.approval;this.renderPanel();}
   },
+  subscribe(id,epoch,place){
+    // A failed EventSource may stop reconnecting. Own a single retry
+    // schedule per active visit and never replay an edit or resume voice.
+    let source,timer,closed=false,delay=1200;
+    const cancel=new AbortController();
+    const active=()=>!closed&&epoch===this.epoch;
+    const close=()=>{
+      closed=true;clearTimeout(timer);source?.close();cancel.abort();
+    };
+    const schedule=()=>{
+      if(!active())return;
+      clearTimeout(timer);
+      timer=setTimeout(check,delay);
+      delay=Math.min(4000,delay*2);
+    };
+    const check=async()=>{
+      try{
+        const signal=AbortSignal.any([cancel.signal,AbortSignal.timeout(4000)]);
+        const data=await api('/api/worlds/'+encodeURIComponent(id),undefined,{signal,cache:'no-store'});
+        if(!active())return;
+        if(data.actor.id!==this.actor.id||data.permissions.edit!==this.permissions.edit||
+           data.permissions.designLot!==this.permissions.designLot){
+          this.recover(id,epoch,true);return;
+        }
+        connect();
+      }catch(error){
+        if(!active())return;
+        if([401,403,404].includes(error.status)){this.recover(id,epoch,true);return;}
+        schedule();
+      }
+    };
+    const connect=()=>{
+      const stream=new EventSource('/api/worlds/'+encodeURIComponent(id)+'/events');
+      source=stream;
+      const current=()=>active()&&source===stream;
+      const lost=()=>{
+        if(!current())return;
+        stream.close();source=null;this.connected=false;this.peers=[];
+        place.setPeers([],this.actor.id);void this.voice.stop(false);this.updateStatus();
+        schedule();
+      };
+      timer=setTimeout(lost,8000);
+      stream.onerror=lost;
+      stream.onopen=()=>{
+        if(!current())return;
+        clearTimeout(timer);delay=1200;this.connected=true;place.positionDirty=true;this.updateStatus();
+      };
+      stream.addEventListener('world',event=>{if(current())this.sync(JSON.parse(event.data));});
+      stream.addEventListener('peers',event=>{
+        if(!current())return;
+        this.peers=JSON.parse(event.data).peers;place.setPeers(this.peers,this.actor.id);
+        this.voice.update(this.peers);this.updateStatus();
+      });
+      stream.addEventListener('signal',event=>{
+        if(current())void this.voice.receive(JSON.parse(event.data)).catch(()=>this.notice('Voice connection interrupted.'));
+      });
+    };
+    connect();return {close};
+  },
   recover(id,epoch,readFailed=false){
     if(epoch!==this.epoch)return;
     ++this.epoch;
     this.stream?.close();this.connected=false;void this.voice?.stop(false);this.audio?.pause();
     this.place?.destroy();this.place=null;this.closePanel();
     for(const name of ['build','arrange','touch'])byId(name).hidden=true;
+    if(readFailed)byId('walkthrough').hidden=true;
     byId('presence').textContent=readFailed?'Place unavailable':'Floor plan view';
     byId('plan-title').textContent=readFailed?'Connection interrupted':'Ballroom floor plan';
     for(const item of [byId('plan'),byId('schematic'),byId('recovery').nextElementSibling])item.hidden=readFailed;
@@ -217,8 +277,7 @@ const app={
       Object.assign(this,{world:data.world,revision:data.revision,permissions:data.permissions,approval:data.approval??null});
       const url=new URL(location.href);url.searchParams.set('lot',id);history.replaceState(null,'',url);
       byId('title').textContent=this.world.title;document.title=this.world.title+' · Presence';
-      byId('build').hidden=!(data.permissions.edit||data.permissions.designLot);byId('provenance').textContent=this.world.capability==='gigos.venue'?'Provisional venue model':'';
-      byId('arrange').hidden=!canArrange(this.world,this.permissions);
+      byId('provenance').textContent=this.world.capability==='gigos.venue'?'Provisional venue model':'';
       this.voice=new SpatialVoice(this.actor.id,(type,d)=>this.api(type,d),m=>this.notice(m));
       const place=new Place(byId('scene'),this.world,this.profile,{
         avatarId:this.actor.id,overlay:params.get('overlay'),baking:params.has('capture')&&params.has('bake'),measure:params.has('capture')?name=>performance.mark(name):undefined,
@@ -236,12 +295,10 @@ const app={
       });
       await place.initialize();if(epoch!==this.epoch)return;
       fallback.hidden=true;byId('touch').hidden=false;this.closePanel();
-      const stream=new EventSource('/api/worlds/'+encodeURIComponent(id)+'/events');this.stream=stream;
-      stream.onopen=()=>{this.connected=true;place.positionDirty=true;this.updateStatus();};
-      stream.onerror=()=>{this.connected=false;this.peers=[];place.setPeers([],this.actor.id);void this.voice.stop(false);this.updateStatus();};
-      stream.addEventListener('world',event=>this.sync(JSON.parse(event.data)));
-      stream.addEventListener('peers',event=>{this.peers=JSON.parse(event.data).peers;place.setPeers(this.peers,this.actor.id);this.voice.update(this.peers);this.updateStatus();});
-      stream.addEventListener('signal',event=>void this.voice.receive(JSON.parse(event.data)).catch(()=>this.notice('Voice connection interrupted.')));
+      // Do not expose an editor that initialization can immediately close.
+      byId('build').hidden=!(data.permissions.edit||data.permissions.designLot);
+      byId('arrange').hidden=!canArrange(this.world,this.permissions);
+      this.stream=this.subscribe(id,epoch,place);
       if(!document.querySelector('dialog[open]'))place.canvas.focus();
       this.updateStatus();
     }catch{this.recover(id,epoch,readFailed);}

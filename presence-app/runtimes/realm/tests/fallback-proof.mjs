@@ -102,6 +102,48 @@ try{
     assert.ok(await page.locator('#arrange').isHidden());
     assert.equal(await page.evaluate(()=>realm.world.id),'doltone-design');
     report.designerRecovery=true;
+    await page.close();
+
+    // A terminal response to an EventSource will not open itself again.
+    // Require a fresh subscription on transient failure, and none after
+    // revoking the synthetic session through the existing sign-out route.
+    const lost=await browser.newPage();
+    lost.on('pageerror',e=>report.errors.push(e.message));
+    let attempts=0;
+    await lost.route('**/api/worlds/doltone/events',route=>{
+      attempts++;
+      return attempts===1?route.fulfill({status:503,body:'temporary outage'}):route.continue();
+    });
+    await lost.goto(base+'/?capture=1&lot=doltone&profile=performance');
+    await lost.waitForFunction(()=>window.realm?.connected&&realm.place?.fullQualityFrame);
+    assert.equal(attempts,2);
+    assert.equal(await lost.evaluate(async()=>(await fetch('/api/session',{method:'DELETE'})).status),204);
+    await lost.getByText('Connection interrupted').waitFor();
+    assert.equal(await lost.locator('#scene canvas').count(),0);
+    assert.equal(await lost.evaluate(()=>realm.connected),false);
+    assert.equal(attempts,2);
+    report.terminalFailureRecovered=true;report.signOutStoppedRetries=true;await lost.close();
+
+    // Simulate a changed grant on the second read. edit is false for
+    // both public reads, only the entitlement to a private lot changes.
+    const changed=await browser.newPage();
+    changed.on('pageerror',e=>report.errors.push(e.message));
+    let reads=0;
+    await changed.route('**/api/worlds/doltone',async route=>{
+      const response=await route.fetch(),json=await response.json();
+      assert.ok(json.permissions.designLot&&!json.permissions.edit);
+      if(++reads>1)delete json.permissions.designLot;
+      await route.fulfill({response,json});
+    });
+    await changed.route('**/api/worlds/doltone/events',route=>route.fulfill({status:503,body:'outage'}),{times:1});
+    await changed.goto(base+'/?capture=1&profile=performance&lot=doltone#invite='+invite);
+    await changed.getByText('Connection interrupted').waitFor();
+    assert.equal(reads,2);
+    assert.ok(await changed.locator('#arrange').isHidden()&&await changed.locator('#build').isHidden());
+    await changed.getByRole('button',{name:'Reconnect'}).click();
+    await changed.waitForFunction(()=>realm.connected&&realm.place?.fullQualityFrame);
+    assert.ok(await changed.locator('#arrange').isHidden()&&await changed.locator('#build').isHidden());
+    report.simulatedDesignGrantChange=true;await changed.close();
   }
   assert.deepEqual(report.errors,[]);
   for(const a of report.axe)assert.deepEqual(a.violations,[]);

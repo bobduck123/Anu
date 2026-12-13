@@ -84,14 +84,29 @@ async function run(){
  const ids=await joined(pages);
  result.twoClientTurns=await paced(pages,()=>delay(2400));
  const port=new URL(base).port;
- await stop();await delay(20000);
- result.interruption=await b.locator('#presence').innerText();
- assert.match(result.interruption,/Reconnecting/);
- await start(port);
- const t=Date.now(),returned=await joined(pages);
- result.reconnectedMs=Date.now()-t;
- assert.deepEqual(returned,ids);
- result.identitiesRetained=true;result.otherAvatarsPerPage=1;save();
+ result.rejoins=[];
+ for(let i=0;i<3;i++){
+   await stop();await delay(20000);
+   result.interruption=await b.locator('#presence').innerText();
+   assert.match(result.interruption,/Reconnecting/);
+   await start(port);
+   const t=Date.now();
+   try{
+     const returned=await joined(pages);
+     result.reconnectedMs=Date.now()-t;
+     assert.deepEqual(returned,ids);
+     result.identitiesRetained=true;result.otherAvatarsPerPage=1;
+     await delay(400);
+     assert.deepEqual(await joined(pages),ids);
+     result.rejoins.push(result.reconnectedMs);save();
+   }catch(error){
+     result.states=await Promise.all(pages.map(p=>p.evaluate(()=>({
+       connected:realm.connected,peers:realm.peers.length,avatars:realm.place?.peers.size,
+       status:document.querySelector('#presence').innerText
+     }))));
+     throw error;
+   }
+ }
  // Separate editor sessions, private design. World events reach the second
  // browser without a poll. Only timings and counts go to the report.
  for(const p of pages){
