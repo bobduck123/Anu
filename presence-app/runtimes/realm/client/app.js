@@ -255,6 +255,17 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelect
 for(const b of document.querySelectorAll('[data-walk]')){
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);app.place?.keys.add(b.dataset.walk);};
   b.onlostpointercapture=()=>app.place?.keys.delete(b.dataset.walk);
+  // Enter, Space and assistive activation produce a click without a pointer.
+  // Give a single press a short movement step and never repeat pointer taps.
+  let step;
+  b.onclick=e=>{
+    const place=app.place;
+    if(e.detail!==0||!place)return;
+    clearTimeout(step);
+    place.keys.add(b.dataset.walk);
+    step=setTimeout(()=>place.keys.delete(b.dataset.walk),180);
+  };
+  b.onblur=()=>{clearTimeout(step);app.place?.keys.delete(b.dataset.walk);};
 }
 window.addEventListener('pagehide',()=>{app.stream?.close();app.voice?.stop(false);app.place?.destroy();});
 window.addEventListener('pageshow',e=>{if(e.persisted&&app.world&&fallback.hidden)void app.openLot(app.world.id);});

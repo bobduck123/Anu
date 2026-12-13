@@ -114,14 +114,31 @@ try{
   await page.locator('#panel').evaluate(el=>el.scrollTop=0);
   const panel=await page.locator('#panel').boundingBox();
   assert.ok(panel.y>460,'Drawer leaves the upper portion of the touch viewport usable');
+  const notice=await page.locator('#feedback').boundingBox(),nav=await page.locator('nav').boundingBox();
+  assert.ok(notice.y>=nav.y+nav.height&&notice.y+notice.height<340,'Feedback clears navigation and the table');
   if(evidence)await page.screenshot({path:path.join(evidence,'arranger-mobile.jpg'),type:'jpeg',quality:85});
   const deskNavigation=page.context().waitForEvent('request',r=>r.url()==='http://127.0.0.1:4399/presence-event');
   await page.context().route('http://127.0.0.1:4399/presence-event',route=>route.fulfill({status:200,contentType:'text/plain',body:'Isolated destination check'}));
   await page.getByRole('button',{name:'Open private seating desk'}).click();await deskNavigation;
+  const touch=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  touch.on('pageerror',e=>errors.push(e.message));
+  await touch.goto(url);
+  await touch.waitForFunction(()=>window.realm?.place?.fullQualityFrame);
+  const arrow=touch.getByRole('button',{name:'Walk forward'});
+  await arrow.focus();
+  for(const key of ['Enter','Space']){
+    const z=await touch.evaluate(()=>realm.place.eye.z);
+    await touch.keyboard.press(key);
+    await touch.waitForFunction(before=>realm.place.eye.z<before-.01&&!realm.place.keys.size,z,{timeout:3500});
+  }
+  const stopped=await touch.evaluate(()=>realm.place.eye.z);
+  await touch.waitForTimeout(300);
+  assert.equal(await touch.evaluate(()=>realm.place.eye.z),stopped);
+  await touch.close();
   assert.deepEqual(errors,[]);
   const result={browser:browser.version(),authorizedLot:'doltone-design',visitorArrangeHidden:true,namedTableSets:labels.length-1,
     gesture:'dragged a chair by pointer',groupSize:from.length,deltaMeters:[dx,dz],namedLayout:saved[0],undoVerified:true,
-    seatShortcut:true,restoredInArrange:true,adjustedInArrange:3350,restoredInAdvancedBuild:true,fixtureKelvinAfterUndoAndRestore:4100,mobileViewport:[390,844],mobileVisibleCanvasHeight:panel.y,
+    coarseKeyboard:['Enter','Space'],noticeClearsNav:true,seatShortcut:true,restoredInArrange:true,adjustedInArrange:3350,restoredInAdvancedBuild:true,fixtureKelvinAfterUndoAndRestore:4100,mobileViewport:[390,844],mobileVisibleCanvasHeight:panel.y,
     seatingDesk:'original local destination requested; isolated routing check',pageErrors:errors};
   if(evidence)writeFileSync(path.join(evidence,'arranger-proof.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify(result));
