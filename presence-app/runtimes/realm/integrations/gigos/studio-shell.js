@@ -2,8 +2,9 @@ import {bindWalkthrough} from '../../client/walkthrough.js';
 import {api,button,el} from '../../client/ui.js';
 import {publicLayout,applyToPrivateDesign} from './layout.js';
 
+let connections=false;
 export async function sharedSetting(){
-  await api('/api/session',{});
+  connections=(await api('/api/session',{})).connections;
   const data=await api('/api/worlds/doltone');
   if(data.world.id!=='doltone'||data.world.visibility!=='public')throw Error('Venue unavailable');
   return publicLayout(data.world);
@@ -21,8 +22,8 @@ function requestButton(container){
   bindWalkthrough({closePanel(){}});
 }
 
-function returnToRoom(){
-  location.assign('/?lot=doltone');
+function returnToRoom(id='doltone'){
+  location.assign('/?lot='+encodeURIComponent(id));
 }
 
 export function mountStudio({ctx,store,saveDesign,openPanel,modeNav}){
@@ -36,19 +37,22 @@ export function mountStudio({ctx,store,saveDesign,openPanel,modeNav}){
   const brand=document.querySelector('.wordmark');
   brand.querySelector('.wm-name').textContent='Presence';
   brand.querySelector('.wm-sub').textContent='Hyde Park Ballroom';
-  const shared=button('Shared room',async()=>{
-    if(!store.dirty||store.readOnly)return returnToRoom();
+  const travel=id=>{
+    const depart=()=>returnToRoom(id);
+    if(!store.dirty||store.readOnly)return depart();
     const dialog=el('dialog',null,{class:'leave-studio','aria-labelledby':'leave-title'});
     const cancel=button('Keep editing',()=>dialog.close());
     dialog.append(el('h2','Leave this event?',{id:'leave-title'}),el('p','Your latest changes are only in this tab.'));
     if(ctx.server&&ctx.user?.role==='client')dialog.append(button('Save and return',async()=>{
       dialog.close();
-      if(await saveDesign(ctx))returnToRoom();
+      if(await saveDesign(ctx))depart();
     }));
-    dialog.append(button('Leave without saving',returnToRoom),cancel);
+    dialog.append(button('Leave without saving',depart),cancel);
     document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal();cancel.focus();
-  });
+  };
+  const shared=button('Shared room',()=>travel('doltone'));
   shared.className='mode-tab shared-return';modeNav.prepend(shared);
+  if(connections)addPlaces(document.querySelector('.mast-right'),travel);
   requestButton(document.querySelector('.exp-tools'));
   const pane=new URLSearchParams(location.search).get('panel');
   if(ctx.appMode==='design'&&['lighting','materials','photos','timeline','seating','versions','studio','catalogue','presets','collections','list'].includes(pane))openPanel(pane);
@@ -73,8 +77,22 @@ export function mountStudio({ctx,store,saveDesign,openPanel,modeNav}){
 
 export async function mountPlan(){
   const nav=el('nav',null,{'aria-label':'Presence',class:'plan-actions'});
-  nav.append(button('Shared room',returnToRoom));
+  nav.append(button('Shared room',()=>returnToRoom()));
   document.body.prepend(nav);
-  try{await api('/api/session',{});requestButton(nav);}
+  try{
+    const session=await api('/api/session',{});
+    requestButton(nav);
+    if(session.connections)addPlaces(nav,returnToRoom);
+  }
   catch{nav.append(el('span','Viewing requests are offline.'));}
+}
+
+function addPlaces(container,returnToShared){
+  const open=button('Places',async()=>{
+    const {showPlaces}=await import('/ballroom/doors.js');
+    await showPlaces({returnToShared});
+  });
+  open.className='studio-places';
+  open.setAttribute('aria-haspopup','dialog');
+  container.prepend(open);
 }

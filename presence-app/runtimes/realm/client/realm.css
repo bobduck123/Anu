@@ -58,3 +58,7 @@ header h1,#panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400
 }
 
 #place:has(#fallback:not([hidden])) #event-modes{position:relative;inset:auto;align-self:center}
+
+dialog.presence-network{position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#13221d;color:#fbf5e8;border:0}
+dialog.presence-network>p{margin:20vh auto 1rem;text-align:center}
+dialog.presence-network>button{display:block;margin:auto;background:#253f30;color:inherit;min-height:44px;padding:0 1rem}

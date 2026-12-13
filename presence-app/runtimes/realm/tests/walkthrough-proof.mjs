@@ -11,14 +11,14 @@ const config=JSON.parse(readFileSync(0,'utf8'));
 const require=createRequire(import.meta.url);
 const resolved=JSON.parse(execFileSync(process.env.REALM_PYTHON||'python',
   ['scripts/manifest.py','resolve','--worlds','worlds','--contracts','contracts'],{encoding:'utf8',maxBuffer:32*1024*1024}));
-const localStudio=config.events ? await (await import('../integrations/gigos/studio.mjs')).createStudio() : undefined;
-const server=createRealmServer({localStudio, ...(localStudio?{host:'::1'}:{}),worlds:resolved.map(x=>x.world),staticRoot:'dist',editorInvite:randomUUID(),
+const localStudio=config.events ? await (await import('../integrations/gigos/studio.mjs')).createStudio(undefined,config.connections) : undefined;
+const server=createRealmServer({localStudio, ...(localStudio&&!config.connections?{host:'::1'}:{}),worlds:resolved.map(x=>x.world),staticRoot:'dist',editorInvite:randomUUID(),
   fallbacks:new Map(resolved.map(x=>[x.world.id,x.fallback])),
   seedDigests:new Map(resolved.map(x=>[x.world.id,x.digest])),
   walkthrough:localWalkthrough(config)});
 const url=await server.listen();
 if(config.demo){
-  console.log('Synthetic pilot on '+url+' (ends after one hour)');
+  console.log('Synthetic pilot on '+(config.connections?url.replace('127.0.0.1','localhost'):url)+' (ends after one hour)');
   setTimeout(()=>server.close(),3600000);
 }else{
   const out=process.env.REALM_EVIDENCE;
@@ -52,7 +52,10 @@ if(config.demo){
       await start.waitFor();
     }
     if(config.events){
-      try { await (await import('./studio-proof.mjs')).checkEventStudio(page,url,report,shot,config.fallback); }
+      try {
+        if(config.connections)await (await import('./places-proof.mjs')).checkPlaces(page,report,shot,config.fallback);
+        await (await import('./studio-proof.mjs')).checkEventStudio(page,url,report,shot,config.fallback);
+      }
       catch(error){await shot('failed');throw error;}
       before=await pos();
     }

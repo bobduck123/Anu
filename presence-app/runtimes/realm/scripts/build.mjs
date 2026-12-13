@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = new URL('../dist/', import.meta.url);
 await mkdir(dist, {recursive:true});
 const result=await build({
-  absWorkingDir:root, entryPoints:{app:'client/app.js','chunks/generateMeshBVH.worker':'node_modules/three-mesh-bvh/src/workers/generateMeshBVH.worker.js'}, bundle:true, splitting:true,
+  absWorkingDir:root, external:['/ballroom/doors.js'], entryPoints:{app:'client/app.js','chunks/generateMeshBVH.worker':'node_modules/three-mesh-bvh/src/workers/generateMeshBVH.worker.js'}, bundle:true, splitting:true,
   format:'esm', target:'es2022', outdir:'dist', chunkNames:'chunks/[name]-[hash]',
   entryNames:'[dir]/[name]', minify:true, legalComments:'eof',metafile:true
 });

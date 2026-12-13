@@ -60,7 +60,7 @@ const app={
         }
         this.closePanel();this.updateAction();break;
       }
-      case 'portal':{const lot=this.lots.find(l=>l.id===e.targetLot);if(lot)this.openLot(lot.id);else this.notice('This destination is unavailable.');break;}
+      case 'portal':{const lot=this.lots.find(l=>l.id===e.targetLot);if(lot)this.openLot(lot.id);else if(this.explore)this.explore();else this.notice('This destination is unavailable.');break;}
       case 'media':this.play(e);break;
       case 'door':if(this.permissions.edit)void this.commit([{type:'interact',id:e.id}],this.revision,e.active?'Door closed.':'Door opened.');else this.notice('A designer controls this shared door.');break;
       case 'switch':this.show('lighting');break;
@@ -90,6 +90,7 @@ const app={
         panel.append(el('p','Camera views need 3D. The plan shows the long axis from the entrance to the stage.'));
         for(const v of w?.cameras??[]){const choice=button(v.label,()=>{});choice.disabled=true;panel.append(choice);}
       }else if(this.activePanel==='lots'){
+        if(this.explore)panel.append(button('Explore Presence rooms',this.explore));
         for(const lot of this.lots){const choice=button(lot.title,()=>this.openLot(lot.id));choice.disabled=lot.id===w?.id;panel.append(choice);}
       }else panel.append(el('p','You can zoom the floor plan in your browser. Retry 3D to use camera and lighting controls.'));
       panel.append(close);return;
@@ -105,6 +106,7 @@ const app={
     }
     if(this.activePanel==='lots'){
       panel.append(el('h2','Places'));
+      if(this.explore)panel.append(button('Explore Presence rooms',this.explore));
       for(const lot of this.lots){const b=button(lot.title,()=>this.openLot(lot.id));b.disabled=lot.id===w.id;panel.append(b);}
     }
     if(this.activePanel==='views'){
@@ -333,6 +335,10 @@ async function boot(){
   if(invite)history.replaceState(null,'',location.pathname+location.search);
   const session=await api('/api/session',invite?{invite}:{});
   app.eventStudio=session.eventStudio;
+  if(session.connections){
+    const {showPlaces}=await import('/ballroom/doors.js');
+    app.explore=()=>showPlaces({app});
+  }
   if(app.eventStudio){
     const saved=sessionStorage.getItem('presence-event-id');
     if(saved&&/^[a-zA-Z0-9_-]{1,100}$/.test(saved)){

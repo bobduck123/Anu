@@ -31,7 +31,7 @@ export async function studioAssets(pilot){
   // No changes to event validation, pricing, role checks or booking state.
   const port=s=>s.replaceAll('/api/',prefix+'/api/').replaceAll('${location.origin}', '${location.origin}'+prefix);
   const result=await build({
-    absWorkingDir:root, bundle:true,write:false,minify:true,format:'esm',target:'es2022',
+    absWorkingDir:root, external:['/ballroom/doors.js'], bundle:true,write:false,minify:true,format:'esm',target:'es2022',
     outdir:'studio',entryPoints:{app:path.join(pilot,'app/main.js'),fallback:path.join(pilot,'app/fallback.js'),
       guest:path.join(pilot,'app/guest.js'),styles:path.join(pilot,'app/styles.css'),'guest-styles':path.join(pilot,'app/guest.css')},
     plugins:[{name:'presence-event',setup(b){
@@ -70,14 +70,16 @@ export async function studioAssets(pilot){
   return assets;
 }
 
-export async function createStudio(directory=process.env.DOLTONE_PILOT||'C:/Dev/gig-os-doltone/venues/doltone-hyde-park'){
+export async function createStudio(directory=process.env.DOLTONE_PILOT||'C:/Dev/gig-os-doltone/venues/doltone-hyde-park',connections=false){
   const pilot=path.resolve(directory);
   const assets=await studioAssets(pilot);
+  if(connections)await (await import('../places/assets.mjs')).installPlaces(assets);
   const {createApp,openStore}=await import(pathToFileURL(path.join(pilot,'server/server.mjs')));
   const mediaDir=await mkdtemp(path.join(tmpdir(),'presence-hyde-'));
   const db=openStore(':memory:');
   const eventService=createApp({db,mediaDir});
   return {
+    connections,
     async serve(req,res,url){
       let route=url.pathname.slice(prefix.length);
       if(route.startsWith('/api/')){

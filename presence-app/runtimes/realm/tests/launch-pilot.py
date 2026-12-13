@@ -108,7 +108,8 @@ def main():
     try:
         config = dict(nodeId=node_id, slug=SLUG, port=server.server_port, owner=a if studio else None,
                       demo="--demo" in sys.argv, studio=studio,
-                      events="--events" in sys.argv,
+                      events="--events" in sys.argv or "--connections" in sys.argv,
+                      connections="--connections" in sys.argv,
                       fallback="--fallback" in sys.argv)
         result = subprocess.run(["node", str(HERE / "walkthrough-proof.mjs")],
                                 cwd=HERE.parent, input=json.dumps(config), text=True)

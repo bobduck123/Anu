@@ -37,6 +37,11 @@ export async function checkEventStudio(page,url,report,shot,fallback){
   await page.getByRole('button',{name:'Apply Black Tie',exact:true}).click();
   await one('.col-card.on').filter({hasText:'Black Tie'}).waitFor();
   await shot('collections');
+  if(report.places)await (await import('./places-proof.mjs')).checkEventReturn(page,shot);
+  else {
+    assert.equal(await one('.studio-places').count(),0);
+    assert.equal((await req.get(url+'/ballroom/doors.js')).status(),404);
+  }
   await one('[aria-label="Undo (Ctrl+Z)"]').click();assert.equal(await one('.col-card.on').filter({hasText:'Black Tie'}).count(),0);
   await one('[aria-label="Redo (Ctrl+Y)"]').click();await one('.col-card.on').filter({hasText:'Black Tie'}).waitFor();
   check.panels=[];
@@ -63,6 +68,15 @@ export async function checkEventStudio(page,url,report,shot,fallback){
   await mode('operate');await one('.role-select').selectOption('u-staff');
   await one('.rail-btn[title="Staff"]').waitFor();await panel('Handover');await shot('operate');
   await one('.mast-btn[title^="Staff"]').click();await one('.present-dock').waitFor();await shot('present');
+  if(report.places){
+    await one('.present-dock .pd-btn.primary').click();
+    await one('.proposal-doc').waitFor({timeout:60000});
+    check.proposalShots=await one('.proposal-doc img').evaluateAll(async imgs=>{
+      await Promise.all(imgs.map(img=>img.decode()));return imgs.filter(img=>img.naturalWidth>0).length;
+    });
+    assert.equal(check.proposalShots,4);await shot('proposal');
+    await one('[aria-label="Close proposal"]').click();
+  }
   await page.goto(url+'/ballroom/');await one('body[data-stage=ready]').waitFor();
   await page.setViewportSize({width:390,height:844});await width();await shot('phone');
   await page.setViewportSize({width:320,height:710});await width();await shot('narrow');

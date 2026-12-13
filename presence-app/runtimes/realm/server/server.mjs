@@ -192,7 +192,7 @@ export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, p
           if (bearer) bearerSessions.set(next.token,{bearer,expires:session.expires});
           res.setHeader("Set-Cookie", `${cookieName}=${next.token}; HttpOnly; SameSite=Strict; Path=/api/; Max-Age=${SESSION_SECONDS}`);
         }
-        return json(res,200,{actor:publicActor(session),mode:session.mode,authority:authority ? "anu" : "local",eventPort,...(localStudio?{eventStudio:true}:{})});
+        return json(res,200,{actor:publicActor(session),mode:session.mode,authority:authority ? "anu" : "local",eventPort,...(localStudio?{eventStudio:true,connections:!!localStudio.connections}:{})});
       }
       requireCondition(session && (session.mode !== "anu" || bearerSessions.has(token)), "Open a realm session first.", 401, "UNAUTHENTICATED");
       if (url.pathname === "/api/worlds" && req.method === "GET") {
