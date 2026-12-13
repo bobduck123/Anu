@@ -54,6 +54,7 @@ def main():
         assert client.get("/api/presence/public/private-control").status_code == 404
         return client.get(other_root + "/links", headers=b).json["data"]
     before = control_state()
+    assert client.post("/api/presence/public/private-control/enquiries", json={}).status_code == 404
     draft = root + "/links"
     links = [{"label": "Visit the ballroom", "url": "https://example.org/visit"},
              {"label": "Draft only", "url": "https://example.org/internal", "is_visible": False}]
@@ -67,6 +68,9 @@ def main():
     public = client.get(PUBLIC).json["data"]
     assert public["id"] == node_id and [item["label"] for item in public["links"]] == ["Visit the ballroom"]
     assert "Draft only" not in json.dumps(public)
+    locked = _put(client, draft, {"links": [{"label": "Excluded edit", "url": "https://example.org/edit"}]}, a)
+    assert locked.json["error"]["code"] == "draft_only"
+    assert client.get(PUBLIC).json["data"]["links"] == public["links"]
     with app.app_context():
         owner = PresenceNode.query.get(node_id).owner_user_id
         assert owner
@@ -130,12 +134,15 @@ def main():
             assert PresenceEnquiry.query.count() == 1
             assert Notification.query.filter_by(user_id=owner).filter(Notification.message.like("New viewing%")).count() == 1
         assert control_state() == before
+        assert client.get(other_root + "/enquiries", headers=b).json["data"] == []
+        assert client.get(PUBLIC).json["data"]["links"] == public["links"]
+        assert "visitor@example.test" not in json.dumps(client.get(PUBLIC).json)
         assert client.post(root + "/unpublish", headers=a).status_code == 200
         assert client.get(PUBLIC).status_code == client.post(PUBLIC + "/enquiries", json={}).status_code == 404
         assert len(client.get(inbox, headers=a).json["data"]) == 1
         print(json.dumps(dict(draftReload=True, privateBeforePublish=True, intendedPublicLinks=1, operatorRows=1,
                               ownerRows=1, notifications=1, otherRead=403, otherWrite=403, persisted=state,
-                              source="realm_doltone", delivery="logged_fallback", rollback=404, controlUnchanged=True)))
+                              source="realm_doltone", delivery="logged_fallback", lockedUpdate=True, controlRows=0, rollback=404, controlUnchanged=True)))
     finally:
         server.shutdown()
         server.server_close()
