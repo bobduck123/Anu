@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-13",
+  "note": "Headed Chromium, production build, frame limit and vertical sync off. Rows wait for each frame to finish and read it back, so their frame rate is a floor. gpuFrame is the graphics timer.",
+  "report": [
+    {
+      "quality": "performance",
+      "viewport": "1920x1080",
+      "displayScale": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "readyMs": 7338,
+      "transferredMB": 16.8,
+      "stats": {
+        "calls": 265,
+        "triangles": 666040,
+        "geometries": 389,
+        "textures": 35,
+        "programs": 27,
+        "quality": "performance",
+        "pixelRatio": 0.8
+      },
+      "gpuFrame": {
+        "forecourt": {
+          "samples": 254,
+          "medianMs": 0.52,
+          "p95Ms": 1.04
+        },
+        "workshop": {
+          "samples": 254,
+          "medianMs": 0.52,
+          "p95Ms": 0.56
+        },
+        "inspection": {
+          "samples": 248,
+          "medianMs": 0.49,
+          "p95Ms": 0.75
+        }
+      },
+      "rows": [
+        {
+          "label": "forecourt, still",
+          "frames": 564,
+          "drawn": 569,
+          "fps": 113.5,
+          "median": 8.6,
+          "p95": 12.4,
+          "p99": 13.4,
+          "worst": 15.4
+        },
+        {
+          "label": "walking in",
+          "frames": 495,
+          "drawn": 500,
+          "fps": 110.7,
+          "median": 8.6,
+          "p95": 13.8,
+          "p99": 16.5,
+          "worst": 43.3
+        },
+        {
+          "label": "workshop, still",
+          "frames": 564,
+          "drawn": 569,
+          "fps": 113.5,
+          "median": 8.5,
+          "p95": 12.7,
+          "p99": 15.8,
+          "worst": 16.7
+        },
+        {
+          "label": "inspection, pedals turning",
+          "frames": 555,
+          "drawn": 560,
+          "fps": 112,
+          "median": 8.7,
+          "p95": 13.3,
+          "p99": 15.5,
+          "worst": 17
+        },
+        {
+          "label": "taking apart",
+          "frames": 339,
+          "drawn": 344,
+          "fps": 115,
+          "median": 8.3,
+          "p95": 13.1,
+          "p99": 15.6,
+          "worst": 16.6
+        }
+      ],
+      "problems": []
+    },
+    {
+      "quality": "standard",
+      "viewport": "1920x1080",
+      "displayScale": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "readyMs": 3706,
+      "transferredMB": 18.8,
+      "stats": {
+        "calls": 265,
+        "triangles": 666040,
+        "geometries": 389,
+        "textures": 49,
+        "programs": 33,
+        "quality": "standard",
+        "pixelRatio": 1
+      },
+      "gpuFrame": {
+        "forecourt": {
+          "samples": 247,
+          "medianMs": 0.79,
+          "p95Ms": 1.53
+        },
+        "workshop": {
+          "samples": 248,
+          "medianMs": 0.84,
+          "p95Ms": 0.92
+        },
+        "inspection": {
+          "samples": 249,
+          "medianMs": 0.77,
+          "p95Ms": 1.03
+        }
+      },
+      "rows": [
+        {
+          "label": "forecourt, still",
+          "frames": 542,
+          "drawn": 547,
+          "fps": 110.8,
+          "median": 8.8,
+          "p95": 14.2,
+          "p99": 17.2,
+          "worst": 19.6
+        },
+        {
+          "label": "walking in",
+          "frames": 508,
+          "drawn": 513,
+          "fps": 113.7,
+          "median": 8.5,
+          "p95": 12.7,
+          "p99": 15.5,
+          "worst": 17.5
+        },
+        {
+          "label": "workshop, still",
+          "frames": 563,
+          "drawn": 568,
+          "fps": 113.1,
+          "median": 8.4,
+          "p95": 13.5,
+          "p99": 15.8,
+          "worst": 18.4
+        },
+        {
+          "label": "inspection, pedals turning",
+          "frames": 566,
+          "drawn": 571,
+          "fps": 114.2,
+          "median": 8.2,
+          "p95": 13.1,
+          "p99": 15.7,
+          "worst": 17
+        },
+        {
+          "label": "taking apart",
+          "frames": 338,
+          "drawn": 343,
+          "fps": 114.5,
+          "median": 8.2,
+          "p95": 12.5,
+          "p99": 13.9,
+          "worst": 18.6
+        }
+      ],
+      "problems": []
+    },
+    {
+      "quality": "high",
+      "viewport": "1920x1080",
+      "displayScale": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "readyMs": 3119,
+      "transferredMB": 18.8,
+      "stats": {
+        "calls": 265,
+        "triangles": 666040,
+        "geometries": 389,
+        "textures": 49,
+        "programs": 33,
+        "quality": "high",
+        "pixelRatio": 1.6
+      },
+      "gpuFrame": {
+        "forecourt": {
+          "samples": 244,
+          "medianMs": 1.72,
+          "p95Ms": 1.89
+        },
+        "workshop": {
+          "samples": 175,
+          "medianMs": 1.95,
+          "p95Ms": 2.08
+        },
+        "inspection": {
+          "samples": 231,
+          "medianMs": 1.69,
+          "p95Ms": 1.89
+        }
+      },
+      "rows": [
+        {
+          "label": "forecourt, still",
+          "frames": 539,
+          "drawn": 544,
+          "fps": 109.6,
+          "median": 8.7,
+          "p95": 13.7,
+          "p99": 16.3,
+          "worst": 19.9
+        },
+        {
+          "label": "walking in",
+          "frames": 500,
+          "drawn": 505,
+          "fps": 112.5,
+          "median": 8.4,
+          "p95": 13.5,
+          "p99": 15.4,
+          "worst": 20.1
+        },
+        {
+          "label": "workshop, still",
+          "frames": 562,
+          "drawn": 567,
+          "fps": 112.9,
+          "median": 8.6,
+          "p95": 13.1,
+          "p99": 15.5,
+          "worst": 17.1
+        },
+        {
+          "label": "inspection, pedals turning",
+          "frames": 539,
+          "drawn": 544,
+          "fps": 111.3,
+          "median": 8.5,
+          "p95": 13,
+          "p99": 15.5,
+          "worst": 20
+        },
+        {
+          "label": "taking apart",
+          "frames": 329,
+          "drawn": 334,
+          "fps": 112.8,
+          "median": 8.3,
+          "p95": 12.8,
+          "p99": 15.3,
+          "worst": 18.4
+        }
+      ],
+      "problems": []
+    }
+  ]
+}

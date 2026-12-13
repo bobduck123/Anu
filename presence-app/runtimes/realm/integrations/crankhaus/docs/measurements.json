@@ -1,0 +1,42 @@
+{
+  "units": "metres",
+  "axes": "x runs left to right as seen from the street, y is up, z is 0 at the facade plane and positive toward the street",
+  "method": "Camera positions were solved from the supplied photographs. Interior scale comes from 200 mm block courses. Facade scale is tied to the interior widths. No on-site measurement exists.",
+  "statement": "This is a photographic reconstruction, not a survey.",
+  "confidence": { "solved": "Triangulated from several photographs at the scale above", "estimated": "Read from one or two photographs, or from typical component sizes", "unresolved": "Not visible or not consistent in the photographs" },
+  "scaleReferences": [
+    { "id": "interior", "reference": "Concrete block course, assumed 200 mm including mortar", "risk": "A different block size scales the whole interior in proportion" },
+    { "id": "facade", "reference": "Opening widths seen from both inside and outside", "risk": "Inherits the interior scale" }
+  ],
+  "dimensions": [
+    { "item": "Building width", "value": 11.25, "range": [-5.58, 5.67], "confidence": "solved" },
+    { "item": "Interior clear width", "value": 10.47, "range": [-5.15, 5.32], "confidence": "solved" },
+    { "item": "Interior depth to the stockroom wall", "value": 6.07, "range": [-6.45, -0.38], "confidence": "solved" },
+    { "item": "Interior ceiling height", "value": 3.06, "confidence": "solved" },
+    { "item": "Entrance clear width", "value": 3.3, "confidence": "solved" },
+    { "item": "Entrance arch apex height", "value": 3.0, "confidence": "solved" },
+    { "item": "Raised display step", "value": 0.3, "confidence": "estimated" },
+    { "item": "Height of the parapet crest", "value": 10.1, "confidence": "estimated" },
+    { "item": "Canopy projection from the facade", "value": 5.8, "confidence": "estimated" },
+    { "item": "Forecourt depth", "value": 6.2, "confidence": "estimated", "note": "The edge is not parallel to the facade and reaches about 7.3" }
+  ],
+  "unresolved": [
+    "Raised display: exact plan, edge detail and rail spacing",
+    "Lane building at about x = -13",
+    "Planter on the left of the forecourt",
+    "Neighbouring and opposite buildings, shown as generic context",
+    "Rear parapets and roof",
+    "Upper-floor rooms. They were not photographed, so windows are obscured and no rooms are modelled",
+    "Stockroom and WC. They are private references, shown only as closed doors"
+  ],
+  "measureOnSite": [
+    { "item": "One block course and five courses of the interior wall", "why": "Confirms the scale of the whole model" },
+    { "item": "Clear entrance width and height at the arch apex", "why": "Ties the inside to the outside" },
+    { "item": "Interior width at the entrance and at the rear, and the depth", "why": "Checks that the room is square" },
+    { "item": "Floor to ceiling, and floor to the raised display", "why": "Sets eye level and the step" },
+    { "item": "Entrance column diameter and base height", "why": "The columns are a recognisable feature" },
+    { "item": "Workbench height, depth and length", "why": "Only estimated from photographs" },
+    { "item": "Canopy underside height and post position", "why": "Controls the entrance shadow" },
+    { "item": "Compass bearing of the facade", "why": "Confirms the late-afternoon sun direction, now matched from shadows" }
+  ]
+}
