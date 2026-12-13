@@ -14,7 +14,22 @@
   <img id="schematic" alt="Provisional seating plan with the entrance below the centre aisle and stage.">
 </section>
 <section id="panel" aria-label="World controls" hidden></section>
-<footer><div class="caption"><span class="dot"></span><span id="presence" role="status">Connecting</span><span id="provenance"></span></div><button id="action" hidden></button></footer>
+<footer><div class="caption"><span class="dot"></span><span id="presence" role="status">Connecting</span><span id="provenance"></span></div><div class="visit-actions"><button id="action" hidden></button><button id="walkthrough" aria-haspopup="dialog" hidden>Request a walkthrough</button></div></footer>
+<dialog id="request" aria-labelledby="request-title">
+  <h2 id="request-title">Request a walkthrough</h2>
+  <p>Hyde Park Ballroom · Local rehearsal</p>
+  <form autocomplete="off">
+    <p>Use fictional details. This sends a viewing request to the pilot inbox. It won’t reserve a date or take payment.</p>
+    <label>Name<input required name="name" maxlength="160" autocomplete="off"></label>
+    <label>Email<input required type="email" name="email" maxlength="180" autocomplete="off"></label>
+    <label>What would you like to see?<textarea required name="message" maxlength="3000" rows="3"></textarea></label>
+    <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="consent"><input required type="checkbox" name="consent">I agree to share these details with the pilot team about this visit.</label>
+    <button type="submit">Send request</button>
+  </form>
+  <p id="receipt" tabindex="-1" role="status" aria-live="polite"></p>
+  <button id="dismiss" type="button">Cancel</button>
+</dialog>
 <div id="feedback" role="status" aria-live="polite"></div>
 <div id="touch" aria-label="Walk"><button aria-label="Walk forward" data-walk="w">↑</button><div><button aria-label="Step left" data-walk="a">←</button><button aria-label="Walk backward" data-walk="s">↓</button><button aria-label="Step right" data-walk="d">→</button></div></div>
 <noscript>This spatial world requires JavaScript. The original venue pilot includes an accessible floor plan.</noscript></main><script type="module" src="/app.js"></script></body></html>

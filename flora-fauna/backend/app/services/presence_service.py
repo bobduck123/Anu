@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 import re
-from datetime import timedelta
+from datetime import UTC, timedelta
 from typing import Any, Callable
 from urllib.parse import quote, urlparse
 
@@ -3038,8 +3038,9 @@ def validate_enquiry_payload(data: dict[str, Any]) -> dict[str, Any]:
         raise PresenceValidationError("Spam protection rejected the enquiry.")
     started_at = _int_or_none(data.get("form_started_at"))
     if started_at is not None:
-        # Client sends epoch milliseconds; reject impossibly fast submissions.
-        now_ms = int(now_utc().timestamp() * 1000)
+        # now_utc is naive for legacy storage. Interpret it as UTC, never
+        # as the server's local time, when comparing browser epoch milliseconds.
+        now_ms = int(now_utc().replace(tzinfo=UTC).timestamp() * 1000)
         if now_ms - started_at < 1800:
             raise PresenceValidationError("Please take a moment before submitting the form.")
 

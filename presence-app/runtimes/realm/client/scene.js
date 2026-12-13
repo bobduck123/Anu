@@ -142,7 +142,7 @@ export class Place {
   input(){
     const c=this.canvas;
     const inputTag=el=>el?.matches?.('input,select,textarea,[contenteditable=true]');
-    this.listen(window,'keydown',e=>{if(inputTag(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
+    this.listen(window,'keydown',e=>{if(document.querySelector('dialog[open]')||inputTag(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
       const key=e.key.toLowerCase();
       if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key)){
         if(e.target!==c&&e.target!==document.body)return;e.preventDefault();this.keys.add(key);

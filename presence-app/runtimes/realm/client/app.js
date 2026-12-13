@@ -1,3 +1,4 @@
+import {bindWalkthrough} from './walkthrough.js';
 import {Place,profiles} from './scene.js';
 import {byId,el,button,field,select,api,group} from './ui.js';
 import {renderEditor} from './editor.js';
@@ -190,6 +191,7 @@ const app={
   },
   async openLot(id){
     const epoch=++this.epoch;this.stream?.close();await this.voice?.stop(false);if(epoch!==this.epoch)return;this.place?.destroy();this.place=null;this.audio?.pause();this.audio=null;
+    byId('walkthrough').hidden=true;
     byId('retry').disabled=true;byId('recovery').textContent='Trying the 3D view…';
     byId('build').hidden=byId('arrange').hidden=true;
     this.connected=false;this.peers=[];this.selected=null;this.arrangeName='';this.placement=null;this.closePanel();action.hidden=true;
@@ -197,6 +199,7 @@ const app={
     try{
       const data=await api('/api/worlds/'+encodeURIComponent(id));if(epoch!==this.epoch)return;
       readFailed=false;
+      byId('walkthrough').hidden=!data.walkthrough;
       Object.assign(this,{world:data.world,revision:data.revision,permissions:data.permissions,approval:data.approval??null});
       const url=new URL(location.href);url.searchParams.set('lot',id);history.replaceState(null,'',url);
       byId('title').textContent=this.world.title;document.title=this.world.title+' · Presence';
@@ -231,6 +234,7 @@ const app={
 };
 for(const id of ['views','lots','options','build'])byId(id).onclick=()=>{if(!app.world)return;if(app.activePanel===id)app.closePanel();else app.show(id);};
 byId('arrange').onclick=()=>{if(app.activePanel==='arrange')app.closePanel();else void openArranger(app);};
+bindWalkthrough(app);
 action.onclick=()=>app.act();
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){app.placement=null;app.closePanel();app.returnFocus();}});
 for(const b of document.querySelectorAll('[data-walk]')){

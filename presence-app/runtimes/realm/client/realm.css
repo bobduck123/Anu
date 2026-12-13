@@ -28,3 +28,18 @@ header h1,#panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400
 @media(max-width:700px){#fallback{flex-direction:column;font-size:14px;gap:10px;padding-top:8px}#schematic{width:min(65vw,26dvh,100%)}}
 @media(pointer:coarse){button,nav button,#touch button{min-height:44px}#touch button{width:44px}}
 @media(prefers-reduced-motion:reduce){#place *{transition:none;animation:none;scroll-behavior:auto}}
+
+.visit-actions{display:flex;align-items:end;gap:6px;flex-wrap:wrap;justify-content:end}
+#walkthrough,#request button[type=submit]{color:#1b221d;background:#f0dfbb;font-size:14px;min-height:44px;border-color:#e6d5af}
+#request{width:min(420px,94vw);max-height:92dvh;overflow:auto;border:1px solid #a5a78c70;border-radius:8px;background:#19201c;color:#faf4e7;padding:clamp(16px,4vw,27px)}
+#request::backdrop{background:#090d0a99}
+#request h2{font:normal 34px/1.05 "Instrument Serif",Georgia,serif;margin:0}
+#request p,#request label{font-size:14px;line-height:1.5}
+#request p{color:#e2dfd5;margin:10px 0}
+#request label{display:block;margin:10px 0}
+#request :is(input:not([type=checkbox]),textarea){display:block;background:#262e28;color:inherit;width:100%;border:1px solid #889688;border-radius:3px;font:inherit;font-size:16px;margin-top:4px;padding:9px;resize:vertical}
+#request label.consent{display:flex;align-items:flex-start;gap:8px;margin:15px 0}
+#request input[type=checkbox]{width:19px;height:19px;flex-shrink:0;accent-color:#eedebc}
+#request #receipt:empty{display:none}
+#request button{min-height:44px;width:100%;margin-top:6px}
+@media(max-width:640px){#walkthrough{padding:6px 10px;font-size:13px}footer:has(#walkthrough:not([hidden])) #provenance{display:none}#place:has(#walkthrough:not([hidden])) #touch{bottom:120px}#place:has(#walkthrough:not([hidden])) #action{max-width:54vw}}

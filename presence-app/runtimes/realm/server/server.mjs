@@ -57,7 +57,7 @@ async function serveStatic(req, res, root, pathname) {
 }
 
 /** Loopback realm service. An ANU authority and a local editor invite are mutually exclusive. */
-export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, privateDesigns = new Map(), databasePath = ":memory:", staticRoot, editorInvite, authority, port = 0, eventPort = 4399, host = "127.0.0.1"} = {}) {
+export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, privateDesigns = new Map(), databasePath = ":memory:", staticRoot, editorInvite, authority, walkthrough, port = 0, eventPort = 4399, host = "127.0.0.1"} = {}) {
   if(!Number.isInteger(eventPort)||eventPort<1||eventPort>65535)throw Error("Invalid local event desk port.");
   if (!["127.0.0.1","::1"].includes(host)) throw new Error("Realm service requires a loopback bind.");
   if (authority && editorInvite) throw new Error("Use one authority mode.");
@@ -197,6 +197,13 @@ export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, p
         }
         return json(res,200,{worlds:list});
       }
+      if(url.pathname==="/api/walkthrough" && req.method==="POST"){
+        requireCondition(walkthrough && installations.get("doltone")?.visibility==="public","Requests unavailable.",404,"UNAVAILABLE");
+        requireCondition(req.headers.origin==="http://"+req.headers.host && !req.headers.authorization && !url.search,
+          "Use the local form.",403,"DENIED");
+        limit("walkthrough:"+session.id,8,60000);
+        return json(res,201,await walkthrough(await readBody(req)));
+      }
       const match = /^\/api\/worlds\/([a-zA-Z0-9_-]+)(?:\/(events|pose|commands|snapshots|voice|signal|promote|access|fallback\.svg))?$/.exec(url.pathname);
       requireCondition(match, "Resource unavailable.", 404, "NOT_FOUND");
       const [,id,action] = match;
@@ -208,6 +215,7 @@ export function createRealmServer({worlds, fallbacks = new Map(), seedDigests, p
       const target = privateDesigns.get(id);
       if (action === "access" && req.method === "GET") return json(res,200,{permissions});
       if (!action && req.method === "GET") return json(res,200,{...store.get(id), permissions, actor:publicActor(session),
+        ...(id==="doltone" && walkthrough ? {walkthrough:true} : {}),
         ...(target ? {approval:store.approval(id,target)} : {})});
       if (action === "fallback.svg" && req.method === "GET") {
         const svg = fallbacks.get(target ?? id);
