@@ -19,6 +19,14 @@ scene.render.bake.use_selected_to_active = False
 bpy.ops.object.select_all(action='DESELECT')
 objects = []
 for obj in scene.objects:
+    if obj.type == 'LIGHT':
+        obj.data.energy *= .53
+    if obj.name.startswith('Jar '):
+        # Glass transmittance has no view-independent colour in a diffuse bake.
+        obj.data.materials[0] = scene.objects['Mug'].data.materials[0]
+    if obj.name == 'Back wall head':
+        obj.dimensions.x += .15
+        obj.location.y -= .004
     if obj.type not in {'MESH', 'CURVE', 'FONT'}:
         continue
     # Include the five interaction cues, omit only the sheet of glass.
@@ -47,12 +55,14 @@ for mat in bpy.data.materials:
     node = mat.node_tree.nodes.new('ShaderNodeTexImage')
     node.image = atlas
     mat.node_tree.nodes.active = node
+# Bake once, avoiding per-object shader compilation and atlas copies.
+bpy.ops.object.join()
 bpy.ops.object.mode_set(mode='EDIT')
 bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.uv.smart_project(angle_limit=1.35, island_margin=.0045, margin_method='ADD' if lite else 'FRACTION', scale_to_bounds=True)
+bpy.ops.uv.smart_project(angle_limit=1.35, island_margin=.0045, margin_method='ADD', scale_to_bounds=True)
 bpy.ops.object.mode_set(mode='OBJECT')
+print('Baking daylight', flush=True)
 bpy.ops.object.bake(type='COMBINED', pass_filter={'DIRECT','INDIRECT','DIFFUSE','EMIT','COLOR'})
-bpy.ops.object.join()
 room = bpy.context.object
 room.name = 'Pantry terrace kitchen'
 room.data.materials.clear()
