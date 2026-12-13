@@ -27,6 +27,25 @@ export async function checkPlaces(page,report,shot,fallback){
   await choose('Blue Hour');await choose('Play study');
   await page.getByRole('button',{name:'Pause study'}).waitFor();
   await shot('sleeve');await choose('Pause study');await choose('Close');
+  await visit(/Kitchen/,'pantry-kitchen');
+  await choose('Counter · Shopping');
+  await page.getByLabel('Shopping item').fill('Cinnamon');
+  await choose('Add item');await choose('Pick up Cinnamon');
+  await choose('Fridge · Notes');
+  await page.getByLabel('New note').fill('Tea at six');await choose('Pin note');
+  await page.getByText('Tea at six',{exact:true}).waitFor();
+  await choose('Table · Bills');await choose('Review split');
+  await choose('Doorway · Chores');await choose('Finish watering');
+  await choose('Calendar · For you');await shot('pantry-visit');
+  assert.ok(await page.getByText('The herbs are watered.').isVisible());
+  await choose('Close');
+  if(!fallback){
+    await page.locator('#views').click();await choose('Fridge notes');
+    await page.locator('#scene canvas').click();
+    await page.locator('#action').filter({hasText:'Fridge'}).click();
+    assert.ok(await page.getByText('Tea at six',{exact:true}).isVisible());
+    await shot('pantry-fridge');await choose('Close');
+  }
   await visit(/Doltone House/,'doltone');
   assert.equal(tour.external,0);
   page.off('request',observe);

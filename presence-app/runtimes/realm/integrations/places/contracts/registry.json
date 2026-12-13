@@ -8,6 +8,12 @@
       "roomId": 2,
       "ownerTenantId": 1,
       "seedRevision": 1
+    },
+    "pantry-kitchen": {
+      "realmId": "presence-local",
+      "roomId": 3,
+      "ownerTenantId": 1,
+      "seedRevision": 1
     }
   }
 }

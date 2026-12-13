@@ -1,5 +1,6 @@
 // Opt-in room installations. No changes to the installed lot registry or manifests.
 import {execFileSync} from 'node:child_process';
+import {walkable} from '../client/motion.js';
 import {checkPlaces} from './places-proof.mjs';
 import {createRequire} from 'node:module';
 import {readFileSync,mkdirSync} from 'node:fs';
@@ -14,6 +15,12 @@ const out=process.env.REALM_EVIDENCE;
 mkdirSync(out,{recursive:true});
 const venue=JSON.parse(readFileSync('worlds/doltone.json','utf8'));
 const rooms=JSON.parse(execFileSync('python',['scripts/manifest.py','resolve','--worlds','integrations/places/worlds','--contracts','integrations/places/contracts'],{encoding:'utf8'}));
+for(const {world} of rooms){
+  for(const view of [world.spawn,...world.cameras]){
+    const [x,,z]=view.position;
+    assert.ok(walkable(world,x,z),world.id+' '+view.label+' inside obstacle');
+  }
+}
 const worlds=[venue,...rooms.map(item=>item.world),{...venue,id:'private-control',title:'Private control',visibility:'private'}];
 const visible=await createStudio(undefined,true);
 const original=await createStudio();
@@ -39,6 +46,11 @@ try {
   await waitFor('doltone');
   const actor=await page.evaluate(()=>realm.actor.id);
   const access=await api.get(url+'/api/worlds/private-control');assert.equal(access.status(),404);
+  const offPage=await browser.newPage();
+  await offPage.goto(off+'/?capture=1');
+  await offPage.waitForFunction(()=>window.realm?.lots?.length);
+  assert.deepEqual(await offPage.evaluate(()=>realm.lots.map(l=>l.id)),['doltone']);
+  await offPage.close();
   const report={};
   await checkPlaces(page,report,shot,false);
   console.log(JSON.stringify(report));
