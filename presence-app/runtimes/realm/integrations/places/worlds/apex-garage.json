@@ -1,0 +1,270 @@
+{
+ "schemaVersion": 1,
+ "id": "apex-garage",
+ "realmId": "presence-local",
+ "ownerTenantId": 1,
+ "visibility": "public",
+ "units": "m",
+ "coordinateSystem": "right-handed-y-up",
+ "title": "Apex & Lean · Garage",
+ "capability": "apex.silverstone",
+ "seedRevision": 1,
+ "environment": {
+  "preset": "day",
+  "intensity": 1,
+  "fixture": 1,
+  "diffusion": 0.5
+ },
+ "bounds": [
+  -17,
+  17,
+  -7.74,
+  14.1
+ ],
+ "spawn": {
+  "position": [
+   -1.97,
+   1.59,
+   3.58
+  ],
+  "target": [
+   0,
+   1,
+   -5.1
+  ]
+ },
+ "cameras": [
+  {
+   "id": "car",
+   "label": "By the car",
+   "position": [
+    -2.8,
+    1.59,
+    -1.5
+   ],
+   "target": [
+    0,
+    0.4,
+    -5.1
+   ]
+  },
+  {
+   "id": "desk",
+   "label": "Pit wall desk",
+   "position": [
+    3.7,
+    1.59,
+    -5.7
+   ],
+   "target": [
+    3.7,
+    1.24,
+    -8
+   ]
+  },
+  {
+   "id": "lane",
+   "label": "Pit lane rail",
+   "position": [
+    0,
+    1.59,
+    11.4
+   ],
+   "target": [
+    -6,
+    1,
+    14
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "car",
+   "label": "Setup · Race car",
+   "kind": "cabinet",
+   "behavior": "inventory",
+   "position": [
+    0,
+    0,
+    -5.1
+   ],
+   "size": [
+    2.32,
+    1.3,
+    6
+   ],
+   "solid": true,
+   "rotation": 0,
+   "active": false,
+   "editable": false,
+   "material": "wood",
+   "asset": "native:car"
+  },
+  {
+   "id": "desk",
+   "label": "Pit wall · Circuit information",
+   "kind": "table",
+   "behavior": "inventory",
+   "position": [
+    3.65,
+    0,
+    -7.82
+   ],
+   "size": [
+    2.52,
+    2.3,
+    1
+   ],
+   "solid": true,
+   "rotation": 0,
+   "active": false,
+   "editable": false,
+   "material": "wood",
+   "asset": "native:desk"
+  },
+  {
+   "id": "rubber",
+   "label": "Tyre rack",
+   "kind": "cabinet",
+   "behavior": "none",
+   "position": [
+    -3.78,
+    0,
+    -4.5
+   ],
+   "size": [
+    2.28,
+    1.48,
+    1.26
+   ],
+   "solid": true,
+   "rotation": 0,
+   "active": false,
+   "editable": false,
+   "material": "wood",
+   "asset": "native:rubber"
+  },
+  {
+   "id": "equipment-left",
+   "label": "Equipment",
+   "kind": "cabinet",
+   "behavior": "none",
+   "position": [
+    -4.18,
+    0,
+    -1.4
+   ],
+   "size": [
+    1.36,
+    1.1,
+    1.08
+   ],
+   "solid": true,
+   "rotation": 0,
+   "active": false,
+   "editable": false,
+   "material": "wood",
+   "asset": "native:equipment-left"
+  },
+  {
+   "id": "equipment-right",
+   "label": "Equipment",
+   "kind": "cabinet",
+   "behavior": "none",
+   "position": [
+    4.18,
+    0,
+    -1.4
+   ],
+   "size": [
+    1.36,
+    1.1,
+    1.08
+   ],
+   "solid": true,
+   "rotation": 0,
+   "active": false,
+   "editable": false,
+   "material": "wood",
+   "asset": "native:equipment-right"
+  },
+  {
+   "id": "post-0",
+   "label": "Post",
+   "kind": "wall",
+   "behavior": "none",
+   "position": [
+    -9.81,
+    0,
+    0.8
+   ],
+   "size": [
+    0.39,
+    3,
+    0.39
+   ],
+   "solid": true,
+   "rotation": 0,
+   "active": false,
+   "editable": false,
+   "material": "wood",
+   "asset": "native:post-0"
+  },
+  {
+   "id": "post-1",
+   "label": "Post",
+   "kind": "wall",
+   "behavior": "none",
+   "position": [
+    6.19,
+    0,
+    0.8
+   ],
+   "size": [
+    0.39,
+    3,
+    0.39
+   ],
+   "solid": true,
+   "rotation": 0,
+   "active": false,
+   "editable": false,
+   "material": "wood",
+   "asset": "native:post-1"
+  }
+ ],
+ "footprint": [
+  [
+   -4.95,
+   -7.74
+  ],
+  [
+   4.95,
+   -7.74
+  ],
+  [
+   4.95,
+   0.65
+  ],
+  [
+   17,
+   0.65
+  ],
+  [
+   17,
+   14.1
+  ],
+  [
+   -17,
+   14.1
+  ],
+  [
+   -17,
+   0.65
+  ],
+  [
+   -4.95,
+   0.65
+  ]
+ ]
+}

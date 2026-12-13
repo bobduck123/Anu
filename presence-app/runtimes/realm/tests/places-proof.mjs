@@ -46,6 +46,12 @@ export async function checkPlaces(page,report,shot,fallback){
     assert.ok(await page.getByText('Tea at six',{exact:true}).isVisible());
     await shot('pantry-fridge');await choose('Close');
   }
+  await visit(/Garage/,'apex-garage');
+  await page.getByLabel('Front tyres · psi').press('ArrowRight');
+  if(!fallback){
+    await choose('By the car');
+    await shot('f2004');
+  }else await choose('Close');
   await visit(/Doltone House/,'doltone');
   assert.equal(tour.external,0);
   page.off('request',observe);

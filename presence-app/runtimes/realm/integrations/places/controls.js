@@ -1,3 +1,4 @@
+import {garage} from './garage.js';
 import {kitchen} from './kitchen.js';
 import {button,el,field} from '../../client/ui.js';
 import {defaultFavourites,jacketURL} from './records.js';
@@ -6,6 +7,7 @@ export function destination(app,visits){
   const id=app.world.id;
   const state=visits[id]??={};
   if(id==='pantry-kitchen')return kitchen(app,state);
+  if(id==='apex-garage')return garage(app,state);
   if(id==='signal-room')return recordPlayer(app,state);
 }
 

@@ -56,7 +56,7 @@ export class Place {
     if(this.dead){this.layer?.dispose();return;}
     this.apply(this.world);
     this.events.measure?.('World state applied');
-    if(this.profile==='high'){
+    if(this.profile==='high'&&!this.layer?.draw){
       const {fidelity}=await import('./fidelity.js');
       if(this.dead)return;
       this.fidelity=fidelity(this.renderer,this.scene,this.camera);this.resize();
@@ -90,7 +90,7 @@ export class Place {
   resize(){
     const w=this.host.clientWidth||1,h=this.host.clientHeight||1;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,profiles[this.profile].dpr));
-    this.renderer.setSize(w,h,false);this.fidelity?.resize(w,h);this.camera.aspect=w/h;this.camera.fov=w<h?70:58;this.camera.updateProjectionMatrix();this.invalidate();
+    this.renderer.setSize(w,h,false);this.fidelity?.resize(w,h);this.layer?.resize?.(w,h);this.camera.aspect=w/h;this.camera.fov=w<h?70:58;this.camera.updateProjectionMatrix();this.invalidate();
   }
   invalidate(){if(this.dead)return;this.changed=true;if(this.preview){this.preview.dispose();this.preview=null;}this.previewEpoch=(this.previewEpoch??0)+1;}
   async loadBakedLighting(){
@@ -234,7 +234,7 @@ export class Place {
     if(this.positionDirty&&now-(this.poseSent??0)>140){this.poseSent=now;this.positionDirty=false;this.events.pose(this.eye.toArray(),this.yaw);}
     if(this.layer?.tick(dt)===true)this.changed=true;
     if(this.changed)this.bakedLighting?.tick?.(this.eye);
-    if(!this.arrival&&this.profile==='preview'&&now>(this.stillSince??now)+750&&!this.preview&&!this.preparing&&!this.failedPreview){
+    if(!this.arrival&&!this.events.room&&this.profile==='preview'&&now>(this.stillSince??now)+750&&!this.preview&&!this.preparing&&!this.failedPreview){
       this.preparing=true;const epoch=this.previewEpoch;
       import('./preview.js').then(m=>m.makePreview(this.renderer,this.scene,this.camera)).then(p=>{
         if(this.dead||this.previewEpoch!==epoch)p.dispose();else{this.preview=p;this.events.notice(p.label);this.changed=true;}
@@ -242,8 +242,8 @@ export class Place {
     }
     if(!this.changed && (!this.preview || this.preview.done?.() || this.preview.samples()>=64))return;
     if(this.changed)this.stillSince=now;
-    if(this.arrival)this.arrival.draw();else if(this.preview)this.preview.draw();else if(this.fidelity)this.fidelity.render();else this.renderer.render(this.scene,this.camera);
-    if(this.profile==='preview'){
+    if(this.layer?.draw)this.layer.draw();else if(this.arrival)this.arrival.draw();else if(this.preview)this.preview.draw();else if(this.fidelity)this.fidelity.render();else this.renderer.render(this.scene,this.camera);
+    if(this.profile==='preview'&&!this.events.room){
       const count=Math.floor(this.preview?.samples()??0);
       const text=this.failedPreview?'':this.preview?.done?.()?'8 samples · Raster':this.preview?
         count+' / 64 samples · Path traced':'Hold still to refine';
