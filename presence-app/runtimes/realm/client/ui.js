@@ -1,6 +1,8 @@
 export const byId=id=>document.getElementById(id);
 export function el(tag,text,attributes={}){
-  const node=document.createElement(tag);if(text!==undefined&&text!==null)node.textContent=text;
+  const node=document.createElement(tag);
+  if(['button','summary','select'].includes(tag))node.tabIndex=0;
+  if(text!==undefined&&text!==null)node.textContent=text;
   for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
   return node;
 }

@@ -82,7 +82,11 @@ export function renderArranger(app,panel){
     if(prior?.id===current.table.id){
       const [x,,z]=current.table.position;
       const cm=Math.round(100*Math.hypot(x-prior.x,z-prior.z));
-      const comparison=el('p',prior.name+' to now · '+cm+' cm from saved position · '+prior.style+' to '+style.selectedOptions[0].textContent);
+      const currentStyle=style.selectedOptions[0].textContent;
+      const difference=[];
+      if(cm)difference.push(cm+' cm from saved position');
+      if(prior.style!==currentStyle)difference.push(prior.style+' to '+currentStyle);
+      const comparison=el('p',prior.name+' · '+(difference.join(' · ')||'Same position and style'));
       comparison.dataset.comparison='';panel.append(comparison);
     }
   }else panel.append(el('p',sets.length?'Select a table or chair in the room.':'This design has no grouped tables and chairs.'));

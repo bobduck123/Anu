@@ -2,19 +2,19 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181a17"><title>Presence · Shared realm</title><link rel="stylesheet" href="/realm.css"></head>
 <body><main id="place">
 <div id="scene"></div>
-<header><div><span class="wordmark">Presence</span><h1 id="title">Entering the realm…</h1></div><nav aria-label="World controls"><button id="lots" aria-expanded="false">Places</button><button id="views" aria-expanded="false">Views</button><button id="arrange" hidden aria-expanded="false">Arrange</button><button id="build" hidden aria-expanded="false">Build</button><button id="options" aria-expanded="false" aria-label="Experience settings">Settings</button></nav></header>
+<header><div><span class="wordmark">Presence</span><h1 id="title">Entering the realm…</h1></div><nav aria-label="World controls"><button tabindex="0" id="lots" aria-expanded="false">Places</button><button tabindex="0" id="views" aria-expanded="false">Views</button><button tabindex="0" id="arrange" hidden aria-expanded="false">Arrange</button><button tabindex="0" id="build" hidden aria-expanded="false">Build</button><button tabindex="0" id="options" aria-expanded="false" aria-label="Experience settings">Settings</button></nav></header>
 <section id="fallback" aria-labelledby="plan-title" hidden>
   <div>
     <h2 id="plan-title" tabindex="-1">Ballroom floor plan</h2>
     <p role="status" id="recovery"></p>
     <p>The entrance is at the bottom. Follow the centre aisle between the tables to the stage at the top.</p>
-    <a id="plan" href="#">Open accessible floor plan</a>
-    <button id="retry">Retry 3D</button>
+    <a tabindex="0" id="plan" href="#">Open accessible floor plan</a>
+    <button tabindex="0" id="retry">Retry 3D</button>
   </div>
   <img id="schematic" alt="Provisional seating plan with the entrance below the centre aisle and stage.">
 </section>
 <section id="panel" aria-label="World controls" hidden></section>
-<footer><div class="caption"><span class="dot"></span><span id="presence" role="status">Connecting</span><span id="provenance"></span><span id="samples"></span></div><div class="visit-actions"><button id="action" hidden></button><button id="walkthrough" aria-haspopup="dialog" hidden>Request a walkthrough</button></div></footer>
+<footer><div class="caption"><span class="dot"></span><span id="presence" role="status">Connecting</span><span id="provenance"></span><span id="samples"></span></div><div class="visit-actions"><button tabindex="0" id="action" hidden></button><button tabindex="0" id="walkthrough" aria-haspopup="dialog" hidden>Request a walkthrough</button></div></footer>
 <dialog id="request" aria-labelledby="request-title">
   <h2 id="request-title">Request a walkthrough</h2>
   <p>Hyde Park Ballroom · Local rehearsal</p>
@@ -25,11 +25,11 @@
     <label>What would you like to see?<textarea required name="message" maxlength="3000" rows="3"></textarea></label>
     <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <label class="consent"><input required type="checkbox" name="consent">I agree to share these details with the pilot team about this visit.</label>
-    <button type="submit">Send request</button>
+    <button tabindex="0" type="submit">Send request</button>
   </form>
   <p id="receipt" tabindex="-1" role="status" aria-live="polite"></p>
-  <button id="dismiss" type="button">Cancel</button>
+  <button tabindex="0" id="dismiss" type="button">Cancel</button>
 </dialog>
 <div id="feedback" role="status" aria-live="polite"></div>
-<div id="touch" aria-label="Walk"><button aria-label="Walk forward" data-walk="w">↑</button><div><button aria-label="Step left" data-walk="a">←</button><button aria-label="Walk backward" data-walk="s">↓</button><button aria-label="Step right" data-walk="d">→</button></div></div>
+<div id="touch" aria-label="Walk"><button tabindex="0" aria-label="Walk forward" data-walk="w">↑</button><div><button tabindex="0" aria-label="Step left" data-walk="a">←</button><button tabindex="0" aria-label="Walk backward" data-walk="s">↓</button><button tabindex="0" aria-label="Step right" data-walk="d">→</button></div></div>
 <noscript>This spatial world requires JavaScript. The original venue pilot includes an accessible floor plan.</noscript></main><script type="module" src="/app.js"></script></body></html>

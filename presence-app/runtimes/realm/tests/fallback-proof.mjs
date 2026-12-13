@@ -60,6 +60,10 @@ try{
       const tabTarget=await page.evaluate(()=>document.activeElement.id||document.activeElement.tagName);
       assert.equal(tabTarget,'plan',engine+' Tab must reach the accessible plan');
       assert.ok(await link.evaluate(o=>o===document.activeElement));
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'retry');
+      await page.keyboard.press('Shift+Tab');
+      assert.ok(await link.evaluate(o=>o===document.activeElement));
       if(test==='options'){
         await page.screenshot({path:path.join(out,'plan-'+width+'.jpg'),quality:91});
         if(process.env.AXE_MODULE){

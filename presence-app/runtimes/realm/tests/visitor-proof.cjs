@@ -40,14 +40,14 @@ async function visit(name,width,height,mobile){
  }else{await page.locator('#scene canvas').focus();await page.keyboard.down('w');await delay(1700);await page.keyboard.up('w')}
  await delay(100);const finish=await pos();m.metres=Math.hypot(...finish.map((v,i)=>v-start[i]));
  m.timing=await page.evaluate(()=>{const values=realm.place.fps.slice(1).sort((a,b)=>a-b);const q=t=>values[Math.ceil(t*values.length)-1];return {n:values.length,p50:q(.5),p95:q(.95),p99:q(.99)}});
- if(mobile)await page.locator('#views').tap();else if(engine==='webkit')await page.locator('#views').click();else{await page.keyboard.press('Tab');m.firstTab=await page.evaluate(()=>document.activeElement.id);await page.keyboard.press('Tab');m.secondTab=await page.evaluate(()=>document.activeElement.id);await page.keyboard.press('Enter')}
+ if(mobile)await page.locator('#views').tap();else{await page.keyboard.press('Tab');m.firstTab=await page.evaluate(()=>document.activeElement.id);await page.keyboard.press('Tab');m.secondTab=await page.evaluate(()=>document.activeElement.id);await page.keyboard.press('Enter')}
  m.views=await page.locator('#panel').innerText().then(s=>s.slice(0,235));await shot('views');
  let chair=await page.evaluate(()=>realm.world.entities.find(e=>e.behavior==='seat')?.id);
  if(chair){await page.getByLabel('Objects in this place').selectOption(chair);const action=page.locator('#action');m.action=await action.innerText();if(mobile)await action.tap();else await page.keyboard.press('Enter');m.seated=await page.evaluate(()=>realm.place.seated);await shot('seat');if(mobile)await action.tap();else await page.keyboard.press('Enter');m.stood=!(await page.evaluate(()=>realm.place.seated));}
  await page.locator('#options').click();m.options=await page.locator('#panel').innerText();await page.keyboard.press('Escape');m.returnFocus=await page.evaluate(()=>document.activeElement.tagName);
  assert.ok(m.metres>1&&m.timing.n>0&&m.seated&&m.stood);
  assert.equal(m.returnFocus,'CANVAS');
- if(!mobile&&engine!=='webkit'){assert.equal(m.firstTab,'lots');assert.equal(m.secondTab,'views');}
+ if(!mobile){assert.equal(m.firstTab,'lots');assert.equal(m.secondTab,'views');}
  save();return page;
 }
 

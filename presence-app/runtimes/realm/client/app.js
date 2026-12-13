@@ -120,10 +120,11 @@ const app={
       }
       if(w.capability==='gigos.venue'&&w.footprint?.length)panel.append(venuePlan(w,this.place.eye));
       const interactive=w.entities.filter(e=>e.behavior!=='none');
-      const counts=new Map();
+      const totals=new Map(),counts=new Map();
+      for(const e of interactive)totals.set(e.label,(totals.get(e.label)??0)+1);
       const choices=interactive.map(e=>{
         const n=(counts.get(e.label)??0)+1;counts.set(e.label,n);
-        return [e.id,e.label+' '+n];
+        return [e.id,totals.get(e.label)>1?e.label+' '+n:e.label];
       });
       panel.append(field('Objects in this place',select([['','Choose an object'],...choices],this.selected,id=>{this.select(id);this.closePanel();action.focus();})));
     }
