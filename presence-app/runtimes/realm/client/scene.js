@@ -146,7 +146,7 @@ export class Place {
   input(){
     const c=this.canvas;
     const inputTag=el=>el?.matches?.('input,select,textarea,[contenteditable=true]');
-    this.listen(window,'keydown',e=>{if(document.querySelector('dialog[open]')||inputTag(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
+    this.listen(window,'keydown',e=>{if(this.driving||document.querySelector('dialog[open]')||inputTag(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
       const key=e.key.toLowerCase();
       if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key)){
         if(e.target!==c&&e.target!==document.body)return;e.preventDefault();this.keys.add(key);
@@ -155,7 +155,7 @@ export class Place {
     this.listen(window,'keyup',e=>this.keys.delete(e.key.toLowerCase()));
     this.listen(window,'blur',()=>this.keys.clear());this.listen(document,'visibilitychange',()=>{this.keys.clear();this.last=0;});
     this.listen(c,'pointerdown',e=>{
-      if(e.button!==0)return;c.focus({preventScroll:true});c.setPointerCapture(e.pointerId);
+      if(this.driving||e.button!==0)return;c.focus({preventScroll:true});c.setPointerCapture(e.pointerId);
       this.pointer={x:e.clientX,y:e.clientY,dx:0,dy:0};
       if(this.events.isEditing?.()){
         const id=this.pickId(e.clientX,e.clientY), start=this.floorAt(e.clientX,e.clientY);
@@ -219,6 +219,7 @@ export class Place {
     this.raf=requestAnimationFrame(this.frame);
     if(document.hidden)return;
     const dt=Math.min((now-(this.last||now))/1000,.1);this.last=now;
+    if(this.driving)this.keys.clear();
     const k=this.keys,f=Number(k.has('w')||k.has('arrowup'))-Number(k.has('s')||k.has('arrowdown')),s=Number(k.has('d'))-Number(k.has('a'));
     const turn=Number(k.has('arrowleft'))-Number(k.has('arrowright'));
     const moving=move(this.world,this.eye,this.yaw,f,s,dt*(k.has('shift')?3.4:1.75));

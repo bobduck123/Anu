@@ -11,3 +11,9 @@ The ordinary installation registry stays unchanged. The rehearsal resolves addit
 - APEX_ROOT defaults to C:/Dev/apex-and-lean-upgrade with its existing installed packages. The supervised rehearsal bundles local circuit code with esbuild and injects the host Three.js namespace. Pinned asset hashes cover the allowed circuit, sky, surface and vehicle files. The host positions avatars in TeamBay local metres. Apex draws the circuit through the active Place renderer.
 
 Use only trusted checkouts. Revalidate manifest changes with `python scripts/manifest.py export --worlds integrations/places/worlds --contracts integrations/places/contracts`, review the diff, and run tests/places-lots-proof.mjs with PLAYWRIGHT_MODULE and REALM_EVIDENCE set. Follow with the launch pilot using --connections --studio and repeat with --fallback.
+
+## Silverstone practice
+
+Choose Garage, adjust the car setup and select Drive Silverstone. This uses the source DriveGame solo flying start. The simulator briefly guides the car until the first input or four simulated seconds. Use W A S D or arrows, C for camera and Escape for pause. Touch steering and pedals are available on small screens. Sound is opt-in. Back to garage discards the run and retains a brief summary for this visit.
+
+The visual car is the Apex F2004 model. Physics uses Apex AL26 dynamics. The circuit renderer loads local terrain, trees, road and scenery from the Silverstone pack. The physics adapter reports no optional separate mesh URL and derives the track from its sample path, ground and walls. This is solo simulated practice. No OpenF1 recordings, live data, customer account, competitive standings, authoritative race service, multiplayer car poses or saves are included.

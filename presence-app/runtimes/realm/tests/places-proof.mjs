@@ -51,7 +51,29 @@ export async function checkPlaces(page,report,shot,fallback){
   if(!fallback){
     await choose('By the car');
     await shot('f2004');
-  }else await choose('Close');
+    await page.locator('#room').click();
+    await choose('Drive Silverstone');
+    const read=()=>page.locator('.practice-speed').evaluate(e=>({...e.dataset}));
+    const until=(field,value)=>page.waitForFunction(([field,value])=>Math.abs(Number(document.querySelector('.practice-speed')?.dataset[field]))>value,[field,value],{timeout:30000});
+    await page.keyboard.down('w');
+    await until('throttle',.2);await until('distance',12);
+    await page.keyboard.up('w');await shot('drive');
+    const peak=await read();
+    await page.keyboard.press('c');await page.getByText('View · cockpit').waitFor();
+    await page.keyboard.down('a');await until('steer',.003);
+    const steering=await read();await page.keyboard.up('a');await shot('cockpit');
+    await page.keyboard.down('s');await until('brake',.25);
+    await page.waitForFunction(v=>Number(document.querySelector('.practice-speed').dataset.speed)<v-4,Number(peak.speed));
+    await page.keyboard.up('s');const stopped=await read();
+    await page.keyboard.press('Escape');
+    await page.getByText('Resume',{exact:true}).waitFor();
+    await page.waitForFunction(()=>document.querySelector('.practice-speed').textContent.includes('Paused'));
+    const paused=await read();await page.waitForTimeout(350);assert.deepEqual(await read(),paused);
+    await page.getByText('Back to garage',{exact:true}).click();
+    await page.getByText(/Last run/).waitFor();await shot('return');
+    tour.driving={peak,steering,stopped,paused};
+    await choose('Close');
+  }else {assert.ok(await page.getByText('Drive Silverstone',{exact:true}).isDisabled());await choose('Close');}
   await visit(/Doltone House/,'doltone');
   assert.equal(tour.external,0);
   page.off('request',observe);

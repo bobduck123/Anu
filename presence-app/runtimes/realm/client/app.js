@@ -251,7 +251,7 @@ const app={
     if(epoch!==this.epoch)return;
     ++this.epoch;
     this.stream?.close();this.connected=false;void this.voice?.stop(false);this.audio?.pause();
-    this.place?.destroy();this.place=null;this.closePanel();
+    this.place?.destroy();this.place=null;this.closePanel();byId('samples').textContent='';
     for(const name of ['build','arrange','touch'])byId(name).hidden=true;
     this.room?.stop?.();
     if(readFailed){byId('walkthrough').hidden=byId('room').hidden=true;this.room=null;}

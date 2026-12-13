@@ -11,7 +11,10 @@ export async function bundleApex(root){
   const examples=fileURLToPath(new URL('../../node_modules/three/examples/jsm/',import.meta.url));
   const output=await build({
     stdin:{resolveDir:root,contents:[
-      "export {RaceWorld,HOUSE_LIVERY} from './packages/race-world/src/index.ts';",
+      "export {DriveGame,writeFrame,FRAME_FIELDS} from './packages/experience/src/drive.ts';",
+      "export {Controls} from './packages/experience/src/input.ts';",
+      "export {activateCircuit} from './packages/vehicle-dynamics/src/index.ts';",
+      "export {RaceWorld,HOUSE_LIVERY,RaceAudio} from './packages/race-world/src/index.ts';",
       "export {loadCircuit,fetchCircuitFile} from './packages/circuits/src/index.ts';"
     ].join('\n')},
     format:'iife',globalName:'runtime',write:false,bundle:true,target:'es2022',minify:true,

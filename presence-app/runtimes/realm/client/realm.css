@@ -66,3 +66,17 @@ header h1,#panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400
 dialog.presence-network{position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#13221d;color:#fbf5e8;border:0}
 dialog.presence-network>p{margin:20vh auto 1rem;text-align:center}
 dialog.presence-network>button{display:block;margin:auto;background:#253f30;color:inherit;min-height:44px;padding:0 1rem}
+
+#place.at-speed>:is(header,footer,nav,#touch,#panel){display:none!important}
+#panel .begin-practice{background:#f9ddad;color:#181f22;border-color:transparent;font-weight:600}
+.practice{position:absolute;inset:0;pointer-events:none;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 10px max(16px,env(safe-area-inset-bottom));background:linear-gradient(#050b16aa,transparent 20%,transparent 75%,#050b16bb)}
+.practice-bar,.pedals{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.practice button,.practice-speed{color:#fff;background:#10181cef;border:1px solid #85919a;border-radius:8px;padding:10px 14px;min-height:44px}
+.practice button{pointer-events:auto;touch-action:none;user-select:none}
+.practice button:active{background:#904033}
+.practice-speed{margin-top:auto;font:600 clamp(14px,2.2vw,24px) system-ui;font-variant-numeric:tabular-nums;border:0;border-left:4px solid #ed423d}
+.pedals{display:none;width:100%;margin-top:10px}
+@media(pointer:coarse),(max-width:740px){
+ .pedals{display:flex}.pedals button{min-width:18%;min-height:58px}.pedals button:nth-child(3){margin-left:auto}
+ .practice-bar button{font-size:13px;padding:6px 10px}
+}
