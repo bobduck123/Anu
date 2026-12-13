@@ -82,6 +82,29 @@ test("sessions distinguish visitors from collaborators and keep a private lot ou
   assert.equal((await call(url,"/api/session",{},undefined,{Origin:"http://elsewhere.test"})).status,403);
 });
 
+test("20 local writers contend on each of 20 successive revisions", async t => {
+  const dir=temp(t);
+  const {url}=await start(t,{databasePath:path.join(dir,"race.sqlite")});
+  const writers=await Promise.all(Array.from({length:20},()=>session(url,true)));
+  assert.equal(new Set(writers.map(w=>w.body.actor.id)).size,20);
+  for(let revision=1;revision<=20;revision++){
+    // Each writer can issue 24 commands per second including exact retries.
+    // Bound the worst case to 20 writes per writer in each window.
+    if(revision===11)await new Promise(resolve=>setTimeout(resolve,1001));
+    const target=revision%2 ? 1 : -1;
+    const requests=writers.map(()=>({requestId:randomUUID(),expectedRevision:revision,operations:[move(target)]}));
+    const submit=i=>call(url,route+"/commands",requests[i],writers[i].cookie);
+    const results=await Promise.all(writers.map((_,i)=>submit(i)));
+    assert.equal(results.filter(r=>r.status===200).length,1);
+    assert.equal(results.filter(r=>r.status===409&&r.body.error==="VERSION_CONFLICT").length,19,JSON.stringify(results.map(r=>[r.status,r.body.error])));
+    const winner=results.findIndex(r=>r.status===200);
+    assert.equal((await submit(winner)).body.appliedRevision,revision+1);
+    const read=await call(url,route,undefined,writers[(winner+1)%20].cookie);
+    assert.equal(read.body.revision,revision+1);
+    assert.equal(read.body.world.entities[0].position[0],target);
+  }
+});
+
 test("one writer wins each revision; exact retries are idempotent; rejected batches are atomic", async t => {
   const {url} = await start(t);
   const a = await session(url,true), b = await session(url,true);

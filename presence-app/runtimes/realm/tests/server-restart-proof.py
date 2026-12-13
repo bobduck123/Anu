@@ -5,6 +5,7 @@ import queue
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -42,6 +43,53 @@ def request(origin, path, body=None, cookie=None):
     req = urllib.request.Request(origin+path, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=5) as response:
         return json.load(response), response.headers.get("Set-Cookie", "").split(";")[0]
+
+
+def stream_snapshot(origin, cookie):
+    path = "/api/worlds/doltone-design/events"
+    req = urllib.request.Request(origin + path, headers={"Cookie": cookie})
+    with urllib.request.urlopen(req, timeout=5) as stream:
+        assert stream.headers.get_content_type() == "text/event-stream"
+        for line in stream:
+            if line.strip() == b"event: world":
+                payload = next(stream)
+                assert payload.startswith(b"data: ")
+                return json.loads(payload[6:])
+    raise AssertionError("No authoritative state after rejoin")
+
+
+def missed_updates():
+    """Disconnect before a change, lose the event, kill the CLI, rejoin from SQLite."""
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root/"worlds").mkdir()
+        (root/"static").mkdir()
+        shutil.copy2(HERE/"worlds/doltone.json",root/"worlds")
+        proc, origin, port = boot(root, 0)
+        try:
+            writer, cookie = request(origin,"/api/session",{"invite":"restart-proof-local-invitation"})
+            _, observer = request(origin,"/api/session",{"invite":"restart-proof-local-invitation"})
+            route = "/api/worlds/doltone-design"
+            assert stream_snapshot(origin, observer)["revision"] == 1
+            for i in range(20):
+                command = {"expectedRevision":i+1, "requestId":f"offline-{i}",
+                           "operations":[{"type":"environment","patch":{"intensity":0.5+i/20}}]}
+                committed, _ = request(origin,route+"/commands",command,cookie)
+                proc.kill()
+                proc.communicate(timeout=5)
+                proc, origin, _ = boot(root, port)
+                recovered = stream_snapshot(origin, observer)
+                assert recovered["revision"] == i+2
+                assert recovered["world"] == committed["world"]
+                replay, _ = request(origin,route+"/commands",command,cookie)
+                assert replay["replay"] and replay["appliedRevision"] == i+2
+                assert request(origin,route,cookie=cookie)[0]["actor"] == writer["actor"]
+                assert request(origin,"/api/worlds/doltone",cookie=observer)[0]["revision"] == 1
+                print(json.dumps(dict(crash=i+1, snapshot=i+2, replay=True, publicRevision=1)), flush=True)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.communicate(timeout=5)
 
 
 def main():
@@ -95,3 +143,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    if "--repeat" in sys.argv:
+        missed_updates()

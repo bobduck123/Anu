@@ -57,6 +57,8 @@ try{
       await page.keyboard.press('Escape');await check();
       assert.equal(await page.evaluate(()=>document.activeElement.id),'plan-title');
       await page.keyboard.press('Tab');
+      const tabTarget=await page.evaluate(()=>document.activeElement.id||document.activeElement.tagName);
+      assert.equal(tabTarget,'plan',engine+' Tab must reach the accessible plan');
       assert.ok(await link.evaluate(o=>o===document.activeElement));
       if(test==='options'){
         await page.screenshot({path:path.join(out,'plan-'+width+'.jpg'),quality:91});
@@ -70,7 +72,7 @@ try{
         await page.locator('#retry').click();await page.getByText(/couldn’t open/).waitFor();
         await check();
       }
-      report.paths.push({width,test});await context.close();
+      report.paths.push({width,test,tabTarget});await context.close();
     }
   }
   if(engine==='chromium'){
