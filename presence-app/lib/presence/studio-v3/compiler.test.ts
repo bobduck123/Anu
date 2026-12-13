@@ -2073,6 +2073,27 @@ test("P1 exposes three materially distinct Looks and a complete 3x3 compatibilit
   assert.equal(filmMappings.some((item) => item.publicStylePreset === "christina-liquid-gallery"), false);
 });
 
+test("all registered Look and Room Style pairs preserve the Piece and Collection libraries", async () => {
+  const fixture = await hydratedP1Fixture();
+  const placed = placeStudioV3Piece(fixture.document, "gallery", workSourceRef(41));
+  const before = structuredClone({ pieces: placed.pieces, collections: placed.collections });
+  assert.ok(Object.keys(before.pieces).length && Object.keys(before.collections).length);
+  for (const pair of STUDIO_V3_LOOK_ROOM_STYLE_COMPATIBILITY) {
+    const styled = applyStudioV3Look(placed, pair.lookId);
+    const stage = stageStudioV3RoomStyle(styled, {
+      roomId: "gallery", roomStyleId: pair.roomStyleId, now: "2026-12-13T00:00:00.000Z",
+    });
+    assert.equal(stage.status, "ready");
+    const { document } = applyStudioV3StructuralStage(stage);
+    const compiled = compileStudioV3Document(document, fixture.baseState);
+    assert.equal(document.activeLookId, pair.lookId);
+    assert.equal(compiled.studioV2State.publicStylePreset, pair.publicStylePreset);
+    assert.equal(compiled.publicRoom.chambers[0].composition?.layoutId, pair.v2LayoutId);
+    assert.deepEqual(document.pieces, before.pieces);
+    assert.deepEqual(document.collections, before.collections);
+  }
+});
+
 test("Look facets compile into visible V2 experience axes while Room Style remains chamber-scoped", async () => {
   const fixture = await hydratedP1Fixture();
   const expectations = [
