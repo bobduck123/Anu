@@ -5,6 +5,7 @@ root=Path.cwd()
 folders=sys.argv[1:]
 assert len(folders)==3 and len({Path(x).resolve() for x in folders})==3
 reference={}
+image_differences=[]
 rows=[]
 for folder in folders:
     path=root/folder
@@ -15,7 +16,7 @@ for folder in folders:
         assert not run['errors'] and len(run['samples'])==10
         for sample in run['samples']:
             stage=sample['stage']
-            key=(profile, 'arrange' if stage.startswith('after') else 'door')
+            key=(profile,stage.split()[0])
             image=(path/(profile+'-'+stage+'.png')).read_bytes()
             current=dict(geometry=sample['geometry'],textures=sample['textures'],programs=sample['programs'],
                          signatures=sorted(x['signature'] for x in sample['shaders']),
@@ -25,8 +26,12 @@ for folder in folders:
             assert sample['rendererPasses']==sample['drawnFrames']==sample['detachedPlacesAlive']==0
             baseline=reference.setdefault(key,current)
             for field in current:
+                if field=='image' and current[field]!=baseline[field]:
+                    image_differences.append((folder,profile,stage))
+                    continue
                 assert current[field]==baseline[field], (folder,profile,stage,field)
             rows.append(dict(folder=folder,profile=profile,stage=stage,heap=sample['jsHeapUsedAfterGc'],
                              **{k:v for k,v in current.items() if k!='signatures'}))
 (root/folders[0]/'matches.json').write_text(json.dumps(rows,indent=2))
-print(len(rows),'equivalent checks. All program source digests and lossless frame hashes match by profile and pose.')
+print(len(rows),'equivalent resource checks passed. Image hash differences:',image_differences)
+assert not image_differences
