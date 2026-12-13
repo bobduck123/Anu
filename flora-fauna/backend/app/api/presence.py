@@ -818,35 +818,38 @@ def _preview_presence_dna(app: "PresenceBetaApplication", preview_seed: dict) ->
     snapshot = preview_seed.get("customisation_snapshot") or app.customisation_snapshot or {}
     resolved = snapshot.get("resolved") if isinstance(snapshot, dict) else {}
     resolved = resolved if isinstance(resolved, dict) else {}
-    return {
-        "source": "backend_persisted",
-        "entity": {
-            "public_name": app.display_name,
-            "archetype": resolved.get("archetype") or app.archetype,
-            "setup_request_id": app.id,
-        },
-        "practice": {
-            "field": resolved.get("archetype") or app.archetype or app.presence_type or "custom",
-            "room_world": preview_seed.get("selected_room_world") or app.room_world,
-        },
-        "goal": {
-            "primary_goal": app.primary_purpose or "presence_preview",
-            "conversion_style": app.primary_cta or "contact",
-        },
-        "visual": {
-            "atmosphere_pack": preview_seed.get("atmosphere_pack") or app.atmosphere_pack,
-            "object_skin_pack": preview_seed.get("object_skin_pack") or app.object_skin_pack,
-        },
-        "composition": {
-            "engagement_dynamic": preview_seed.get("engagement_dynamic") or app.engagement_dynamic,
-            "motion_profile": preview_seed.get("motion_profile") or app.motion_profile,
-            "roomgraph_schema_version": _ROOMGRAPH_SCHEMA_VERSION,
-        },
-        "signature": {
-            "schema_version": app.customisation_manifest_version or MANIFEST_SCHEMA_VERSION,
-            "preview_seed_schema_version": preview_seed.get("schema_version"),
-        },
-    }
+    # The manifest describes presentation. Only project facts supported by
+    # the owner DNA vocabulary. A venue, service or maker has no single field.
+    archetype = resolved.get("archetype") or app.archetype
+    entity = {"public_name": app.display_name}
+    practice = {}
+    if archetype == "artist":
+        practice["field"] = "visual_art"
+    elif archetype == "dj":
+        practice.update(field="music", practice_mode="performance")
+        entity["relationship_to_work"] = "performer"
+    elif archetype == "consultant":
+        practice.update(field="consulting", practice_mode="advisory")
+    elif archetype == "maker":
+        practice["practice_mode"] = "craft"
+        entity["relationship_to_work"] = "maker"
+    elif archetype in {"local_business", "practitioner"}:
+        practice["practice_mode"] = "service"
+    elif archetype == "organisation":
+        entity["entity_type"] = "organisation"
+
+    goal = {}
+    if app.primary_cta == "commission_request":
+        goal.update(primary_goal="commissions", conversion_style="direct")
+    elif app.primary_cta in {"contact", "conversation", "viewing", "work_enquiry", "quote_request"}:
+        goal.update(primary_goal="enquiries", conversion_style="soft" if app.primary_cta == "conversation" else "direct")
+    elif app.primary_purpose in {"portfolio", "gallery", "professional_profile", "practitioner_profile"}:
+        goal["primary_goal"] = "credibility"
+    elif not app.primary_purpose and not app.primary_cta:
+        # The generated preview has an Enquire action.
+        goal.update(primary_goal="enquiries", conversion_style="soft")
+
+    return {"source": "backend_persisted", "entity": entity, "practice": practice, "goal": goal}
 
 
 def _preview_services(app: "PresenceBetaApplication") -> list[dict]:
@@ -894,7 +897,7 @@ def _preview_links(app: "PresenceBetaApplication") -> list[dict]:
 
 def _preview_node_payload(app: "PresenceBetaApplication", preview_seed: dict) -> dict:
     room_world = preview_seed.get("selected_room_world") or app.room_world or app.selected_room_world
-    archetype = app.archetype or "local_business"
+    archetype = preview_seed["customisation_snapshot"]["resolved"]["archetype"]
     display_name = app.display_name or "Untitled Presence"
     preview_dna = _preview_presence_dna(app, preview_seed)
     metadata = {
@@ -902,11 +905,6 @@ def _preview_node_payload(app: "PresenceBetaApplication", preview_seed: dict) ->
         "room_graph": preview_seed.get("room_graph"),
         "customisation_snapshot": preview_seed.get("customisation_snapshot") or app.customisation_snapshot,
         "preview_seed": preview_seed,
-        "setup_request": {
-            "id": app.id,
-            "status": app.status,
-            "presence_status": app.presence_status,
-        },
     }
     payload = {
         "slug": app.desired_slug or display_name,
