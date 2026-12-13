@@ -3,6 +3,16 @@
 <body><main id="place">
 <div id="scene"></div>
 <header><div><span class="wordmark">Presence</span><h1 id="title">Entering the realm…</h1></div><nav aria-label="World controls"><button id="lots" aria-expanded="false">Places</button><button id="views" aria-expanded="false">Views</button><button id="arrange" hidden aria-expanded="false">Arrange</button><button id="build" hidden aria-expanded="false">Build</button><button id="options" aria-expanded="false" aria-label="Experience settings">Settings</button></nav></header>
+<section id="fallback" aria-labelledby="plan-title" hidden>
+  <div>
+    <h2 id="plan-title" tabindex="-1">Ballroom floor plan</h2>
+    <p role="status" id="recovery"></p>
+    <p>The entrance is at the bottom. Follow the centre aisle between the tables to the stage at the top.</p>
+    <a id="plan" href="#">Open accessible floor plan</a>
+    <button id="retry">Retry 3D</button>
+  </div>
+  <img id="schematic" alt="Provisional seating plan with the entrance below the centre aisle and stage.">
+</section>
 <section id="panel" aria-label="World controls" hidden></section>
 <footer><div class="caption"><span class="dot"></span><span id="presence" role="status">Connecting</span><span id="provenance"></span></div><button id="action" hidden></button></footer>
 <div id="feedback" role="status" aria-live="polite"></div>

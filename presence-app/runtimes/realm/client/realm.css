@@ -13,3 +13,18 @@ header h1,#panel h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400
   #place:has(#panel[data-panel=arrange]:not([hidden])) #touch{display:none}
   #place:has(#panel[data-panel=arrange]:not([hidden])) #feedback{bottom:40dvh}
 }
+
+#place:has(#fallback:not([hidden])){display:flex;flex-direction:column;overflow:auto;background:#171a18}
+#place:has(#fallback:not([hidden])) :is(header,footer,#panel){position:relative;inset:auto;flex:none}
+#place:has(#fallback:not([hidden])) #panel{order:1;align-self:center;margin:0 auto;max-height:32dvh}
+#place:has(#fallback:not([hidden])) footer{order:3}
+#fallback{position:relative;order:2;display:flex;flex:1;align-items:center;justify-content:center;gap:4vw;padding:16px clamp(16px,5vw,70px);line-height:1.5}
+#fallback div{max-width:24rem}
+#fallback h2{font:normal clamp(28px,4vw,52px)/1.05 "Instrument Serif",Georgia,serif;margin:0}
+#fallback p{color:#d9d8ce;margin:.65em 0}
+#fallback a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;color:#f3daa0;text-underline-offset:4px}
+#fallback a:focus-visible{outline:2px solid currentColor}
+#schematic{width:min(40vw,42dvh)}
+@media(max-width:700px){#fallback{flex-direction:column;font-size:14px;gap:10px;padding-top:8px}#schematic{width:min(65vw,26dvh)}}
+@media(pointer:coarse){button,nav button,#touch button{min-height:44px}#touch button{width:44px}}
+@media(prefers-reduced-motion:reduce){#place *{transition:none;animation:none;scroll-behavior:auto}}

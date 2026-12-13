@@ -20,7 +20,7 @@ export class Place {
     this.scene=new T.Scene();this.scene.background=new T.Color(0x303a36);
     this.camera=new T.PerspectiveCamera(58,1,.045,160);
     this.eye=new T.Vector3();this.ray=new T.Raycaster();
-    this.keys=new Set();this.entities=new Map();this.peers=new Map();this.dead=false;
+    this.reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');this.keys=new Set();this.entities=new Map();this.peers=new Map();this.dead=false;
     this.changed=true;this.walking=false;this.positionDirty=true;this.fps=[];this.draws=0;
     this.materials=createMaterials(()=>this.invalidate());
     this.canvas=this.renderer.domElement;this.canvas.tabIndex=0;this.canvas.setAttribute('aria-label','Explore the world. Walk with W A S D. Drag to look or select an object.');host.replaceChildren(this.canvas);
@@ -219,12 +219,12 @@ export class Place {
     const moving=move(this.world,this.eye,this.yaw,f,s,dt*(k.has('shift')?3.4:1.75));
     if(turn)this.yaw+=turn*dt*1.5;
     if(moving||turn){this.seated=false;this.eye.y=1.6;this.positionDirty=true;this.updateCamera();this.invalidate();}
-    if(this.localAvatar?.visible)this.localAvatar.userData.animate(now*.001,moving?1:0);
+    if(this.localAvatar?.visible&&!this.reducedMotion.matches)this.localAvatar.userData.animate(now*.001,moving?1:0);
     for(const peer of this.peers.values()){
       if(!peer.userData.target)continue;
       const dist=peer.position.distanceTo(peer.userData.target);
       const angular=Math.atan2(Math.sin(peer.userData.yaw-peer.rotation.y),Math.cos(peer.userData.yaw-peer.rotation.y));
-      if(dist>.004||Math.abs(angular)>.006){peer.position.lerp(peer.userData.target,1-Math.exp(-dt*15));peer.rotation.y+=angular*(1-Math.exp(-dt*15));peer.userData.animate(now*.001,Math.min(1,dist*8));this.changed=true;}
+      if(dist>.004||Math.abs(angular)>.006){const blend=this.reducedMotion.matches?1:1-Math.exp(-dt*15);peer.position.lerp(peer.userData.target,blend);peer.rotation.y+=angular*blend;if(!this.reducedMotion.matches)peer.userData.animate(now*.001,Math.min(1,dist*8));this.changed=true;}
     }
     if(this.positionDirty&&now-(this.poseSent??0)>140){this.poseSent=now;this.positionDirty=false;this.events.pose(this.eye.toArray(),this.yaw);}
     if(this.layer?.tick(dt)===true)this.changed=true;
@@ -249,9 +249,10 @@ export class Place {
     this.lastDraw=now;
   }
   destroy(){
+    if(this.dead)return;
     this.dead=true;cancelAnimationFrame(this.raf);this.controller.abort();this.resizeObserver.disconnect();this.keys.clear();this.arrival?.dispose();this.preview?.dispose();this.capture?.dispose();this.bakedLighting?.dispose();this.layer?.dispose();
     for(const e of this.entities.values())releaseEntity(e.object);
     for(const a of this.peers.values())a.userData.release();
-    this.localAvatar?.userData.release();this.hdr?.dispose();this.fidelity?.dispose();this.materials.dispose();this.renderer.dispose();this.renderer.forceContextLoss();this.canvas.remove();
+    this.localAvatar?.userData.release();this.hdr?.dispose();this.fidelity?.dispose();this.materials.dispose();this.renderer.dispose();if(!this.renderer.getContext().isContextLost())this.renderer.forceContextLoss();this.canvas.remove();
   }
 }

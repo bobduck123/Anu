@@ -8,6 +8,7 @@ import {lightControls} from './light-controls.js';
 import {available as canArrange,openArranger,selectedTable,moveTable,renderArranger} from '../integrations/gigos/arranger.js';
 
 const panel=byId('panel'), action=byId('action'), feed=byId('feedback');
+const fallback=byId('fallback');
 const params=new URLSearchParams(location.search);
 const app={
   grid:.25, selected:null, activePanel:null, peers:[], revision:0, epoch:0,
@@ -23,7 +24,7 @@ const app={
     }catch(error){this.notice(error.message);if(error.code==='VERSION_CONFLICT')this.renderPanel();return false;}finally{this.busy=false;}
   },
   sync({world,revision}){
-    if(world.id!==this.world.id||revision<=this.revision)return;
+    if(!this.place||world.id!==this.world.id||revision<=this.revision)return;
     this.world=world;this.revision=revision;this.place.apply(world);this.updateAction();this.updateStatus();
     if(this.activePanel==='arrange'){
       const label=panel.querySelector('[data-arranger-revision]');if(label)label.textContent='Private design · Revision '+revision;
@@ -40,7 +41,7 @@ const app={
   },
   entity(){return this.world?.entities.find(e=>e.id===this.selected);},
   updateAction(){
-    if(this.activePanel==='arrange'){action.hidden=true;return;}
+    if(!this.place||this.activePanel==='arrange'){action.hidden=true;return;}
     const e=this.entity();const verbs={switch:'Lighting',door:e?.active?'Close':'Open',seat:this.place?.seated?'Stand':'Sit',portal:'Enter',media:this.audio&&!this.audio.paused?'Pause':'Play',art:'View',inventory:'Look inside'};
     const verb=verbs[e?.behavior]??(this.permissions?.edit&&e?.editable?'Edit':null);
     action.hidden=!verb;action.textContent=verb&&e?verb+' · '+e.label:'';
@@ -75,11 +76,22 @@ const app={
     catch(err){this.notice('Audio could not start. '+err.message);}
   },
   closePanel(){this.activePanel=null;panel.hidden=true;panel.replaceChildren();this.updateAction();for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-expanded','false');},
-  show(id){this.activePanel=id;this.placement=null;this.updateAction();for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-expanded',String(b.id===id));this.renderPanel();},
+  returnFocus(){(this.place?.canvas??byId('plan-title')).focus({preventScroll:true});},
+  show(id){this.activePanel=id;this.placement=null;this.updateAction();for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-expanded',String(b.id===id));this.renderPanel();panel.querySelector('button:enabled,select:enabled,input:enabled')?.focus({preventScroll:true});},
   beginPlacement(action){this.closePanel();this.placement=action;this.notice('Select a position on the floor. Escape cancels.');},
   renderPanel(){
     if(!this.activePanel)return;panel.hidden=false;panel.dataset.panel=this.activePanel;panel.replaceChildren();
-    const w=this.world,close=button('Close',()=>{this.closePanel();this.place.canvas.focus();});
+    const w=this.world,close=button('Close',()=>{this.closePanel();this.returnFocus();});
+    if(!this.place){
+      panel.append(el('h2',({views:'Views',lots:'Places',options:'Experience settings'})[this.activePanel]??'Floor plan'));
+      if(this.activePanel==='views'){
+        panel.append(el('p','Camera views need 3D. The plan shows the long axis from the entrance to the stage.'));
+        for(const v of w?.cameras??[]){const choice=button(v.label,()=>{});choice.disabled=true;panel.append(choice);}
+      }else if(this.activePanel==='lots'){
+        for(const lot of this.lots){const choice=button(lot.title,()=>this.openLot(lot.id));choice.disabled=lot.id===w?.id;panel.append(choice);}
+      }else panel.append(el('p','You can zoom the floor plan in your browser. Retry 3D to use camera and lighting controls.'));
+      panel.append(close);return;
+    }
     if(this.activePanel==='arrange'&&this.permissions.edit)renderArranger(this,panel);
     if(this.activePanel==='build'&&this.permissions.edit)renderEditor(this,panel);
     if(this.activePanel==='build'&&!this.permissions.edit&&this.permissions.designLot){
@@ -121,7 +133,7 @@ const app={
       if(e?.behavior==='inventory'&&this.permissions.edit)panel.append(button(e.active?'Close cabinet':'Open cabinet',()=>this.commit([{type:'interact',id:e.id}],this.revision,'Cabinet updated.')));
     }
     if(this.activePanel==='options'){
-      panel.append(el('h2','Experience settings'),el('p','Walk with W A S D or the arrows. Drag to look. Select an object and use its action, or press E.'));
+      panel.append(el('h2','Experience settings'),el('p',matchMedia('(pointer:coarse)').matches?'Hold an arrow to walk or step sideways. Drag to look around. Tap an object to see its action.':'Walk with W A S D or the arrows. Drag to look. Select an object and use its action, or press E.'));
       panel.append(field('Rendering',select(Object.entries({performance:'Performance',standard:'Standard',high:'High fidelity',preview:'Architectural preview'}),this.profile,p=>{
         const url=new URL(location.href);url.searchParams.set('profile',p);location.assign(url);
       })));
@@ -154,8 +166,25 @@ const app={
       this.approval.publicRevision=result.publicRevision;this.approval.canRevert=result.canRevert;this.renderPanel();this.notice('Local walkthrough revision '+result.publicRevision+' is available.');
     }catch(err){this.notice(err.message);const fresh=await api('/api/worlds/'+encodeURIComponent(this.world.id));this.approval=fresh.approval;this.renderPanel();}
   },
+  recover(id,epoch){
+    if(epoch!==this.epoch)return;
+    ++this.epoch;
+    this.stream?.close();this.connected=false;void this.voice?.stop(false);this.audio?.pause();
+    this.place?.destroy();this.place=null;this.closePanel();
+    for(const name of ['build','arrange','touch'])byId(name).hidden=true;
+    byId('presence').textContent='Floor plan view';
+    byId('plan').href='/api/worlds/'+encodeURIComponent(id)+'/fallback.svg';
+    byId('schematic').src=byId('plan').href;
+    byId('recovery').textContent='The 3D view couldn’t open. Explore the plan here or try again.';
+    byId('retry').disabled=false;
+    byId('retry').onclick=()=>this.openLot(id);
+    fallback.hidden=false;
+    if(!document.querySelector('dialog[open]'))this.returnFocus();
+  },
   async openLot(id){
-    const epoch=++this.epoch;this.stream?.close();await this.voice?.stop(false);this.place?.destroy();this.audio?.pause();this.audio=null;
+    const epoch=++this.epoch;this.stream?.close();await this.voice?.stop(false);if(epoch!==this.epoch)return;this.place?.destroy();this.place=null;this.audio?.pause();this.audio=null;
+    byId('retry').disabled=true;byId('recovery').textContent='Trying the 3D view…';
+    byId('build').hidden=byId('arrange').hidden=true;
     this.connected=false;this.peers=[];this.selected=null;this.arrangeName='';this.placement=null;this.closePanel();action.hidden=true;
     try{
       const data=await api('/api/worlds/'+encodeURIComponent(id));if(epoch!==this.epoch)return;
@@ -174,30 +203,33 @@ const app={
         placeAt:point=>{if(!this.placement||!point)return false;const fn=this.placement;this.placement=null;void fn(point);return true;},
         pose:(position,yaw)=>{this.voice.pose(position,yaw);if(this.connected)void this.api('pose',{position,yaw}).catch(()=>{});}
       });
-      this.place=place;await place.initialize();if(epoch!==this.epoch)return;
+      this.place=place;
+      place.listen(place.canvas,'webglcontextlost',event=>{
+        event.preventDefault();this.recover(id,epoch);
+      });
+      await place.initialize();if(epoch!==this.epoch)return;
+      fallback.hidden=true;byId('touch').hidden=false;this.closePanel();
       const stream=new EventSource('/api/worlds/'+encodeURIComponent(id)+'/events');this.stream=stream;
       stream.onopen=()=>{this.connected=true;place.positionDirty=true;this.updateStatus();};
       stream.onerror=()=>{this.connected=false;this.peers=[];place.setPeers([],this.actor.id);void this.voice.stop(false);this.updateStatus();};
       stream.addEventListener('world',event=>this.sync(JSON.parse(event.data)));
       stream.addEventListener('peers',event=>{this.peers=JSON.parse(event.data).peers;place.setPeers(this.peers,this.actor.id);this.voice.update(this.peers);this.updateStatus();});
       stream.addEventListener('signal',event=>void this.voice.receive(JSON.parse(event.data)).catch(()=>this.notice('Voice connection interrupted.')));
-      place.canvas.focus();this.updateStatus();
-    }catch(err){
-      this.notice(err.message);byId('presence').textContent='World unavailable · '+err.message;
-      const fallback=el('a','Open accessible floor plan',{href:'/api/worlds/'+encodeURIComponent(id)+'/fallback.svg'});
-      panel.replaceChildren(el('h2','World preview'),fallback);panel.hidden=false;
-    }
+      if(!document.querySelector('dialog[open]'))place.canvas.focus();
+      this.updateStatus();
+    }catch{this.recover(id,epoch);}
   }
 };
 for(const id of ['views','lots','options','build'])byId(id).onclick=()=>{if(!app.world)return;if(app.activePanel===id)app.closePanel();else app.show(id);};
 byId('arrange').onclick=()=>{if(app.activePanel==='arrange')app.closePanel();else void openArranger(app);};
 action.onclick=()=>app.act();
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){app.placement=null;app.closePanel();app.place?.canvas.focus();}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){app.placement=null;app.closePanel();app.returnFocus();}});
 for(const b of document.querySelectorAll('[data-walk]')){
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);app.place?.keys.add(b.dataset.walk);};
   b.onlostpointercapture=()=>app.place?.keys.delete(b.dataset.walk);
 }
 window.addEventListener('pagehide',()=>{app.stream?.close();app.voice?.stop(false);app.place?.destroy();});
+window.addEventListener('pageshow',e=>{if(e.persisted&&app.world&&fallback.hidden)void app.openLot(app.world.id);});
 async function boot(){
   const invite=new URLSearchParams(location.hash.slice(1)).get('invite');
   if(invite)history.replaceState(null,'',location.pathname+location.search);
