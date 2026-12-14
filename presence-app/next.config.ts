@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     ],
   },
   env: {
-    REALM_PREVIEW: process.env.VERCEL_ENV === "preview" && existsSync("public/realm/connection.json") ? "1" : "0",
+    REALM_PREVIEW: (process.env.VERCEL_ENV === "preview" || (process.env.VERCEL_ENV === "production" && process.env.PRESENCE_REALM_RELEASE === "four-places")) && existsSync("public/realm/connection.json") ? "1" : "0",
     NEXT_PUBLIC_API_BASE:
       process.env.NEXT_PUBLIC_API_BASE ??
       process.env.NEXT_PUBLIC_PRESENCE_API_BASE_URL ??
