@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -13,6 +14,7 @@ const nextConfig: NextConfig = {
     ],
   },
   env: {
+    REALM_PREVIEW: process.env.VERCEL_ENV === "preview" && existsSync("public/realm/connection.json") ? "1" : "0",
     NEXT_PUBLIC_API_BASE:
       process.env.NEXT_PUBLIC_API_BASE ??
       process.env.NEXT_PUBLIC_PRESENCE_API_BASE_URL ??

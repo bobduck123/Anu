@@ -1,7 +1,7 @@
 import {venuePlan} from './venue-plan.js';
 import {bindWalkthrough} from './walkthrough.js';
 import {Place,profiles} from './scene.js';
-import {byId,el,button,field,select,api,group} from './ui.js';
+import {byId,el,button,field,select,api as localApi,group} from './ui.js';
 import {renderEditor} from './editor.js';
 import {SpatialVoice} from './voice.js';
 import {eventLink} from './event-link.js';
@@ -15,6 +15,8 @@ const visits=Object.create(null);
 const planDescription=byId('recovery').nextElementSibling;
 const originalPlan=[planDescription.textContent,byId('schematic').alt];
 const params=new URLSearchParams(location.search);
+const hosted=typeof REALM_VISITOR_PREVIEW!=='undefined' && REALM_VISITOR_PREVIEW;
+let api=localApi,visitor;
 const app={
   grid:.25, selected:null, activePanel:null, peers:[], revision:0, epoch:0,
   notice(message){feed.textContent=message;clearTimeout(this.messageTimer);this.messageTimer=setTimeout(()=>feed.textContent='',4300);},
@@ -160,7 +162,7 @@ const app={
         const url=new URL(location.href);url.searchParams.set('profile',p);location.assign(url);
       })));
       panel.append(group(button(this.place.third?'First person':'Third person',()=>{this.place.toggleThird();this.renderPanel();}),button('Lighting',()=>this.show('lighting'))));
-      if(navigator.mediaDevices?.getUserMedia)panel.append(button(this.voice.stream?'Leave spatial voice':'Join spatial voice',async()=>{
+      if(!hosted&&navigator.mediaDevices?.getUserMedia)panel.append(button(this.voice.stream?'Leave spatial voice':'Join spatial voice',async()=>{
         try{if(this.voice.stream)await this.voice.stop();else await this.voice.enable();this.renderPanel();}catch(e){this.notice(e.message);}
       }));
       for(const p of this.peers.filter(p=>p.voice))panel.append(button((this.voice.blocked.has(p.id)?'Unmute ':'Mute ')+p.name,()=>{this.voice.mute(p.id);this.renderPanel();}));
@@ -189,6 +191,7 @@ const app={
     }catch(err){this.notice(err.message);const fresh=await api('/api/worlds/'+encodeURIComponent(this.world.id));this.approval=fresh.approval;this.renderPanel();}
   },
   subscribe(id,epoch,place){
+    if(hosted)return visitor.subscribe(this,id,place);
     // A failed EventSource may stop reconnecting. Own a single retry
     // schedule per active visit and never replay an edit or resume voice.
     let source,timer,closed=false,delay=1200;
@@ -261,7 +264,7 @@ const app={
     byId('schematic').alt=this.room?this.world.title+' with '+this.world.entities.filter(e=>e.behavior!=='none').map(e=>e.label).join(', '):originalPlan[1];
     for(const item of [byId('plan'),byId('schematic'),byId('recovery').nextElementSibling])item.hidden=readFailed;
     byId('retry').textContent=readFailed?'Reconnect':'Retry 3D';
-    byId('plan').href='/api/worlds/'+encodeURIComponent(id)+'/fallback.svg';
+    byId('plan').href=hosted?'/realm/'+id+'.svg':'/api/worlds/'+encodeURIComponent(id)+'/fallback.svg';
     if(!readFailed){
       const schematic=byId('schematic');
       schematic.onerror=()=>{schematic.hidden=true;byId('plan').hidden=true;byId('recovery').textContent='The plan is unavailable. Check your connection and try again.';};
@@ -302,7 +305,7 @@ const app={
         dragEntity:entity=>this.activePanel==='arrange'?selectedTable(this.world,entity?.id):entity,
         drop:({entity,target,revision})=>this.activePanel==='arrange'?moveTable(this,entity,target,revision):this.commit(moveSet(this.world,entity,snapChanged(target,entity.position,this.grid),this.followGroup),revision,'Position saved.'),
         placeAt:point=>{if(!this.placement||!point)return false;const fn=this.placement;this.placement=null;void fn(point);return true;},
-        pose:(position,yaw)=>{this.voice.pose(position,yaw);if(this.connected)void this.api('pose',{position,yaw}).catch(()=>{});}
+        pose:(position,yaw)=>{if(hosted)return this.stream?.pose?.(position,yaw);this.voice.pose(position,yaw);if(this.connected)void this.api('pose',{position,yaw}).catch(()=>{});}
       });
       this.place=place;
       place.listen(place.canvas,'webglcontextlost',event=>{
@@ -342,6 +345,7 @@ for(const b of document.querySelectorAll('[data-walk]')){
 window.addEventListener('pagehide',()=>{app.room?.stop?.();app.stream?.close();app.voice?.stop(false);app.place?.destroy();});
 window.addEventListener('pageshow',e=>{if(e.persisted&&app.world&&fallback.hidden)void app.openLot(app.world.id);});
 async function boot(){
+  if(hosted){visitor=await import('./hosted.js');api=visitor.api;}
   const invite=new URLSearchParams(location.hash.slice(1)).get('invite');
   if(invite)history.replaceState(null,'',location.pathname+location.search);
   const session=await api('/api/session',invite?{invite}:{});
@@ -356,7 +360,7 @@ async function boot(){
       byId('event-modes').append(link);
     }
   }
-  app.actor=session.actor;app.authority=session.authority;app.openEventDesk=eventLink(app,session.eventPort);app.lots=(await api('/api/worlds')).worlds;
+  app.actor=session.actor;app.authority=session.authority;app.openEventDesk=hosted?null:eventLink(app,session.eventPort);app.lots=(await api('/api/worlds')).worlds;
   app.profile=Object.hasOwn(profiles,params.get('profile'))?params.get('profile'):(matchMedia('(pointer:coarse)').matches?'performance':'standard');
   if(!app.lots.length)throw Error('There are no accessible lots in this realm.');
   await app.openLot(app.lots.find(l=>l.id===params.get('lot'))?.id??app.lots[0].id);

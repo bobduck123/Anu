@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Compass, DoorOpen, Footprints, LockKeyhole, Map, MapPinned, NotebookPen, Sparkles } from "lucide-react";
@@ -9,7 +10,18 @@ export const metadata: Metadata = {
     "Rooms will open into a shared map once enough places, paths, and traces exist.",
 };
 
-export default function PresenceWorldPage() {
+export default async function PresenceWorldPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  if (process.env.REALM_PREVIEW === "1") {
+    const params = await searchParams;
+    const query = new URLSearchParams();
+    for (const key of ["lot", "profile"]) {
+      const value = params[key];
+      if (typeof value === "string") query.set(key, value);
+    }
+    redirect("/realm/index.html" + (query.size ? "?" + query : ""));
+  }
   return (
     <main className="min-h-dvh bg-stone-950 px-4 py-8 text-stone-50">
       <div className="mx-auto flex max-w-5xl flex-col gap-8">
