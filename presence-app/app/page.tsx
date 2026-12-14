@@ -54,12 +54,12 @@ const LAYERS = [
   },
   {
     id: "world",
-    verb: "Open later",
+    verb: process.env.REALM_PREVIEW === "1" ? "Walk" : "Open later",
     name: "World",
     blurb:
-      "The Presence World is forming. Rooms become Paths become a shared cultural map — when enough places, paths, and traces have taken root.",
+      process.env.REALM_PREVIEW === "1" ? "Enter Doltone House and use Places to visit the Silverstone garage, Pantry kitchen and GigOS listening room." : "The Presence World is forming. Rooms become Paths become a shared cultural map — when enough places, paths, and traces have taken root.",
     href: "/world",
-    action: "World, forming",
+    action: process.env.REALM_PREVIEW === "1" ? "Enter the world" : "World, forming",
   },
 ] as const;
 
